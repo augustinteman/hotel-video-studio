@@ -26,6 +26,8 @@
   let active=0,shown=0,target=0,previous=performance.now(),lastDraw=-1;
   let stillIndex=-1,stillSince=performance.now(),stillBlend=0,sharpVisible=null;
   let currentLabel='',lastWorkFraction=-1;
+  let paintRevision=0,lastPaintRevision=-1;
+  const sharpFailed=new Set();
   const opening=document.querySelector('[data-keel-show="opening"]');
   const standard=document.querySelector('[data-keel-show="standard"]');
   const firstCloud=document.querySelector('.keel-first-cloud');
@@ -54,22 +56,22 @@
       if(light[i]||loading.has(i))continue;
       active++;loading.add(i);
       const img=new Image();
-      img.onload=()=>{light[i]=img;loading.delete(i);active--;pump()};
+      img.onload=()=>{light[i]=img;paintRevision++;loading.delete(i);active--;pump()};
       img.onerror=()=>{failed.add(i);loading.delete(i);active--;pump()};
       img.decoding='async';img.src=url(i,'light');
     }
   }
   pump();
   function requestSharp(i){
-    if(sharp.has(i)||sharpRequests.has(i)||failed.has(i))return;
+    if(sharp.has(i)||sharpRequests.has(i)||sharpFailed.has(i))return;
     sharpRequests.add(i);
     const img=new Image();
     img.onload=()=>{
-      sharpRequests.delete(i);sharp.set(i,img);
+      sharpRequests.delete(i);sharp.set(i,img);paintRevision++;
       if(sharp.size>sharpMax){const oldest=sharp.keys().next().value;sharp.delete(oldest)}
       if(stillIndex===i){sharpVisible=i;stillBlend=reduce?1:0}
     };
-    img.onerror=()=>sharpRequests.delete(i);
+    img.onerror=()=>{sharpRequests.delete(i);sharpFailed.add(i)};
     img.decoding='async';img.src=url(i,'sharp');
   }
   // Draw cropped to stage aspect; on tall screens prefer framing the statue near 72% x.
@@ -88,14 +90,14 @@
   }
   function drawFilm(f,d,dt){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    const exact=clamp(f)*180,lo=Math.floor(exact),hi=Math.min(180,lo+1),blend=exact-lo;
+    const atRest=Math.abs(target-shown)<.0003;
+    const exact=(atRest?Math.round(clamp(f)*180):clamp(f)*180),lo=Math.floor(exact),hi=Math.min(180,lo+1),blend=exact-lo;
     const bias=.72-.22*smooth(0,.3,f);
     const a=light[lo]||nearestFrame(exact);
     if(a)drawCover(a,bias);
     if(!reduce&&light[lo]&&light[hi]&&lo!==hi&&blend>0){
       ctx.globalAlpha=blend;drawCover(light[hi],bias);ctx.globalAlpha=1;
     }
-    const atRest=Math.abs(target-shown)<.0003;
     const index=Math.round(exact);
     if(!atRest||index!==stillIndex){stillIndex=index;stillSince=performance.now();sharpVisible=null;stillBlend=0;}
     else if(performance.now()-stillSince>140 && light[index])requestSharp(index);
@@ -142,7 +144,7 @@
     }
     const label=work.getBoundingClientRect().top<innerHeight*.5?'THE WORK':f>=.82?'THE SHARE':f>=.30?'THE STANDARD':'';
     if(label!==currentLabel){currentLabel=label;if(indexLabel)indexLabel.textContent=label;}
-    const ticks=[0,.3,.82,1],activeTick=label==='L’ATELIER'?3:label==='LE PARTAGE'?2:label==='NOTRE EXIGENCE'?1:0;
+    const activeTick=label==='THE WORK'?3:label==='THE SHARE'?2:label==='THE STANDARD'?1:0;
     indexLinks.forEach((a,i)=>{a.classList.toggle('current',i===activeTick);if(i===activeTick)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
     if(cue)cue.style.opacity=String(1-smooth(.7,.93,shown));
   }
@@ -175,8 +177,9 @@
       }
       const drawing=Math.round(film*180*1000)/1000+d*1000+stillBlend;
       const sharpening=sharpVisible===stillIndex&&stillBlend<1;
-      if(Math.abs(drawing-lastDraw)>.00001||Math.abs(target-shown)>.00001||!light[targetIndex]||sharpening){
-        drawFilm(film,d,dt);lastDraw=drawing;
+      if(Math.abs(drawing-lastDraw)>.00001||paintRevision!==lastPaintRevision||Math.abs(target-shown)>.00001||sharpening){
+        canvas.style.objectPosition=(72-22*smooth(0,.3,film)).toFixed(2)+'% center';
+        drawFilm(film,d,dt);lastDraw=drawing;lastPaintRevision=paintRevision;
       }
     }
     updateCopy(film,d);
