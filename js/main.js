@@ -4,7 +4,7 @@
   const track=document.getElementById('keel-track');
   const stage=document.getElementById('keel-stage');
   const canvas=document.getElementById('keel-canvas');
-  const work=document.getElementById('keel-work');
+  const work=document.getElementById('work');
   if(!track||!stage||!canvas||!work)return;
   const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
   if(!ctx)return;
