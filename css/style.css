@@ -329,3 +329,21 @@ p{margin:0;line-height:1.55}
   .keel-head:before{inset:-22px -10px -20px -10px;filter:blur(12px)}
   .keel-lower:before{inset:-9px -10px;filter:blur(10px)}
 }
+
+/* Editorial contrast — remove the washed-out halos from the cinematic text.
+   Keep the chrome sculptures, metallic buttons, glass form and floating orbs. */
+.keel-head::before,.keel-lower::before{content:none!important;display:none!important;background:none!important;filter:none!important}
+.keel-head,.keel-lower{isolation:auto}
+.keel-copy,.keel-head h1,.keel-head h2,.keel-sub,.keel-lower p,
+.keel-scroll-cue,.keel-index-label,.keel-brand-name,
+.keel-work-list .keel-item h2,.keel-work-list .keel-item p,
+.elosia-contact .contact-copy h2,.elosia-contact .contact-copy h2 em{
+  text-shadow:none!important;
+}
+.keel-head h1,.keel-head h2{color:#102944!important}
+.keel-sub,.keel-lower p{color:#193d61!important}
+.keel-work-list .keel-item h2{color:#102d4f}
+.keel-work-list .keel-item p{color:#234468}
+.elosia-contact .contact-copy h2{color:#163557}
+.elosia-contact .contact-copy h2 em{color:#34638e}
+@media(max-width:760px){.keel-head::before,.keel-lower::before{content:none!important;display:none!important}}
