@@ -347,3 +347,70 @@ p{margin:0;line-height:1.55}
 .elosia-contact .contact-copy h2{color:#163557}
 .elosia-contact .contact-copy h2 em{color:#34638e}
 @media(max-width:760px){.keel-head::before,.keel-lower::before{content:none!important;display:none!important}}
+
+/* ELOSIA TYPOGRAPHY 2026 — friendly contemporary type, no terminal aesthetic */
+:root{
+ --serif:'Outfit',sans-serif;
+ --body:'DM Sans',sans-serif;
+ --mono:'Manrope',sans-serif;
+ --elo-ink:#081a35;
+ --elo-ink-soft:#172f4d;
+}
+body{font-family:var(--body);font-weight:500}
+h1,h2,h3,.keel-head h1,.keel-head h2,.keel-item h2,.contact-copy h2{
+ font-family:var(--serif);
+ font-weight:500;
+ letter-spacing:-.043em;
+}
+.keel-head h1,.keel-head h2{font-weight:500;line-height:1.04;letter-spacing:-.048em}
+.keel-head h1,.keel-head h2{color:var(--elo-ink)!important}
+.keel-sub{font-family:var(--serif);font-weight:400;letter-spacing:-.022em;color:var(--elo-ink-soft)!important}
+.keel-lower p{color:#102a47!important;font-family:var(--body);font-weight:600;letter-spacing:-.006em;line-height:1.62}
+.keel-head h1,.keel-head h2,.keel-sub,.keel-lower p{
+  -webkit-text-stroke:.2px rgba(209,235,255,.52);
+  text-shadow:0 1px 0 rgba(220,241,255,.43)!important;
+}
+.keel-head::before,.keel-lower::before{content:none!important;display:none!important}
+.keel-item h2,.keel-work-list .keel-item h2{font-weight:500;letter-spacing:-.04em;color:#091c38}
+.keel-item p,.keel-work-list .keel-item p{font-weight:600;color:#183150;line-height:1.62}
+.keel-btn,.keel-btn.keel-apply{
+ font-family:var(--mono);font-weight:800;
+ letter-spacing:.045em;font-size:clamp(10px,.87vw,12px);
+ text-transform:none;
+}
+.keel-btn .keel-arrow{font-family:var(--body)}
+.keel-brand-name{font-family:var(--serif);font-weight:700;font-size:12px;letter-spacing:.075em;color:#091d39}
+.keel-tag,.keel-copy .keel-tag,.keel-work-list .keel-tag{
+ font-family:var(--mono);font-weight:800;
+ letter-spacing:.075em;font-size:clamp(9px,.73vw,11px);
+ text-transform:uppercase;color:#0b2949;
+ background:linear-gradient(120deg,rgba(233,247,255,.9),rgba(174,209,239,.8));
+ border:1px solid rgba(255,255,255,.8);
+}
+.keel-mono,.contact-eyebrow,.keel-index-label,.keel-work-footer,.keel-scroll-cue{
+ font-family:var(--mono);font-weight:700;letter-spacing:.09em;
+}
+.keel-scroll-cue,.keel-index-label{color:#0a2141}
+.contact-copy h2,.elosia-contact .contact-copy h2{
+ font-family:var(--serif);font-weight:500;letter-spacing:-.05em;color:#0c2343;
+}
+.contact-copy h2 em,.elosia-contact .contact-copy h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.048em;color:#174e83}
+.contact-copy>p:last-child{font-family:var(--body);font-weight:500}
+.form label,.elosia-contact .form label{
+ font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.03em;text-transform:none;
+}
+.form input,.form textarea,.form select{
+ font-family:var(--body);font-weight:500;font-size:14px;
+}
+.form button{font-family:var(--mono);font-weight:800;letter-spacing:.025em;text-transform:none;font-size:12px}
+.contact-eyebrow{letter-spacing:.06em;font-size:10px}
+@media(max-width:760px){
+ .keel-head h1,.keel-head h2{font-size:clamp(32px,8.35vw,51px);line-height:1.07}
+ .keel-btn,.keel-btn.keel-apply{font-size:9px;letter-spacing:0}
+ .keel-brand-name{font-size:10px}
+ .keel-tag,.keel-copy .keel-tag{font-size:9px;letter-spacing:.035em}
+}
+@media(max-width:400px){
+ .keel-btn.keel-apply{font-size:8px}
+ .keel-brand-name{font-size:9px}
+}
