@@ -167,10 +167,15 @@
     target=clamp(-rect.top/Math.max(1,track.offsetHeight-innerHeight));
     shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*7));
     const film=clamp(shown/.9),d=clamp((shown-.9)/.1);
-    // Keep CPU/GPU idle when the frame is nowhere near view.
+    // The sharp image is requested after a stationary hold, even if the light canvas hasn't moved.
     if(rect.bottom>0&&rect.top<innerHeight){
+      const targetIndex=Math.round(film*180);
+      if(Math.abs(target-shown)<.0003&&targetIndex===stillIndex&&performance.now()-stillSince>140&&light[targetIndex]){
+        requestSharp(targetIndex);
+      }
       const drawing=Math.round(film*180*1000)/1000+d*1000+stillBlend;
-      if(Math.abs(drawing-lastDraw)>.00001||Math.abs(target-shown)>.00001||!light[Math.round(film*180)]){
+      const sharpening=sharpVisible===stillIndex&&stillBlend<1;
+      if(Math.abs(drawing-lastDraw)>.00001||Math.abs(target-shown)>.00001||!light[targetIndex]||sharpening){
         drawFilm(film,d,dt);lastDraw=drawing;
       }
     }
@@ -189,5 +194,12 @@
     }
     drawTicks();addEventListener('resize',drawTicks,{passive:true});
   }
+  indexLinks.forEach((link,i)=>link.addEventListener('click',event=>{
+    event.preventDefault();
+    const trackTop=window.scrollY+track.getBoundingClientRect().top;
+    const distance=track.offsetHeight-innerHeight;
+    const destination=i===3?window.scrollY+work.getBoundingClientRect().top:trackTop+distance*([0,.27,.738][i]||0);
+    window.scrollTo({top:destination,behavior:reduce?'instant':'smooth'});
+  }));
   requestAnimationFrame(frame);
 })();
