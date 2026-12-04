@@ -1719,7 +1719,7 @@ export default function SculptureHero(props: SculptureHeroProps) {
       <div ref={contentRef} className="sh-content">
         <div>
           {eyebrow ? <p className="sh-eyebrow">{eyebrow}</p> : null}
-          <h1 className="sh-h1">{renderHeadline(headline, headlineAccent)}</h1>
+          <h2 className="sh-h1">{renderHeadline(headline, headlineAccent)}</h2>
         </div>
         <div className="sh-aside">
           {body ? <p className="sh-body">{body}</p> : null}
