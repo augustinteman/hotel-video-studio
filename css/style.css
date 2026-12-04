@@ -78,3 +78,13 @@ p{margin:0;line-height:1.55}
 @media(max-width:760px){.keel-brand{width:54px}.keel-brand svg{width:21px}.keel-line-v{left:54px}.keel-index{left:51px;top:126px}.keel-cross-star{left:54px}.keel-apply{right:13px;top:17px}.keel-head{left:calc(54px + 18px);right:6vw;bottom:37vh}.keel-head h1,.keel-head h2{font-size:clamp(36px,8.4vw,52px)}.keel-sub{font-size:16px}.keel-lower{left:calc(54px + 18px);right:6vw;top:71vh;display:block}.keel-lower p{margin-top:15px;max-width:400px;font-size:12px;line-height:1.58}.keel-cross-line,.keel-cross-star{top:68vh}.keel-first-cloud{width:62vw}.keel-scroll-cue{bottom:13px;font-size:8px}.keel-ruler{left:54px}.keel-work-list{margin-left:calc(54px + 25px);width:auto;padding:12vh 7vw 18vh 0}.keel-item{min-height:47vh}.keel-item h2{font-size:clamp(26px,7vw,39px)}.keel-item p{font-size:12px}.keel-work-progress{left:10px;font-size:8px}.keel-chrome-cloud{width:46vw!important}.keel-work-footer{left:79px;right:12px;flex-direction:column;font-size:7px;gap:5px}.elosia-contact{padding:75px 7vw 90px calc(54px + 18px);grid-template-columns:1fr;gap:42px}.contact-copy h2{font-size:clamp(43px,10.5vw,68px)}}
 @media(max-width:400px){.keel-head{bottom:39vh}.keel-lower{top:70vh}.keel-lower p{font-size:11px}.keel-apply{font-size:8px}.keel-scroll-cue{font-size:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.keel-item{opacity:1;transform:none}.keel-chrome-cloud{transform:none!important}.keel-copy{filter:none!important;transform:none!important}}
+
+/* Studio Elosia wordmark and responsive readability improvements */
+.keel-brand-name{position:absolute;left:79px;top:27px;color:#fff;white-space:nowrap;font:700 10px/1.2 var(--mono);letter-spacing:.23em;text-transform:uppercase;text-shadow:0 2px 12px #163c6a70}
+.keel-head h1,.keel-head h2{text-wrap:balance}
+.keel-lower p{text-wrap:pretty}
+.keel-work-list .keel-item h2{text-wrap:balance}
+.keel-copy{contain:layout style}
+.keel-first-cloud,.keel-chrome-cloud{backface-visibility:hidden}
+@media(max-width:760px){.keel-brand-name{left:60px;top:28px;font-size:8px;letter-spacing:.13em}.keel-head h1,.keel-head h2{font-size:clamp(34px,8.2vw,51px)}.keel-apply{font-size:7px;letter-spacing:.08em;padding-left:9px;gap:7px}}
+@media(max-width:400px){.keel-brand-name{letter-spacing:.06em;font-size:7px}.keel-apply{right:7px;font-size:6.5px;max-width:175px;white-space:normal;line-height:1.35}.keel-apply .keel-arrow{flex:none}}
