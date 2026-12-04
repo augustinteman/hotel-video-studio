@@ -140,7 +140,7 @@
       firstCloud.style.opacity=String(a);
       firstCloud.style.transform='translate(-50%,-50%) scale('+(0.78+.22*a)+')';
     }
-    const label=shown>.9||work.getBoundingClientRect().top<innerHeight*.5?'L’ATELIER':f>=.82?'LE PARTAGE':f>=.30?'NOTRE EXIGENCE':'';
+    const label=work.getBoundingClientRect().top<innerHeight*.5?'THE WORK':f>=.82?'THE SHARE':f>=.30?'THE STANDARD':'';
     if(label!==currentLabel){currentLabel=label;if(indexLabel)indexLabel.textContent=label;}
     const ticks=[0,.3,.82,1],activeTick=label==='L’ATELIER'?3:label==='LE PARTAGE'?2:label==='NOTRE EXIGENCE'?1:0;
     indexLinks.forEach((a,i)=>{a.classList.toggle('current',i===activeTick);if(i===activeTick)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
@@ -203,3 +203,33 @@
   }));
   requestAnimationFrame(frame);
 })();
+
+
+/* Keep Studio Elosia's established enquiry workflow unchanged. */
+const contactForm=document.querySelector('#contactForm');
+if(contactForm){
+  contactForm.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const form=e.currentTarget;
+    if(!form.reportValidity())return;
+    const button=form.querySelector('button[type="submit"]');
+    const note=document.querySelector('#formNote');
+    if(button){button.disabled=true;button.style.opacity='.6';}
+    if(note)note.textContent='Envoi de votre demande en cours…';
+    try{
+      const response=await fetch(form.action,{
+        method:'POST',
+        body:new FormData(form),
+        headers:{Accept:'application/json'}
+      });
+      const result=await response.json();
+      if(!response.ok||result.success===false||result.success==='false')throw Error('Échec de transmission');
+      if(note){note.textContent='Demande transmise ✓ Merci ! Nous vous recontacterons dès que possible.';note.style.color='#9bb8ce';}
+      form.reset();
+    }catch(error){
+      if(note){note.textContent='Impossible de confirmer l’envoi. Réessayez ou écrivez à augustinteman@gmail.com.';note.style.color='#ffd0c6';}
+    }finally{
+      if(button){button.disabled=false;button.style.opacity='';}
+    }
+  });
+}
