@@ -1,5 +1,5 @@
 'use strict';
-/* Maison Elosia — chrome-film art direction. No playback; scroll scrubs cached stills. */
+/* Studio Elosia — scroll-driven chrome film, progressive loading, gentle interpolation. */
 (() => {
   const track=document.getElementById('keel-track');
   const stage=document.getElementById('keel-stage');
@@ -37,7 +37,6 @@
   const indexLabel=document.querySelector('.keel-index-label');
   const workPct=document.querySelector('.keel-work-progress');
   const cue=document.querySelector('.keel-scroll-cue');
-  const skyImage='https://res.cloudinary.com/ce2yatay/image/upload/keel/cloud.webp';
   const base='https://res.cloudinary.com/ce2yatay/video/upload/';
   const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
   const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -50,7 +49,25 @@
   enqueue(0);enqueue(180);
   for(const step of [32,16,8,4,2,1])for(let i=0;i<N;i+=step)enqueue(i);
   for(let i=0;i<N;i++)enqueue(i);
-  function pump(){
+  // Prioritize the frames around the visitor's current scroll position.
+  // This avoids waiting for the entire film to download after a fast scroll.
+  let lastPriorityIndex=-1;
+  function prioritizeFrame(index){
+    const focus=Math.max(0,Math.min(N-1,Math.round(index)));
+    if(focus===lastPriorityIndex)return;
+    lastPriorityIndex=focus;
+    const preferred=[focus,focus-1,focus+1,focus-2,focus+2,focus-4,focus+4,focus-8,focus+8];
+    for(let k=preferred.length-1;k>=0;k--){
+      const i=preferred[k];
+      if(i<0||i>=N||light[i]||loading.has(i)||failed.has(i))continue;
+      const pos=queue.indexOf(i);
+      if(pos>=0)queue.splice(pos,1);
+      else queued.add(i);
+      queue.unshift(i);
+    }
+    pump();
+  }
+    function pump(){
     while(active<8 && queue.length){
       const i=queue.shift();
       if(light[i]||loading.has(i))continue;
@@ -82,21 +99,51 @@
     const sx=(iw-sw)*xBias,sy=(ih-sh)*.5;
     ctx.drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
   }
-  function nearestFrame(n){
+  // Select the nearest decoded pair, not only the exact indices. During
+  // progressive loading this prevents abrupt freezes at unloaded frames.
+  function surroundingFrames(position){
+    const lower=Math.floor(position),upper=Math.ceil(position);
+    let lo=-1,hi=-1;
+    for(let i=lower;i>=0;i--)if(light[i]){lo=i;break}
+    for(let i=upper;i<N;i++)if(light[i]){hi=i;break}
+    return {lo,hi};
+  }
+    function nearestFrame(n){
     for(let d=0;d<N;d++){const lo=Math.floor(n)-d,hi=Math.ceil(n)+d;
       if(lo>=0&&light[lo])return light[lo];
       if(hi<N&&light[hi])return light[hi];}
     return null;
   }
-  function drawFilm(f,d,dt){
+  const dissolveSize=canvas.width/150;
+  const dissolveCells=[];
+  for(let y=0;y<Math.ceil(canvas.height/dissolveSize);y++){
+    for(let x=0;x<150;x++){
+      const xx=(x+.5)/150,yy=(y+.5)/Math.ceil(canvas.height/dissolveSize);
+      const distance=Math.min(1,Math.hypot((xx-.5)/.63,(yy-.46)/.57));
+      const hash=((Math.sin(x*127.1+y*311.7)*43758.5453)%1+1)%1;
+      dissolveCells.push({
+        x:x*dissolveSize,y:y*dissolveSize,
+        gone:.62*distance+.38*hash,hash,
+        dx:(xx-.5)*canvas.width*.6,
+        dy:(yy-.46)*canvas.height*.8,
+        color:hash>.82?'#f8fbff':hash>.68?'#99baf1':'#163f83'
+      });
+    }
+  }
+    function drawFilm(f,d,dt){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     const atRest=Math.abs(target-shown)<.0003;
     const exact=(atRest?Math.round(clamp(f)*180):clamp(f)*180),lo=Math.floor(exact),hi=Math.min(180,lo+1),blend=exact-lo;
     const bias=.72-.22*smooth(0,.3,f);
-    const a=light[lo]||nearestFrame(exact);
-    if(a)drawCover(a,bias);
-    if(!reduce&&light[lo]&&light[hi]&&lo!==hi&&blend>0){
-      ctx.globalAlpha=blend;drawCover(light[hi],bias);ctx.globalAlpha=1;
+    const around=surroundingFrames(exact);
+    const low=around.lo>=0?light[around.lo]:null;
+    const high=around.hi>=0?light[around.hi]:null;
+    if(low)drawCover(low,bias);
+    else if(high)drawCover(high,bias);
+    if(!reduce&&low&&high&&around.hi>around.lo){
+      ctx.globalAlpha=clamp((exact-around.lo)/(around.hi-around.lo));
+      drawCover(high,bias);
+      ctx.globalAlpha=1;
     }
     const index=Math.round(exact);
     if(!atRest||index!==stillIndex){stillIndex=index;stillSince=performance.now();sharpVisible=null;stillBlend=0;}
@@ -106,21 +153,17 @@
       ctx.globalAlpha=stillBlend;drawCover(sharp.get(index),bias);ctx.globalAlpha=1;
     }
     if(d>0){
-      const cols=150,sz=canvas.width/cols,rows=Math.ceil(canvas.height/sz),cx=.5,cy=.46;
-      // Stable deterministic hash; the same cell vanishes at the same progress in both directions.
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-        const xx=(x+.5)/cols,yy=(y+.5)/rows;
-        const distance=Math.min(1,Math.sqrt(Math.pow((xx-cx)/.63,2)+Math.pow((yy-cy)/.57,2)));
-        const hash=((Math.sin(x*127.1+y*311.7)*43758.5453)%1+1)%1;
-        const gone=.62*distance+.38*hash;
-        if(d*1.12>gone){
-          ctx.clearRect(x*sz,y*sz,sz+1,sz+1);
-          const age=d*1.12-gone;
-          if(age<.07&&hash>.48){
-            const dx=(xx-cx)*age*canvas.width*.6,dy=(yy-cy)*age*canvas.height*.8;
-            ctx.fillStyle=hash>.82?'#f8fbff':hash>.68?'#99baf1':'#163f83';
-            ctx.fillRect(x*sz+dx,y*sz+dy,sz*.3,sz*.3);
-          }
+      // Dissolve positions and thresholds are generated once, not 13,000
+      // trigonometric/hash calls on every animation frame.
+      const threshold=d*1.12;
+      for(let i=0;i<dissolveCells.length;i++){
+        const c=dissolveCells[i];
+        if(threshold<=c.gone)continue;
+        ctx.clearRect(c.x,c.y,dissolveSize+1,dissolveSize+1);
+        const age=threshold-c.gone;
+        if(age<.07&&c.hash>.48){
+          ctx.fillStyle=c.color;
+          ctx.fillRect(c.x+c.dx*age,c.y+c.dy*age,dissolveSize*.3,dissolveSize*.3);
         }
       }
     }
@@ -142,9 +185,9 @@
       firstCloud.style.opacity=String(a);
       firstCloud.style.transform='translate(-50%,-50%) scale('+(0.78+.22*a)+')';
     }
-    const label=work.getBoundingClientRect().top<innerHeight*.5?'THE WORK':f>=.82?'THE SHARE':f>=.30?'THE STANDARD':'';
+    const label=work.getBoundingClientRect().top<innerHeight*.5?'NOS SAVOIR-FAIRE':f>=.82?'NOTRE SIGNATURE':f>=.30?'NOTRE EXIGENCE':'';
     if(label!==currentLabel){currentLabel=label;if(indexLabel)indexLabel.textContent=label;}
-    const activeTick=label==='THE WORK'?3:label==='THE SHARE'?2:label==='THE STANDARD'?1:0;
+    const activeTick=label==='NOS SAVOIR-FAIRE'?3:label==='NOTRE SIGNATURE'?2:label==='NOTRE EXIGENCE'?1:0;
     indexLinks.forEach((a,i)=>{a.classList.toggle('current',i===activeTick);if(i===activeTick)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
     if(cue)cue.style.opacity=String(1-smooth(.7,.93,shown));
   }
@@ -167,8 +210,9 @@
     const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;
     const rect=track.getBoundingClientRect();
     target=clamp(-rect.top/Math.max(1,track.offsetHeight-innerHeight));
-    shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*7));
+    shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*9));
     const film=clamp(shown/.9),d=clamp((shown-.9)/.1);
+    if(rect.bottom>0&&rect.top<innerHeight)prioritizeFrame(film*180);
     // The sharp image is requested after a stationary hold, even if the light canvas hasn't moved.
     if(rect.bottom>0&&rect.top<innerHeight){
       const targetIndex=Math.round(film*180);
