@@ -75,3 +75,35 @@ html{scroll-behavior:auto}body{overflow-x:clip}body .grain{display:none}
 .keel-bottom-note{position:relative;padding:16px 8vw 27px;background:#0b1d2e;color:#b9c9e6;font:700 9px var(--keel-mono);letter-spacing:.16em}
 @media(max-width:760px){.keel-brand{width:54px}.keel-brand .drop-word{left:58px;font-size:8px;top:26px}.keel-line-v{left:54px}.keel-cross-star{left:54px}.keel-index{left:51px;top:128px}.keel-hud{height:68px}.keel-apply{right:12px;top:17px}.keel-apply .keel-btn{font-size:8px}.keel-head{left:calc(54px + 18px);right:18px;bottom:37vh}.keel-head h1,.keel-head h2{font-size:clamp(34px,8.4vw,48px)}.keel-head .keel-sub{font-size:15px}.keel-lower{left:calc(54px + 18px);top:70.5vh;right:5vw;display:block}.keel-lower p{margin-top:16px;font-size:12px;max-width:360px}.keel-copy .keel-tag{font-size:7px}.keel-first-cloud{width:62vw}.keel-cross-line,.keel-cross-star{top:68vh}.keel-scroll-cue{bottom:15px;font-size:8px}.keel-ruler{left:54px}.keel-work-list{width:auto;margin-left:calc(54px + 25px);padding:10vh 7vw 15vh 0}.keel-item{min-height:48vh}.keel-item h2{font-size:clamp(26px,7vw,37px)}.keel-item p{font-size:12px}.keel-work-progress{left:8px;font-size:8px}.keel-chrome-cloud{width:46vw}.keel-preserved-intro{display:block;padding:7vh 8vw 2vh}.keel-work-footer{left:80px;right:15px;flex-direction:column;font-size:7px}.keel-track{height:1000vh}.keel-work{min-height:285vh}.keel-preserved .sh-hero{min-height:85svh}}
 @media(prefers-reduced-motion:reduce){.keel-app *{transition:none!important;animation:none!important}.keel-item{opacity:1;transform:none}.keel-chrome-cloud{transform:none!important}}
+
+/* Give the existing services, portfolio and enquiry journey the new art direction without removing functionality. */
+.keel-after section{scroll-margin-top:68px}
+.keel-after .kicker,.keel-after .number,.keel-after .side-note,.keel-after .collage-note,.keel-after .step small,.keel-after .form label{font-family:var(--keel-mono);font-size:clamp(8px,.72vw,11px);font-weight:700;letter-spacing:.21em;text-transform:uppercase}
+.keel-after .display{font-family:var(--keel-serif)!important;font-size:clamp(48px,7vw,114px);font-weight:400!important;letter-spacing:-.03em!important;line-height:1.04}
+.keel-after .display em{font-family:var(--keel-serif);font-style:italic;letter-spacing:-.022em;color:inherit}
+.keel-after .collage .display em,.keel-after .services .display em{color:#c3d9ff}
+.keel-after .services{background:linear-gradient(180deg,#0b1d2e,#214977)!important}
+.keel-after .services .offer{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.045);border-radius:1px;backdrop-filter:blur(8px)}
+.keel-after .services .offer.featured{color:#0b1d2e;background:#dce9ff;border-color:#dce9ff}
+.keel-after .services .offer h3{font-family:var(--keel-serif);font-weight:400;font-size:clamp(32px,3vw,52px);letter-spacing:-.027em}
+.keel-after .services .offer .glyph{color:#a7c7ff}
+.keel-after .services .offer.featured .glyph{color:#3d69c4}
+.keel-after .services .offer ul{border-color:rgba(255,255,255,.22)}
+.keel-after .services .offer .btn,.keel-after .services .offer a{border-radius:3px}
+.keel-after .showcase{background:#e5efff!important}
+.keel-after .showcase .display{color:#132e59}
+.keel-after .showcase-card{box-shadow:14px 14px 0 #3967bd}
+.keel-after .process{background:#112948!important}
+.keel-after .process .step,.keel-after .process .steps{border-color:rgba(255,255,255,.25)}
+.keel-after .process .step h3{font-family:var(--keel-serif);font-weight:400;letter-spacing:-.025em}
+.keel-after .statement h2 em{color:#d8e6ff}
+.keel-after .contact-section{background:#0b1d2e!important}
+.keel-after .contact-section h2{line-height:.96;font-size:clamp(52px,7.2vw,115px)}
+.keel-after .contact-section h2 em{color:#9bc1ff;font-family:var(--keel-serif);font-style:italic}
+.keel-after .contact-section .form input,.keel-after .contact-section .form textarea,.keel-after .contact-section .form select{border-color:rgba(255,255,255,.45);color:#fff;border-radius:2px}
+.keel-after .contact-section .form input::placeholder,.keel-after .contact-section .form textarea::placeholder{color:#b6c8e4}
+.keel-after .contact-section .form button{background:#07080c;border-radius:3px;color:#fff}
+.keel-after .contact-section .form button:hover{background:#224a83}
+body>.footer{background:#0b1d2e;border-color:rgba(255,255,255,.3);color:#fff;font-family:var(--keel-mono);font-weight:700;font-size:9px;letter-spacing:.14em}
+.keel-after .marquee{background:#07080c!important;color:white}
+@media (max-width:760px){.keel-after .display{font-size:clamp(42px,11vw,70px)}.keel-after .showcase-card{box-shadow:6px 6px 0 #3967bd}.keel-after .services .offer{backdrop-filter:none}}
