@@ -79,6 +79,29 @@ if(lab){
  devices.forEach(b=>b.addEventListener('click',()=>selectDevice(b.dataset.deviceChoice)));
  if(matchMedia('(max-width:760px)').matches)selectDevice('mobile');
 }
+
+const dialog=document.getElementById('projectDialog');
+if(dialog&&typeof dialog.showModal==='function'){
+ const question=document.getElementById('projectQuestion'),help=document.getElementById('projectHelp'),stepLabel=document.getElementById('projectStep'),answers=document.getElementById('projectAnswers'),input=document.getElementById('projectInput'),textForm=document.getElementById('projectTextForm'),back=document.getElementById('projectBack'),skip=document.getElementById('projectSkip');
+ const steps=[
+  {q:'Quel projet imaginez-vous ?',help:'Choisissez ce qui vous ressemble. Nous adapterons la suite à vos envies.',options:['Film signature','Site vivant','Univers complet','Je ne sais pas encore'],placeholder:'Ou décrivez votre idée…'},
+  {q:'Qu’aimeriez-vous accomplir ?',help:'Votre objectif guide la création.',options:['Attirer de nouveaux clients','Moderniser mon image','Présenter mon savoir-faire','Lancer un nouveau projet'],placeholder:'Un autre objectif…'},
+  {q:'Parlez-nous de votre univers.',help:'Votre activité, votre style, vos inspirations… Quelques mots suffisent.',options:[],placeholder:'Mon activité, mes envies, mes idées…'}
+ ];
+ let step=0,values=['','',''],trigger=null;
+ function seen(){try{sessionStorage.setItem('elosia-project-seen','1')}catch{}}
+ function render(){const s=steps[step];question.textContent=s.q;help.textContent=s.help;stepLabel.textContent='0'+(step+1)+' / 03';input.placeholder=s.placeholder;input.value=values[step];answers.replaceChildren();s.options.forEach(value=>{const btn=document.createElement('button');btn.type='button';btn.className='project-choice';btn.textContent=value;btn.addEventListener('click',()=>next(value));answers.appendChild(btn)});back.hidden=step===0;dialog.querySelectorAll('.project-meter i').forEach((el,i)=>el.classList.toggle('filled',i<=step));}
+ function open(el){trigger=el||null;if(dialog.open)return;seen();render();dialog.showModal();document.documentElement.classList.add('project-open');question.setAttribute('tabindex','-1');question.focus({preventScroll:true})}
+ function close(){seen();dialog.close()}
+ function next(value){values[step]=value.trim();if(step<2){step++;render();question.focus({preventScroll:true});return}const form=document.getElementById('contactForm'),select=document.getElementById('offerSelect'),message=form?.querySelector('[name=message]');if(select){select.value=Array.from(select.options).some(o=>o.value===values[0])?values[0]:'Je ne sais pas encore'}if(message){const brief=['Prestation : '+(values[0]||'À définir'),'Objectif : '+(values[1]||'À définir'),values[2]?'Mon univers : '+values[2]:''].filter(Boolean).join('\n');if(message.value.trim())message.value+='\n\n'+brief;else message.value=brief}close();document.getElementById('contact')?.scrollIntoView({behavior:reduce?'instant':'smooth'});}
+ textForm.addEventListener('submit',e=>{e.preventDefault();if(step<2&&!input.value.trim()){input.focus();return}next(input.value)});
+ back.addEventListener('click',()=>{if(step>0){step--;render();question.focus({preventScroll:true})}});
+ skip.addEventListener('click',close);document.getElementById('projectClose').addEventListener('click',close);
+ dialog.addEventListener('close',()=>{seen();document.documentElement.classList.remove('project-open');trigger?.focus({preventScroll:true})});
+ document.addEventListener('click',e=>{const el=e.target.closest?.('[data-project-open],a[href="#projet"]');if(el){e.preventDefault();open(el)}});
+ let auto=true;try{auto=!sessionStorage.getItem('elosia-project-seen')}catch{}if(auto&&!location.hash&&!document.hidden)window.setTimeout(()=>{if(!dialog.open&&scrollY<100&&!document.hidden)open(null)},950);
+}
+
 const contactForm=document.getElementById('contactForm');
 if(contactForm){
   contactForm.addEventListener('submit',async e=>{

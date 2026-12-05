@@ -12,12 +12,12 @@ if (root) {
         { label: "Nos offres", href: "#offres" },
         { label: "La méthode", href: "#methode" },
       ]}
-      navCta={{ label: "Parlons de votre projet", href: "#contact" }}
-      eyebrow="Studio créatif · Digital & image"
+      navCta={{ label: "Nous contacter", href: "#contact" }}
+      eyebrow="Studio créatif indépendant"
       headline={"Créons\nl’inoubliable."}
       headlineAccent="l’inoubliable."
-      body="Des sites vivants. Des films qui se ressentent. Des univers sur mesure, pensés pour révéler votre identité et donner envie de vous choisir."
-      primaryCta={{ label: "Imaginer mon projet", href: "#contact" }}
+      body="Sites web. Films de marque. Créations sur mesure."
+      primaryCta={{ label: "Imaginer mon projet", href: "#projet" }}
       secondaryCta={{ label: "Voir nos offres", href: "#offres" }}
       hint="Faites bouger la matière"
       hintTouch="Touchez la matière"
