@@ -8,7 +8,7 @@ if (root) {
     <SculptureHero
       brand="STUDIO ELOSIA"
       navLinks={[
-        { label: "Notre univers", href: "#art" },
+        { label: "Notre univers", href: "#univers" },
         { label: "Nos offres", href: "#offres" },
         { label: "La méthode", href: "#methode" },
       ]}

@@ -1,0 +1,373 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minéral — Studio Elosia</title><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@500;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet"><style>:root{--sky:#3d69c4;--mid:#5a88d6;--pale:#76a3e2;--white:#fff;--black:#07080c;--hair:rgba(255,255,255,.3);--serif:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',monospace;--body:'Inter',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--sky);color:var(--white);font-family:var(--body);font-size:13px;font-weight:500;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:4px}
+h1,h2,h3{font:400 clamp(36px,3.95vw,65px)/1.08 var(--serif);letter-spacing:-.022em;margin:0}
+p{margin:0;line-height:1.55}
+.keel-mono{font:700 clamp(8px,.72vw,10px)/1.55 var(--mono);letter-spacing:.25em;text-transform:uppercase}
+.keel-hud{position:fixed;top:0;left:0;right:0;height:68px;pointer-events:none;z-index:90}
+.keel-brand{pointer-events:auto;position:absolute;left:0;top:0;width:68px;height:68px;display:grid;place-items:center}
+.keel-brand svg{width:24px;height:30px;fill:#fff}
+.keel-btn{display:inline-flex;align-items:center;gap:14px;min-height:33px;padding:4px 5px 4px 13px;background:var(--black);border:0;border-radius:3px;color:#fff;white-space:nowrap;font:700 clamp(8px,.7vw,10px)/1.2 var(--mono);letter-spacing:.24em;text-transform:uppercase;transition:transform .28s,background .28s}
+.keel-btn:hover{transform:translateY(-2px);background:#17315c}
+.keel-arrow{border:1px solid #ffffff99;display:grid;place-items:center;width:23px;height:23px;font:400 15px/1 var(--body);letter-spacing:0;transition:background .22s,color .22s}
+.keel-btn:hover .keel-arrow{background:#fff;color:var(--black)}
+.keel-apply{pointer-events:auto;position:absolute;right:4vw;top:17px}
+.keel-lines{position:fixed;inset:0;z-index:88;pointer-events:none}
+.keel-line-h{position:absolute;left:0;top:68px;right:0;border-top:1px solid var(--hair)}
+.keel-line-v{position:absolute;top:0;bottom:0;left:68px;border-left:1px solid var(--hair)}
+.keel-dot-grid{position:absolute;left:30px;top:84px;display:grid;grid-template-columns:repeat(2,3px);gap:4px}
+.keel-dot-grid i{display:block;width:3px;height:3px;background:#ffffffa8;border-radius:100%}
+.keel-index{position:fixed;left:64px;top:142px;z-index:91;display:flex;flex-direction:column;gap:14px;pointer-events:none}
+.keel-index>a{pointer-events:auto;width:28px;height:8px;display:block;position:relative}
+.keel-index>a:before{content:'';position:absolute;left:0;top:3px;border-top:1px solid white;width:7px;transition:width .25s ease}
+.keel-index>a.current:before,.keel-index>a:hover:before{width:22px}
+.keel-index-label{position:absolute;left:34px;top:0;white-space:nowrap;font:700 8px/1.5 var(--mono);letter-spacing:.23em;text-transform:uppercase}
+.keel-track{height:1000vh;position:relative}
+.keel-stage{height:100svh;min-height:500px;position:sticky;top:0;overflow:hidden;background:linear-gradient(180deg,var(--sky) 0%,var(--mid) 100%);isolation:isolate}
+.keel-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:2;pointer-events:none}
+.keel-first-cloud{position:absolute;top:43%;left:50%;width:30vw;height:auto;min-width:220px;opacity:0;transform:translate(-50%,-50%) scale(.78);filter:drop-shadow(0 22px 24px #20478243);z-index:1;pointer-events:none}
+.keel-cross-line{position:absolute;left:0;right:0;top:69vh;border-top:1px solid var(--hair);z-index:5;pointer-events:none}
+.keel-cross-star{position:absolute;left:68px;top:69vh;transform:translate(-50%,-50%);z-index:5;font-size:19px;pointer-events:none}
+.keel-copy{position:absolute;inset:0;z-index:10;pointer-events:none;text-shadow:0 2px 18px #204b8d73;will-change:opacity,transform,filter}
+.keel-copy a{pointer-events:auto}
+.keel-copy[data-keel-show="standard"]{opacity:0;visibility:hidden}
+.keel-head{position:absolute;left:8.4vw;right:5vw;bottom:35vh;max-width:880px}
+.keel-head h1,.keel-head h2{font-size:clamp(36px,3.95vw,65px);margin-bottom:13px;line-height:1.08}
+.keel-sub{font-family:var(--serif);font-size:clamp(16px,1.35vw,22px);line-height:1.25;margin:0 0 23px}
+.keel-lower{position:absolute;left:8.4vw;top:72.4vh;right:7vw;display:grid;grid-template-columns:13.9vw minmax(0,440px);gap:0;align-items:start}
+.keel-tag{font:700 8px/1.4 var(--mono);letter-spacing:.23em;text-transform:uppercase;background:#ffffff3d;padding:7px 10px;border-radius:999px;white-space:nowrap;display:inline-flex;width:max-content;max-width:100%}
+.keel-lower p{font-size:clamp(12px,1vw,15px);line-height:1.7;max-width:440px}
+.keel-scroll-cue{position:absolute;z-index:6;right:4vw;bottom:22px;display:flex;align-items:center;gap:11px;font:700 9px var(--mono);letter-spacing:.23em}
+.keel-scroll-cue span{font-size:16px}
+.keel-work{position:relative;background:linear-gradient(180deg,var(--mid),var(--pale));min-height:300vh;overflow:hidden}
+.keel-ruler{position:absolute;top:0;bottom:0;left:61.5vw;width:1px;background:var(--hair);z-index:3;pointer-events:none}
+.keel-ruler:before{content:'';position:absolute;inset:0 auto 0 -16px;width:16px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 99px,#ffffff99 99px,#ffffff99 100px)}
+.keel-ruler-ticks{position:absolute;inset:0}
+.keel-ruler-ticks i{position:absolute;right:0;width:34px;border-top:1px solid #ffffffab}
+.keel-work-progress{position:fixed;bottom:32px;left:calc(61.5vw - 56px);z-index:5;display:none;font:700 9px/1 var(--mono);letter-spacing:.15em}
+.keel-work-progress.show{display:block}
+.keel-work-list{position:relative;z-index:6;margin-left:64.5vw;width:31vw;padding:16vh 0 18vh}
+.keel-item{min-height:54vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:460px;opacity:0;transform:translateY(14px);transition:transform .6s ease,opacity .6s ease}
+.keel-item.visible{transform:none;opacity:1}
+.keel-item .keel-tag{margin-bottom:19px}
+.keel-item h2{font-size:clamp(26px,2.1vw,37px);line-height:1.16;margin-bottom:12px}
+.keel-item p{font-size:clamp(12px,1vw,15px);line-height:1.7;margin-bottom:20px}
+.keel-chrome-cloud{position:absolute;z-index:2;height:auto;max-width:none;filter:drop-shadow(0 18px 22px #1f529c30);pointer-events:none;will-change:transform}
+.keel-work-footer{position:absolute;left:8.4vw;right:4vw;bottom:4vh;display:flex;justify-content:space-between;gap:20px;font:700 9px/1.5 var(--mono);letter-spacing:.23em}
+.elosia-contact{padding:105px 8.4vw 115px;background:#07080c;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:min(8vw,130px);position:relative;z-index:6;scroll-margin-top:68px}
+.contact-copy{max-width:650px}
+.contact-copy .keel-mono{color:#99b9ed;margin-bottom:25px}
+.contact-copy h2{font-family:var(--serif);font-size:clamp(44px,6.4vw,112px);line-height:.96;letter-spacing:-.033em;margin-bottom:30px}
+.contact-copy em{font-weight:400;font-style:italic;color:#a6c6ff}
+.contact-copy>p:last-child{font-size:14px;line-height:1.75;color:#b9c9e6;max-width:390px}
+.form{display:grid;gap:18px;align-content:start}
+.form label{font:700 10px/1.7 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#fff;display:grid;gap:8px}
+.form input,.form textarea,.form select{width:100%;min-height:44px;background:transparent;color:white;border:1px solid #ffffff6b;border-radius:3px;padding:13px 15px;font:500 13px var(--body)}
+.form select option{background:#07080c;color:#fff}
+.form input::placeholder,.form textarea::placeholder{color:#9eafca}
+.form textarea{min-height:128px;resize:vertical}
+.form button{background:#fff;color:#07080c;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:3px;font:700 10px var(--mono);letter-spacing:.19em;text-transform:uppercase;transition:transform .2s}
+.form button:hover{transform:translateY(-3px)}
+.form-note{font-size:11px;color:#c3d0e8;line-height:1.55}
+@media(min-width:761px) and (max-width:1100px){.keel-work-list{margin-left:64vw;width:32vw}.keel-head h1,.keel-head h2{font-size:4.7vw}}
+@media(max-width:760px){.keel-brand{width:54px}.keel-brand svg{width:21px}.keel-line-v{left:54px}.keel-index{left:51px;top:126px}.keel-cross-star{left:54px}.keel-apply{right:13px;top:17px}.keel-head{left:calc(54px + 18px);right:6vw;bottom:37vh}.keel-head h1,.keel-head h2{font-size:clamp(36px,8.4vw,52px)}.keel-sub{font-size:16px}.keel-lower{left:calc(54px + 18px);right:6vw;top:71vh;display:block}.keel-lower p{margin-top:15px;max-width:400px;font-size:12px;line-height:1.58}.keel-cross-line,.keel-cross-star{top:68vh}.keel-first-cloud{width:62vw}.keel-scroll-cue{bottom:13px;font-size:8px}.keel-ruler{left:54px}.keel-work-list{margin-left:calc(54px + 25px);width:auto;padding:12vh 7vw 18vh 0}.keel-item{min-height:47vh}.keel-item h2{font-size:clamp(26px,7vw,39px)}.keel-item p{font-size:12px}.keel-work-progress{left:10px;font-size:8px}.keel-chrome-cloud{width:46vw!important}.keel-work-footer{left:79px;right:12px;flex-direction:column;font-size:7px;gap:5px}.elosia-contact{padding:75px 7vw 90px calc(54px + 18px);grid-template-columns:1fr;gap:42px}.contact-copy h2{font-size:clamp(43px,10.5vw,68px)}}
+@media(max-width:400px){.keel-head{bottom:39vh}.keel-lower{top:70vh}.keel-lower p{font-size:11px}.keel-apply{font-size:8px}.keel-scroll-cue{font-size:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.keel-item{opacity:1;transform:none}.keel-chrome-cloud{transform:none!important}.keel-copy{filter:none!important;transform:none!important}}
+
+/* Studio Elosia wordmark and responsive readability improvements */
+.keel-brand-name{position:absolute;left:79px;top:27px;color:#fff;white-space:nowrap;font:700 10px/1.2 var(--mono);letter-spacing:.23em;text-transform:uppercase;text-shadow:0 2px 12px #163c6a70}
+.keel-head h1,.keel-head h2{text-wrap:balance}
+.keel-lower p{text-wrap:pretty}
+.keel-work-list .keel-item h2{text-wrap:balance}
+.keel-copy{contain:layout style}
+.keel-first-cloud,.keel-chrome-cloud{backface-visibility:hidden}
+@media(max-width:760px){.keel-brand-name{left:60px;top:28px;font-size:8px;letter-spacing:.13em}.keel-head h1,.keel-head h2{font-size:clamp(34px,8.2vw,51px)}.keel-apply{font-size:7px;letter-spacing:.08em;padding-left:9px;gap:7px}}
+@media(max-width:400px){.keel-brand-name{letter-spacing:.06em;font-size:7px}.keel-apply{right:7px;font-size:6.5px;max-width:175px;white-space:normal;line-height:1.35}.keel-apply .keel-arrow{flex:none}}
+
+html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:360vh}.keel-stage{height:100vh;min-height:0}.keel-head{left:6%;right:6%;bottom:36%;max-width:90%}.keel-head h1,.keel-head h2{font-size:clamp(29px,5.7vw,65px);text-wrap:balance}.keel-lower{left:6%;right:6%;top:70%;display:block}.keel-lower p{font-size:clamp(10px,1.5vw,14px);line-height:1.55;margin-top:8px;max-width:330px}.keel-cross-line{top:68%}.keel-cross-star{display:none}.keel-copy{filter:none!important}.keel-sub{font-size:clamp(14px,2.4vw,20px);margin-bottom:0}.keel-canvas{object-position:72% center}.mineral-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:1}.mineral-poster.loaded{visibility:hidden}.keel-work{min-height:45vh;display:grid;place-items:center;text-align:center;padding:35px 20px 70px}.keel-work p{font:400 25px/1.1 'Newsreader',serif}.demo-control{position:fixed;left:5%;right:5%;bottom:14px;z-index:99;display:flex;align-items:center;gap:12px;padding:8px 13px;background:#102b4eb3;border:1px solid #fff6;border-radius:99px;color:#fff;font:500 10px Inter,sans-serif;backdrop-filter:blur(8px)}.demo-control input{flex:1;min-width:40px;accent-color:white}.demo-control button{border:0;background:#e6f4ff;color:#15304c;border-radius:99px;padding:6px 12px;font-size:10px}.demo-brand{position:absolute;top:17px;left:6%;z-index:12;font:700 10px Inter,sans-serif;letter-spacing:.15em}.keel-copy .keel-tag{font-size:8px;white-space:normal}.keel-scroll-cue{display:none}@media(max-width:480px){.keel-head{bottom:42%}.keel-head h1,.keel-head h2{font-size:clamp(26px,8vw,40px)}.keel-lower{top:62%}.keel-cross-line{top:60%}.keel-lower p{font-size:11px}.keel-canvas,.mineral-poster{object-position:65% center}.keel-first-cloud{min-width:150px}.demo-control{left:3%;right:3%;gap:6px}.demo-control label{font-size:9px}}@media(prefers-reduced-motion:reduce){.demo-control input{accent-color:white}}
+</style></head><body><div class="keel-track" id="keel-track">
+      <div class="keel-stage" id="keel-stage"><span class="demo-brand">STUDIO ELOSIA / MINÉRAL</span>
+        <img id="mineralPoster" class="mineral-poster" src="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp" alt=""><canvas id="keel-canvas" class="keel-canvas" aria-hidden="true"></canvas>
+        <img class="keel-first-cloud" src="https://res.cloudinary.com/ce2yatay/image/upload/keel/cloud.webp" alt="" aria-hidden="true">
+        <div class="keel-cross-line" aria-hidden="true"></div>
+        <span class="keel-cross-star" aria-hidden="true">✧</span>
+        <div class="keel-copy" data-keel-show="opening" data-show="-1,-1,0.065,0.105">
+          <div class="keel-head">
+            <h1>Votre marque mérite<br>de marquer les esprits.</h1>
+            <p class="keel-sub">Des sites qui captivent.<br>Des images qui restent.</p>
+            
+          </div>
+          <div class="keel-lower">
+            <span class="keel-tag">STUDIO CRÉATIF · SUR MESURE</span>
+            <p>Nous imaginons des sites web vivants, des films de marque et des expériences digitales qui mettent votre activité en lumière. Chaque projet naît de votre histoire, jamais d’un modèle tout fait.</p>
+          </div>
+        </div>
+        <div class="keel-copy" id="standard" data-keel-show="standard" data-show="0.5,0.55,0.765,0.8">
+          <div class="keel-head">
+            <h2>L’art de donner vie<br>à votre différence.</h2>
+          </div>
+          <div class="keel-lower">
+            <span class="keel-tag">UNE SIGNATURE UNIQUE</span>
+            <p>De la première idée à la mise en ligne, Studio Elosia réunit direction artistique, design, mouvement et technologie pour faire de votre présence digitale une véritable expérience.</p>
+          </div>
+        </div>
+        
+      </div>
+    </div><section id="work" class="keel-work"><p>La matière devient une expérience.</p></section><div class="demo-control"><label for="timeline">Explorer le film</label><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Position du film"><button id="restart" type="button">Rejouer</button></div><script>'use strict';
+/* Studio Elosia — scroll-driven chrome film, progressive loading, gentle interpolation. */
+(() => {
+  const track=document.getElementById('keel-track');
+  const stage=document.getElementById('keel-stage');
+  const canvas=document.getElementById('keel-canvas');
+  const work=document.getElementById('work');
+  if(!track||!stage||!canvas||!work)return;
+  const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
+  if(!ctx)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small=innerWidth<760;
+  const lightWidth=small?640:960;
+  const sharpenWidth=(small||Math.max(innerWidth,innerHeight*16/9)*Math.min(devicePixelRatio||1,2)<1300)?1280:1920;
+  canvas.width=sharpenWidth;
+  canvas.height=Math.round(sharpenWidth*1080/1932);
+  const N=181;
+  const light=new Array(N);
+  const loading=new Set();
+  const queued=new Set();
+  const failed=new Set();
+  const sharp=new Map();
+  const sharpRequests=new Set();
+  const sharpMax=5;
+  const queue=[];
+  let active=0,shown=0,target=0,previous=performance.now(),lastDraw=-1;
+  let stillIndex=-1,stillSince=performance.now(),stillBlend=0,sharpVisible=null;
+  let currentLabel='',lastWorkFraction=-1;
+  let paintRevision=0,lastPaintRevision=-1;
+  const sharpFailed=new Set();
+  const opening=document.querySelector('[data-keel-show="opening"]');
+  const standard=document.querySelector('[data-keel-show="standard"]');
+  const firstCloud=document.querySelector('.keel-first-cloud');
+  const clouds=[...document.querySelectorAll('.keel-chrome-cloud')];
+  const cards=[...document.querySelectorAll('.keel-item')];
+  const indexLinks=[...document.querySelectorAll('.keel-index a')];
+  const indexLabel=document.querySelector('.keel-index-label');
+  const workPct=document.querySelector('.keel-work-progress');
+  const cue=document.querySelector('.keel-scroll-cue');
+  const base='https://res.cloudinary.com/ce2yatay/video/upload/';
+  const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+  const url=(index,quality)=>{
+    const t=Math.max(0,(index-.5)/12).toFixed(3);
+    return base+'so_'+t+',w_'+(quality==='light'?lightWidth:sharpenWidth)+',q_'+(quality==='light'?40:80)+'/keel/film.webp';
+  };
+  // Frames start at the beginning, then cover the entire timeline coarse-to-fine.
+  function enqueue(i){if(i<0||i>=N||queued.has(i))return;queued.add(i);queue.push(i)}
+  enqueue(0);enqueue(180);
+  for(const step of [32,16,8,4,2])for(let i=0;i<N;i+=step)enqueue(i);
+  
+  // Prioritize the frames around the visitor's current scroll position.
+  // This avoids waiting for the entire film to download after a fast scroll.
+  let lastPriorityIndex=-1;
+  function prioritizeFrame(index){
+    const focus=Math.max(0,Math.min(N-1,Math.round(index)));
+    if(focus===lastPriorityIndex)return;
+    lastPriorityIndex=focus;
+    const preferred=[focus,focus-1,focus+1,focus-2,focus+2,focus-4,focus+4,focus-8,focus+8];
+    for(let k=preferred.length-1;k>=0;k--){
+      const i=preferred[k];
+      if(i<0||i>=N||light[i]||loading.has(i)||failed.has(i))continue;
+      const pos=queue.indexOf(i);
+      if(pos>=0)queue.splice(pos,1);
+      else queued.add(i);
+      queue.unshift(i);
+    }
+    pump();
+  }
+    function pump(){
+    while(active<8 && queue.length){
+      const i=queue.shift();
+      if(light[i]||loading.has(i))continue;
+      active++;loading.add(i);
+      const img=new Image();
+      img.onload=()=>{light[i]=img;document.getElementById('mineralPoster')?.classList.add('loaded');paintRevision++;loading.delete(i);active--;pump()};
+      img.onerror=()=>{failed.add(i);loading.delete(i);active--;pump()};
+      img.decoding='async';img.src=url(i,'light');
+    }
+  }
+  pump();
+  function requestSharp(i){
+    if(sharp.has(i)||sharpRequests.has(i)||sharpFailed.has(i))return;
+    sharpRequests.add(i);
+    const img=new Image();
+    img.onload=()=>{
+      sharpRequests.delete(i);sharp.set(i,img);paintRevision++;
+      if(sharp.size>sharpMax){const oldest=sharp.keys().next().value;sharp.delete(oldest)}
+      if(stillIndex===i){sharpVisible=i;stillBlend=reduce?1:0}
+    };
+    img.onerror=()=>{sharpRequests.delete(i);sharpFailed.add(i)};
+    img.decoding='async';img.src=url(i,'sharp');
+  }
+  // Draw cropped to stage aspect; on tall screens prefer framing the statue near 72% x.
+  function drawCover(img,xBias){
+    if(!img?.naturalWidth)return;
+    const iw=img.naturalWidth,ih=img.naturalHeight,cw=canvas.width,ch=canvas.height;
+    const fit=Math.max(cw/iw,ch/ih),sw=cw/fit,sh=ch/fit;
+    const sx=(iw-sw)*xBias,sy=(ih-sh)*.5;
+    ctx.drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
+  }
+  // Select the nearest decoded pair, not only the exact indices. During
+  // progressive loading this prevents abrupt freezes at unloaded frames.
+  function surroundingFrames(position){
+    const lower=Math.floor(position),upper=Math.ceil(position);
+    let lo=-1,hi=-1;
+    for(let i=lower;i>=0;i--)if(light[i]){lo=i;break}
+    for(let i=upper;i<N;i++)if(light[i]){hi=i;break}
+    return {lo,hi};
+  }
+    function nearestFrame(n){
+    for(let d=0;d<N;d++){const lo=Math.floor(n)-d,hi=Math.ceil(n)+d;
+      if(lo>=0&&light[lo])return light[lo];
+      if(hi<N&&light[hi])return light[hi];}
+    return null;
+  }
+  const dissolveSize=canvas.width/90;
+  const dissolveCells=[];
+  for(let y=0;y<Math.ceil(canvas.height/dissolveSize);y++){
+    for(let x=0;x<90;x++){
+      const xx=(x+.5)/90,yy=(y+.5)/Math.ceil(canvas.height/dissolveSize);
+      const distance=Math.min(1,Math.hypot((xx-.5)/.63,(yy-.46)/.57));
+      const hash=((Math.sin(x*127.1+y*311.7)*43758.5453)%1+1)%1;
+      dissolveCells.push({
+        x:x*dissolveSize,y:y*dissolveSize,
+        gone:.62*distance+.38*hash,hash,
+        dx:(xx-.5)*canvas.width*.6,
+        dy:(yy-.46)*canvas.height*.8,
+        color:hash>.82?'#f8fbff':hash>.68?'#99baf1':'#163f83'
+      });
+    }
+  }
+    function drawFilm(f,d,dt){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const atRest=Math.abs(target-shown)<.0003;
+    const exact=(atRest?Math.round(clamp(f)*180):clamp(f)*180),lo=Math.floor(exact),hi=Math.min(180,lo+1),blend=exact-lo;
+    const bias=.72-.22*smooth(0,.3,f);
+    const around=surroundingFrames(exact);
+    const low=around.lo>=0?light[around.lo]:null;
+    const high=around.hi>=0?light[around.hi]:null;
+    if(low)drawCover(low,bias);
+    else if(high)drawCover(high,bias);
+    if(!reduce&&low&&high&&around.hi>around.lo){
+      ctx.globalAlpha=clamp((exact-around.lo)/(around.hi-around.lo));
+      drawCover(high,bias);
+      ctx.globalAlpha=1;
+    }
+    const index=Math.round(exact);
+    if(!atRest||index!==stillIndex){stillIndex=index;stillSince=performance.now();sharpVisible=null;stillBlend=0;}
+    else if(performance.now()-stillSince>140 && light[index])requestSharp(index);
+    if(sharp.has(index)&&sharpVisible===index){
+      stillBlend=reduce?1:Math.min(1,stillBlend+dt/.3);
+      ctx.globalAlpha=stillBlend;drawCover(sharp.get(index),bias);ctx.globalAlpha=1;
+    }
+    if(d>0){
+      // Dissolve positions and thresholds are generated once, not 13,000
+      // trigonometric/hash calls on every animation frame.
+      const threshold=d*1.12;
+      for(let i=0;i<dissolveCells.length;i++){
+        const c=dissolveCells[i];
+        if(threshold<=c.gone)continue;
+        ctx.clearRect(c.x,c.y,dissolveSize+1,dissolveSize+1);
+        const age=threshold-c.gone;
+        if(age<.07&&c.hash>.48){
+          ctx.fillStyle=c.color;
+          ctx.fillRect(c.x+c.dx*age,c.y+c.dy*age,dissolveSize*.3,dissolveSize*.3);
+        }
+      }
+    }
+  }
+  function visibility(el,opacity){
+    if(!el)return;
+    el.style.opacity=opacity.toFixed(3);
+    el.style.transform=reduce?'none':'translateY('+((1-opacity)*20).toFixed(1)+'px)';
+    el.style.filter='none';
+    el.style.visibility=opacity<.005?'hidden':'visible';
+  }
+  function updateCopy(f,d){
+    const first=1-smooth(.065,.105,f);
+    const second=smooth(.5,.55,f)*(1-smooth(.765,.8,f));
+    visibility(opening,first*(1-d));
+    visibility(standard,second*(1-d));
+    if(firstCloud){
+      const a=smooth(.4,.85,d);
+      firstCloud.style.opacity=String(a);
+      firstCloud.style.transform='translate(-50%,-50%) scale('+(0.78+.22*a)+')';
+    }
+    const label=work.getBoundingClientRect().top<innerHeight*.5?'NOS SAVOIR-FAIRE':f>=.82?'NOTRE SIGNATURE':f>=.30?'NOTRE EXIGENCE':'';
+    if(label!==currentLabel){currentLabel=label;if(indexLabel)indexLabel.textContent=label;}
+    const activeTick=label==='NOS SAVOIR-FAIRE'?3:label==='NOTRE SIGNATURE'?2:label==='NOTRE EXIGENCE'?1:0;
+    indexLinks.forEach((a,i)=>{a.classList.toggle('current',i===activeTick);if(i===activeTick)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    if(cue)cue.style.opacity=String(1-smooth(.7,.93,shown));
+  }
+  function updateWork(t,now){
+    const rect=work.getBoundingClientRect();
+    const within=rect.top<innerHeight&&rect.bottom>0;
+    const progress=clamp((innerHeight-rect.top)/(Math.max(1,rect.height)));
+    if(workPct){workPct.classList.toggle('show',within);if(within&&Math.round(progress*100)!==lastWorkFraction){lastWorkFraction=Math.round(progress*100);workPct.textContent=lastWorkFraction+'%';}}
+    if(!within)return;
+    cards.forEach(card=>{const r=card.getBoundingClientRect();card.classList.toggle('visible',r.top<innerHeight*.84&&r.bottom>0)});
+    clouds.forEach((cloud,i)=>{
+      if(reduce){cloud.style.transform=i%2?'scaleX(-1)':'none';return;}
+      const rates=[-.1,.08,.14,-.07,.24,.05];
+      const drift=(rates[i%rates.length])*Math.max(0,-rect.top);
+      const bob=Math.sin(now*.00032+i*2)*8;
+      cloud.style.transform='translate3d(0,'+(drift+bob).toFixed(1)+'px,0)'+(i%2?' scaleX(-1)':'');
+    });
+  }
+  function frame(now){
+    const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;
+    const rect=track.getBoundingClientRect();
+    target=clamp(-rect.top/Math.max(1,track.offsetHeight-innerHeight));
+    shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*9));
+    const film=clamp(shown/.9),d=clamp((shown-.9)/.1);
+    if(rect.bottom>0&&rect.top<innerHeight)prioritizeFrame(film*180);
+    // The sharp image is requested after a stationary hold, even if the light canvas hasn't moved.
+    if(rect.bottom>0&&rect.top<innerHeight){
+      const targetIndex=Math.round(film*180);
+      if(Math.abs(target-shown)<.0003&&targetIndex===stillIndex&&performance.now()-stillSince>140&&light[targetIndex]){
+        requestSharp(targetIndex);
+      }
+      const drawing=Math.round(film*180*1000)/1000+d*1000+stillBlend;
+      const sharpening=sharpVisible===stillIndex&&stillBlend<1;
+      if(Math.abs(drawing-lastDraw)>.00001||paintRevision!==lastPaintRevision||Math.abs(target-shown)>.00001||sharpening){
+        canvas.style.objectPosition=(72-22*smooth(0,.3,film)).toFixed(2)+'% center';
+        drawFilm(film,d,dt);lastDraw=drawing;lastPaintRevision=paintRevision;
+      }
+    }
+    updateCopy(film,d);
+    updateWork(shown,now);
+    requestAnimationFrame(frame);
+  }
+  // Ruler: 100px ticks, each third one is longer.
+  const ruler=document.querySelector('.keel-ruler-ticks');
+  if(ruler){
+    function drawTicks(){
+      ruler.replaceChildren();
+      for(let y=300;y<work.offsetHeight;y+=300){
+        const line=document.createElement('i');line.style.top=y+'px';ruler.appendChild(line);
+      }
+    }
+    drawTicks();addEventListener('resize',drawTicks,{passive:true});
+  }
+  indexLinks.forEach((link,i)=>link.addEventListener('click',event=>{
+    event.preventDefault();
+    const trackTop=window.scrollY+track.getBoundingClientRect().top;
+    const distance=track.offsetHeight-innerHeight;
+    const destination=i===3?window.scrollY+work.getBoundingClientRect().top:trackTop+distance*([0,.27,.738][i]||0);
+    window.scrollTo({top:destination,behavior:reduce?'instant':'smooth'});
+  }));
+  requestAnimationFrame(frame);
+})();
+const trackEl=document.getElementById('keel-track'),slider=document.getElementById('timeline');const distance=()=>Math.max(1,trackEl.offsetHeight-innerHeight);slider.addEventListener('input',()=>window.scrollTo(0,distance()*Number(slider.value)/1000));window.addEventListener('scroll',()=>{slider.value=String(Math.min(1000,Math.round(scrollY/distance()*1000)))},{passive:true});document.getElementById('restart').addEventListener('click',()=>window.scrollTo(0,0));</script></body></html>
