@@ -509,3 +509,143 @@ body{font-family:var(--body);font-weight:500}
  .keel-work-list .keel-item h2{font-size:clamp(26px,7vw,39px)}
  .elosia-contact .contact-copy h2{font-size:clamp(40px,10.3vw,64px)}
 }
+
+/* Cinematic playback: optional automatic scrolling, with a persistent pause. */
+html.auto-scrolling{scroll-behavior:auto!important}
+.keel-playback{
+  position:fixed;z-index:92;bottom:max(24px,env(safe-area-inset-bottom));left:8.4vw;
+  display:flex;align-items:center;gap:12px;transition:opacity .25s ease,visibility .25s ease;
+}
+.keel-playback.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.keel-auto-toggle{
+  display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:5px 16px 5px 6px;
+  border-radius:999px;border:1px solid rgba(239,249,255,.62);
+  background:linear-gradient(125deg,rgba(8,28,58,.65),rgba(52,101,153,.48));
+  color:#fff;font:700 11px/1.2 var(--mono);letter-spacing:.015em;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 #ffffff35,0 8px 26px #10274640;
+}
+.keel-auto-toggle:hover{background:linear-gradient(125deg,#204a7ba6,#5484b7a3)}
+.keel-auto-toggle:disabled{opacity:.55;cursor:default}
+.keel-play-icon{
+  width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#dff5ff,#91b7de);color:#16365a;font-size:12px;
+}
+.keel-auto-progress{display:block;width:52px;height:2px;background:#ffffff45;overflow:hidden;border-radius:5px}
+.keel-auto-progress i{display:block;width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left center}
+.keel-stage{min-height:0}
+.keel-copy{will-change:opacity,transform}
+.keel-copy .keel-lower{grid-template-columns:minmax(0,200px) minmax(0,440px);gap:clamp(10px,1vw,18px)}
+.keel-copy .keel-lower .keel-tag{white-space:normal;line-height:1.35}
+.keel-scroll-cue{pointer-events:none}
+/* A darker glass enclosure, with blue-chrome reflections instead of a pale wash. */
+.elosia-contact{
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(119,176,232,.33),transparent 42%),
+    radial-gradient(ellipse at 93% 90%,rgba(60,114,188,.25),transparent 48%),
+    linear-gradient(145deg,#294e7a 0%,#132c4e 44%,#0a1a31 100%);
+  border-top:1px solid rgba(224,242,255,.29);
+  color:#f5faff;
+}
+.elosia-contact::before{opacity:.25}
+.contact-soft-glow{opacity:.35}
+.elosia-contact .contact-copy h2,.elosia-contact .contact-copy h2 em{color:#f4faff!important;text-shadow:none!important}
+.elosia-contact .contact-copy .keel-mono{color:#a7c6e8!important}
+.elosia-contact .contact-copy>p:last-child{color:#d8e6f4!important}
+.elosia-contact .contact-eyebrow{color:#eaf6ff;background:#b8d9f51f;border-color:#daefff54;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.elosia-contact .contact-dot{background:#d9f1ff;box-shadow:0 0 0 4px #d9f1ff26}
+.elosia-contact .form{
+  min-width:0;
+  background:linear-gradient(145deg,rgba(188,220,246,.23),rgba(98,145,192,.12) 48%,rgba(155,191,227,.17));
+  border-color:#cfe9ff68;
+  box-shadow:inset 0 1px 0 #edfaff6b,inset 0 -1px 0 #b0d7ff21,0 25px 70px #020d2090;
+  backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+}
+.elosia-contact .form label{color:#e5f1ff}
+.elosia-contact .form input,.elosia-contact .form textarea,.elosia-contact .form select{
+  background:linear-gradient(145deg,#081b3580,#21476969);
+  color:#f7fbff;
+  border-color:#bedcf45c;
+  box-shadow:inset 0 1px 5px #06142648;
+  min-width:0;
+}
+.elosia-contact .form input::placeholder,.elosia-contact .form textarea::placeholder{color:#a5bad1}
+.elosia-contact .form select{color-scheme:dark}
+.elosia-contact .form select option{background:#1b3657;color:white}
+.elosia-contact .form input:focus,.elosia-contact .form textarea:focus,.elosia-contact .form select:focus{background:#153758b8;color:#fff;border-color:#d8f1ff;box-shadow:0 0 0 3px #8cc7f52b}
+.elosia-contact .form-note{color:#b9cde3}
+.contact-chrome-cloud{position:absolute;z-index:0;pointer-events:none;width:clamp(200px,28vw,440px);height:auto;left:4%;bottom:3%;opacity:.48;filter:drop-shadow(0 22px 30px #030e2066);transform:rotate(-8deg)}
+.contact-orb-one{opacity:.75;left:-9%;bottom:-10%}
+.contact-orb-two{opacity:.76;right:5%;top:5%}
+@media(max-width:760px){
+  html{scroll-padding-top:64px}
+  .keel-hud{height:64px;background:linear-gradient(180deg,#0b24475c,transparent)}
+  .keel-brand{width:39px;height:64px}
+  .keel-brand svg{width:18px;height:23px}
+  .keel-brand-name{left:43px;top:26px;font-size:11px;letter-spacing:.045em}
+  .keel-hud .keel-apply{right:12px!important;inset-inline-end:12px!important;top:12px;max-width:155px;min-height:40px;padding-left:13px;font-size:9px!important;white-space:nowrap;gap:8px}
+  .keel-hud .keel-apply .keel-arrow{width:28px;height:28px}
+  .keel-line-h{top:64px}
+  .keel-line-v,.keel-dot-grid,.keel-index,.keel-cross-line,.keel-cross-star{display:none}
+  .keel-track{height:680svh}
+  .keel-stage{height:100svh;min-height:0;background:linear-gradient(180deg,#3d69c4 0%,#507ecb 51%,#264e83 100%)}
+  .keel-canvas{top:0;bottom:auto;height:56%;width:100%;object-fit:cover;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
+  .keel-first-cloud{top:35%;width:min(72vw,340px)}
+  .keel-copy{
+    inset:auto 0 0;top:47%;bottom:calc(65px + env(safe-area-inset-bottom));height:auto;
+    padding:0 clamp(21px,6vw,34px);display:flex;flex-direction:column;justify-content:center;gap:12px;contain:none;
+  }
+  .keel-head,.keel-copy .keel-lower{
+    position:static;inset:auto;left:auto;top:auto;bottom:auto;right:auto;display:block;
+    max-width:none;width:100%;padding:0;
+  }
+  .keel-head h1,.keel-head h2{
+    font-size:clamp(32px,8.7vw,47px);line-height:1.03;letter-spacing:-.03em!important;
+    margin-bottom:8px;text-wrap:pretty;
+  }
+  .keel-head .keel-sub{font-size:clamp(15px,4vw,18px);line-height:1.2;margin-bottom:12px}
+  .keel-head .keel-btn{margin:0;min-height:40px}
+  .keel-copy .keel-tag{font-size:9px;padding:6px 10px}
+  .keel-copy .keel-lower p{margin-top:7px;line-height:1.47;font-size:clamp(11px,3vw,13px);max-width:unset;text-wrap:pretty}
+  .keel-scroll-cue{display:none}
+  .keel-playback{left:clamp(21px,6vw,34px);bottom:max(13px,env(safe-area-inset-bottom));gap:10px}
+  .keel-auto-toggle{min-height:40px;font-size:10px}
+  .keel-auto-progress{width:46px}
+  .keel-work{min-height:0;background:linear-gradient(180deg,#416caf 0%,#5888cf 100%)}
+  .keel-ruler{left:19px}
+  .keel-work-progress{display:none!important}
+  .keel-work-list{width:auto;margin-left:0;padding:40px 24px 110px 37px}
+  .keel-item{min-height:0;padding:48px 0;max-width:100%;gap:0;position:relative}
+  .keel-item:not(:last-child){border-bottom:1px solid #ffffff36}
+  .keel-item h2,.keel-work-list .keel-item h2{font-size:clamp(28px,8.4vw,40px);line-height:1.09}
+  .keel-item p,.keel-work-list .keel-item p{font-size:14px;line-height:1.65}
+  .keel-item .keel-tag{margin-bottom:13px}
+  .keel-chrome-cloud{width:37vw!important;left:auto!important;right:-11%;opacity:.4}
+  .keel-work-footer{left:37px;right:24px;bottom:25px;font-size:9px;letter-spacing:.04em}
+  .elosia-contact{padding:68px 21px 65px;gap:29px;grid-template-columns:minmax(0,1fr);scroll-margin-top:0}
+  .elosia-contact .contact-copy h2{font-size:clamp(42px,11vw,62px);line-height:1.04;margin-bottom:17px}
+  .elosia-contact .contact-copy .keel-mono{font-size:9px;letter-spacing:.1em;margin-bottom:14px}
+  .elosia-contact .form{padding:22px 18px;border-radius:28px;gap:17px}
+  .elosia-contact .form input,.elosia-contact .form textarea,.elosia-contact .form select{font-size:16px;padding:13px;min-height:50px}
+  .contact-chrome-cloud{width:62vw;left:auto;right:-23%;bottom:12%;opacity:.35}
+  .contact-orb-one{left:-33%;bottom:-5%}
+  .contact-orb-two{right:-9%;top:6%}
+}
+@media(max-width:760px) and (max-height:700px){
+  .keel-canvas{height:49%}
+  .keel-copy{top:39%;gap:7px;bottom:60px}
+  .keel-head h1,.keel-head h2{font-size:clamp(29px,8vw,39px);line-height:1.02}
+  .keel-head .keel-sub{font-size:14px;margin-bottom:9px}
+  .keel-copy .keel-lower p{font-size:11px;line-height:1.38}
+  .keel-copy .keel-tag{font-size:8px;padding:5px 9px}
+}
+@media(max-width:350px){
+  .keel-brand-name{font-size:9px}
+  .keel-hud .keel-apply{max-width:138px;font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .keel-auto-toggle{display:none}
+  .keel-auto-progress{display:none}
+}
