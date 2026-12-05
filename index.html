@@ -23,13 +23,13 @@
 </section>
 <section class="motion-section section-shell" id="art" aria-labelledby="motion-title">
 <div class="section-top"><span class="chapter"><i></i> 02 — Matière &amp; mouvement</span><span class="micro">EXPLORATION CRÉATIVE / 01</span></div>
-<div class="motion-heading reveal"><h2 class="display" id="motion-title">Le mouvement<br>change <em>tout.</em></h2><p>La matière devient une émotion. Le digital devient une expérience.</p></div>
+<div class="motion-heading reveal"><h2 class="display" id="motion-title">Le mouvement<br>change <em>tout.</em></h2><p>La matière devient une émotion. Lancez le film, ou faites glisser le curseur pour explorer chaque instant à votre rythme.</p></div>
 <div class="film-window reveal" id="filmWindow">
 <img class="film-poster" src="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp" alt="" loading="lazy" decoding="async">
 <video id="studioFilm" muted loop playsinline preload="none" aria-label="Exploration visuelle de sculptures chromées" poster="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp" data-src="https://res.cloudinary.com/ce2yatay/video/upload/keel/film.mp4"></video>
 <div class="film-shade"></div>
 <div class="film-caption"><span class="film-live"><i></i> Étude de mouvement</span><span>MATIÈRE. LUMIÈRE. ÉMOTION.</span></div>
-<div class="film-controls"><button type="button" class="round-control" id="filmToggle" aria-label="Lire le film" aria-pressed="false"><span id="filmIcon" aria-hidden="true">▶</span></button><span id="filmLabel">Lire l'exploration</span><span class="film-track"><i></i></span><span class="film-time">00:15</span></div>
+<div class="film-controls"><button type="button" class="round-control" id="filmToggle" aria-label="Lire le film" aria-pressed="false"><span id="filmIcon" aria-hidden="true">▶</span></button><span id="filmLabel">Lire l'exploration</span><input class="film-scrub" id="filmScrub" type="range" min="0" max="15" step="0.05" value="0" aria-label="Explorer le film image par image"><span class="film-time">00:00 / 00:15</span></div>
 </div>
 <p class="art-caption">Exploration visuelle d'inspiration — une démonstration de matière et de mouvement, et non une réalisation client.</p>
 </section>
@@ -44,13 +44,34 @@
 <p class="fineprint">Chaque projet fait l'objet d'un devis personnalisé. Les services tiers, licences et hébergements éventuels sont précisés dans le devis. La maintenance mensuelle concerne le site et ses évolutions, pas la réalisation d'une nouvelle vidéo chaque mois.</p>
 </section>
 <section class="world section-shell" id="univers">
-<div class="section-top"><span class="chapter"><i></i> 04 — L'univers créatif</span><span class="micro">DIRECTION ARTISTIQUE</span></div>
-<h2 class="display reveal">Tout commence<br>par une <em>atmosphère.</em></h2>
-<div class="gallery">
-<figure class="gallery-card gallery-wide reveal" data-tilt><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=83" alt="Architecture intérieure contemporaine" loading="lazy"><figcaption><span>01 / ESPACE</span><b>La précision.</b></figcaption></figure>
-<figure class="gallery-card reveal" data-tilt><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=83" alt="Ambiance chaleureuse d'un restaurant" loading="lazy"><figcaption><span>02 / ATMOSPHÈRE</span><b>L'émotion.</b></figcaption></figure>
-<figure class="gallery-card reveal" data-tilt><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=83" alt="Composition culinaire élégante" loading="lazy"><figcaption><span>03 / DÉTAIL</span><b>Le caractère.</b></figcaption></figure>
-</div><p class="art-caption">Planches d'inspiration et références visuelles, non présentées comme des projets clients.</p>
+<div class="section-top"><span class="chapter"><i></i> 04 — Le laboratoire</span><span class="micro">EXPÉRIENCE INTERACTIVE / 02</span></div>
+<div class="lab-heading reveal"><h2 class="display">Et si c’était<br><em>votre univers ?</em></h2><p>Une même idée, des identités totalement différentes. Prenez les commandes et explorez une direction artistique en temps réel.</p></div>
+<div class="design-lab reveal" id="designLab" data-mood="mineral" data-device="desktop">
+<div class="lab-sidebar">
+<span class="micro">01 / DIRECTION ARTISTIQUE</span>
+<div class="lab-moods" role="group" aria-label="Choisir une direction artistique">
+<button type="button" class="mood-choice active" data-mood-choice="mineral" aria-pressed="true"><span class="mood-swatch mineral"></span><span><b>Minéral</b><small>Épuré &amp; sculptural</small></span><i></i></button>
+<button type="button" class="mood-choice" data-mood-choice="solar" aria-pressed="false"><span class="mood-swatch solar"></span><span><b>Solaire</b><small>Chaleureux &amp; sensoriel</small></span><i></i></button>
+<button type="button" class="mood-choice" data-mood-choice="nocturne" aria-pressed="false"><span class="mood-swatch nocturne"></span><span><b>Nocturne</b><small>Intense &amp; immersif</small></span><i></i></button>
+</div>
+<span class="micro">02 / FORMAT</span>
+<div class="lab-devices" role="group" aria-label="Format de la maquette"><button type="button" data-device-choice="desktop" aria-pressed="true">Ordinateur</button><button type="button" data-device-choice="mobile" aria-pressed="false">Mobile</button></div>
+<p class="lab-description" id="labDescription" aria-live="polite">Une composition aérienne, des nuances de pierre et une élégance intemporelle.</p>
+<a class="lab-cta" href="#contact" id="labRequest" data-offer="Site vivant">Imaginer mon site <span>↗</span></a>
+</div>
+<div class="lab-stage">
+<div class="lab-stage-top"><span><i></i> APERÇU EN DIRECT</span><span id="labDeviceLabel">ORDINATEUR</span></div>
+<div class="lab-device"><div class="lab-device-bar"><i></i><i></i><i></i><span>CONCEPT / ELOSIA</span></div>
+<div class="concept-page" id="conceptPage">
+<div class="concept-nav"><span id="conceptBrand">ATELIER.</span><span>Une autre façon de voir</span></div>
+<div class="concept-image"><img id="conceptImage" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=83" alt="Architecture intérieure contemporaine" loading="lazy" decoding="async"></div>
+<div class="concept-copy"><span id="conceptKicker">L’ART DU DÉTAIL</span><strong id="conceptTitle">L’essentiel prend forme.</strong><span id="conceptSub">Un espace pensé pour vous.</span><span class="concept-button">Découvrir <i>↗</i></span></div>
+<div class="concept-footer"><span>01 — IDENTITÉ</span><span>02 — EXPÉRIENCE</span></div>
+</div></div>
+<div class="lab-stage-bottom"><span>CONCEPT FICTIF / DÉMONSTRATION</span><span>DESIGN RESPONSIVE</span></div>
+</div>
+</div>
+<p class="art-caption">Maquettes interactives d'inspiration. Chaque site client est conçu sur mesure.</p>
 </section>
 <section class="method section-shell" id="methode">
 <div class="section-top"><span class="chapter"><i></i> 05 — La méthode</span><span class="micro">DE L'IDÉE À LA RÉALITÉ</span></div>
