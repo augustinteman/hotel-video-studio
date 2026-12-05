@@ -56,7 +56,7 @@
     const focus=Math.max(0,Math.min(N-1,Math.round(index)));
     if(focus===lastPriorityIndex)return;
     lastPriorityIndex=focus;
-    const preferred=[focus,focus-1,focus+1,focus-2,focus+2,focus-4,focus+4,focus-8,focus+8];
+    const preferred=[focus,focus+1,focus+2,focus+3,focus+4,focus-1,focus-2,focus+6,focus+8,focus+12,focus-4];
     for(let k=preferred.length-1;k>=0;k--){
       const i=preferred[k];
       if(i<0||i>=N||light[i]||loading.has(i)||failed.has(i))continue;
@@ -176,7 +176,7 @@
     el.style.visibility=opacity<.005?'hidden':'visible';
   }
   function updateCopy(f,d){
-    const first=1-smooth(.065,.105,f);
+    const first=1-smooth(small?.09:.065,small?.14:.105,f);
     const second=smooth(.5,.55,f)*(1-smooth(.765,.8,f));
     visibility(opening,first*(1-d));
     visibility(standard,second*(1-d));
@@ -206,12 +206,60 @@
       cloud.style.transform='translate3d(0,'+(drift+bob).toFixed(1)+'px,0)'+(i%2?' scaleX(-1)':'');
     });
   }
-  function frame(now){
+  // Opt-in cinematic playback: a single animation loop drives actual page
+  // position, and manual interaction immediately returns control to the visitor.
+  const autoButton=document.getElementById('autoScroll');
+  const autoText=document.getElementById('autoScrollText');
+  const autoProgress=document.querySelector('.keel-auto-progress i');
+  const playback=document.querySelector('.keel-playback');
+  let autoPlaying=false,autoY=0;
+  function setAuto(value){
+    autoPlaying=Boolean(value)&&!reduce;
+    if(autoPlaying){
+      autoY=window.scrollY;
+      document.documentElement.classList.add('auto-scrolling');
+    }else document.documentElement.classList.remove('auto-scrolling');
+    if(autoButton){
+      autoButton.setAttribute('aria-pressed',String(autoPlaying));
+      autoButton.setAttribute('aria-label',autoPlaying?'Mettre la lecture automatique en pause':'Lancer le défilement automatique');
+      const icon=autoButton.querySelector('.keel-play-icon');
+      if(icon)icon.textContent=autoPlaying?'Ⅱ':'▶';
+    }
+    if(autoText)autoText.textContent=autoPlaying?'Mettre en pause':'Lecture automatique';
+  }
+  if(autoButton){
+    autoButton.disabled=reduce;
+    if(reduce)autoText.textContent='Défilement manuel';
+    autoButton.addEventListener('click',()=>setAuto(!autoPlaying));
+  }
+  function stopAuto(){if(autoPlaying)setAuto(false)}
+  window.addEventListener('wheel',stopAuto,{passive:true});
+  window.addEventListener('touchstart',e=>{if(!e.target.closest?.('#autoScroll'))stopAuto()},{passive:true});
+  window.addEventListener('keydown',e=>{if(['Escape','ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!e.target.closest?.('#autoScroll'))stopAuto()});
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('#autoScroll'))stopAuto()},{passive:true});
+  document.addEventListener('focusin',e=>{if(e.target.closest?.('#contactForm'))stopAuto()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto()});
+  function autoStep(dt){
+    if(!autoPlaying)return;
+    const stopAt=window.scrollY+document.getElementById('contact').getBoundingClientRect().top-68;
+    const trackEnd=window.scrollY+track.getBoundingClientRect().bottom-stage.offsetHeight;
+    const inFilm=autoY<trackEnd;
+    // Keep a steady cinematic cadence, then let visitors read the service list.
+    const filmDistance=Math.max(1,track.offsetHeight-stage.offsetHeight);
+    const speed=inFilm?filmDistance/36:innerHeight*.23;
+    autoY=Math.min(stopAt,autoY+speed*dt);
+    window.scrollTo({top:autoY,behavior:'instant'});
+    if(autoY>=stopAt-1)setAuto(false);
+  }
+    function frame(now){
     const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;
+    autoStep(dt);
     const rect=track.getBoundingClientRect();
-    target=clamp(-rect.top/Math.max(1,track.offsetHeight-innerHeight));
-    shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*9));
+    target=clamp(-rect.top/Math.max(1,track.offsetHeight-stage.offsetHeight));
+    shown=reduce||autoPlaying?target:shown+(target-shown)*(1-Math.exp(-dt*(small?5.8:5.2)));
     const film=clamp(shown/.9),d=clamp((shown-.9)/.1);
+    if(autoProgress)autoProgress.style.transform='scaleX('+shown.toFixed(4)+')';
+    if(playback){const atContact=document.getElementById('contact').getBoundingClientRect().top<innerHeight*.55;playback.classList.toggle('is-hidden',atContact||(!autoPlaying&&rect.bottom<stage.offsetHeight*.35));}
     if(rect.bottom>0&&rect.top<innerHeight)prioritizeFrame(film*180);
     // The sharp image is requested after a stationary hold, even if the light canvas hasn't moved.
     if(rect.bottom>0&&rect.top<innerHeight){
@@ -244,7 +292,7 @@
   indexLinks.forEach((link,i)=>link.addEventListener('click',event=>{
     event.preventDefault();
     const trackTop=window.scrollY+track.getBoundingClientRect().top;
-    const distance=track.offsetHeight-innerHeight;
+    const distance=track.offsetHeight-stage.offsetHeight;
     const destination=i===3?window.scrollY+work.getBoundingClientRect().top:trackTop+distance*([0,.27,.738][i]||0);
     window.scrollTo({top:destination,behavior:reduce?'instant':'smooth'});
   }));
