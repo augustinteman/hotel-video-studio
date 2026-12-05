@@ -116,10 +116,10 @@ if(contactForm){
       const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
       const result=await response.json();
       if(!response.ok||result.success===false||result.success==='false')throw Error('Échec de transmission');
-      if(note){note.textContent='Demande transmise. Merci ! Nous vous recontacterons dès que possible.';note.style.color='#c4e6d3'}
+      if(note){note.textContent='Demande transmise. Merci ! Nous vous recontacterons dès que possible.';note.style.color='#21694d'}
       form.reset();
     }catch{
-      if(note){note.textContent='Impossible de confirmer l’envoi. Réessayez ou écrivez à augustinteman@gmail.com.';note.style.color='#ffd0c6'}
+      if(note){note.textContent='Impossible de confirmer l’envoi. Réessayez ou écrivez à augustinteman@gmail.com.';note.style.color='#a33d34'}
     }finally{
       if(button){button.disabled=false;button.style.opacity=''}
     }

@@ -21,12 +21,12 @@ if (root) {
       secondaryCta={{ label: "Voir nos offres", href: "#offres" }}
       hint="Faites bouger la matière"
       hintTouch="Touchez la matière"
-      background="#0B1D2E"
+      background="#F1F1ED"
       darkBackground="#0B1D2E"
-      theme="dark"
+      theme="light"
       themeToggle={false}
-      textColor="#F4F7FA"
-      accentColor="#9BB8CE"
+      textColor="#20394A"
+      accentColor="#527D98"
       sculptureScale={0.94}
       mobileSculptureScale={0.98}
       interactive
@@ -39,7 +39,7 @@ if (root) {
       streaks
       returnSpeed={0.95}
       ambient
-      ambientIntensity={0.26}
+      ambientIntensity={0.18}
       intro
       backdropText="ELOSIA"
       showCredit={false}
