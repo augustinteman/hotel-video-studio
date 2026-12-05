@@ -1253,19 +1253,19 @@ const CSS = `
 
   /* The sculpture and ELOSIA share their own clear zone. */
   .sh-stage{transform:none}
-  .sh-content{gap:68px;padding:0 24px 88px}
+  .sh-content{gap:18px;padding:0 22px 32px}
   .sh-content>div:first-child{padding-top:0}
-  .sh-eyebrow{font-size:11px;line-height:1.7;margin-bottom:36px;max-width:300px}
-  .sh-h1{font-size:clamp(38px,min(12.8cqw,7.4cqh),62px);line-height:1.11}
+  .sh-eyebrow{font-size:11px;line-height:1.7;margin-bottom:14px;max-width:300px}
+  .sh-h1{font-size:clamp(48px,12vw,70px);line-height:.98}
   .sh-aside{padding-top:0;max-width:340px}
-  .sh-body{font-size:15px;line-height:1.76;margin-bottom:36px}
-  .sh-ctas{gap:26px}
+  .sh-body{font-size:14px;line-height:1.55;margin-bottom:16px}
+  .sh-ctas{gap:14px}
   .sh-btn{height:48px}
   .sh-btn svg,.sh-txt svg{display:none}
   .sh-credit{right:auto;left:50%;transform:translateX(-50%)}
 }
 @media (max-width:639px){
-  .sh-root{height:165svh;min-height:1320px}
+  .sh-root{height:max(100svh,740px);min-height:740px}
 }
 @media (prefers-reduced-motion:reduce){
   .sh-hint::before{animation:none}
@@ -1533,7 +1533,7 @@ export default function SculptureHero(props: SculptureHeroProps) {
       for (const e of entries) engine?.setVisible(e.isIntersecting && !document.hidden)
     })
     io.observe(root)
-    const onVis = () => engine?.setVisible(!document.hidden)
+    const onVis = () => { const r=root.getBoundingClientRect(); engine?.setVisible(!document.hidden && r.bottom>0 && r.top<window.innerHeight) }
     document.addEventListener("visibilitychange", onVis)
     const onMq = () => engine?.setOptions({ reducedMotion: mq.matches })
     mq.addEventListener?.("change", onMq)

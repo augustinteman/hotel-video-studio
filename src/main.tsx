@@ -6,18 +6,18 @@ const root = document.getElementById("hero-root")
 if (root) {
   createRoot(root).render(
     <SculptureHero
-      brand="MAISON ELOSIA"
+      brand="STUDIO ELOSIA"
       navLinks={[
         { label: "Notre univers", href: "#art" },
         { label: "Nos offres", href: "#offres" },
         { label: "La méthode", href: "#methode" },
       ]}
-      navCta={{ label: "Démarrer un projet", href: "#contact" }}
-      eyebrow="Maison créative · sites web & films de marque"
-      headline={"Un site qui donne\nenvie de vous choisir."}
-      headlineAccent="vous choisir."
-      body="Maison Elosia conçoit des sites vivants, élégants et mémorables — pensés pour faire comprendre votre valeur en quelques secondes et transformer l’attention en demandes."
-      primaryCta={{ label: "Créer mon site", href: "#contact" }}
+      navCta={{ label: "Parlons de votre projet", href: "#contact" }}
+      eyebrow="Studio créatif · Digital & image"
+      headline={"Créons\nl’inoubliable."}
+      headlineAccent="l’inoubliable."
+      body="Des sites vivants. Des films qui se ressentent. Des univers sur mesure, pensés pour révéler votre identité et donner envie de vous choisir."
+      primaryCta={{ label: "Imaginer mon projet", href: "#contact" }}
       secondaryCta={{ label: "Voir nos offres", href: "#offres" }}
       hint="Faites bouger la matière"
       hintTouch="Touchez la matière"
@@ -32,14 +32,14 @@ if (root) {
       interactive
       strength={1.1}
       radius={220}
-      particleDensity={0.9}
+      particleDensity={window.matchMedia("(pointer: coarse)").matches ? 0.45 : 0.82}
       particleSpread={1.05}
       turbulence={1.1}
       liquid={1.15}
       streaks
       returnSpeed={0.95}
       ambient
-      ambientIntensity={0.35}
+      ambientIntensity={0.26}
       intro
       backdropText="ELOSIA"
       showCredit={false}
