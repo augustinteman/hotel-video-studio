@@ -90,6 +90,23 @@ p{margin:0;line-height:1.55}
 @media(max-width:400px){.keel-brand-name{letter-spacing:.06em;font-size:7px}.keel-apply{right:7px;font-size:6.5px;max-width:175px;white-space:normal;line-height:1.35}.keel-apply .keel-arrow{flex:none}}
 
 html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:360vh}.keel-stage{height:100vh;min-height:0}.keel-head{left:6%;right:6%;bottom:36%;max-width:90%}.keel-head h1,.keel-head h2{font-size:clamp(29px,5.7vw,65px);text-wrap:balance}.keel-lower{left:6%;right:6%;top:70%;display:block}.keel-lower p{font-size:clamp(10px,1.5vw,14px);line-height:1.55;margin-top:8px;max-width:330px}.keel-cross-line{top:68%}.keel-cross-star{display:none}.keel-copy{filter:none!important}.keel-sub{font-size:clamp(14px,2.4vw,20px);margin-bottom:0}.keel-canvas{object-position:72% center}.mineral-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:1}.mineral-poster.loaded{visibility:hidden}.keel-work{min-height:45vh;display:grid;place-items:center;text-align:center;padding:35px 20px 70px}.keel-work p{font:400 25px/1.1 'Newsreader',serif}.demo-control{position:fixed;left:5%;right:5%;bottom:14px;z-index:99;display:flex;align-items:center;gap:12px;padding:8px 13px;background:#102b4eb3;border:1px solid #fff6;border-radius:99px;color:#fff;font:500 10px Inter,sans-serif;backdrop-filter:blur(8px)}.demo-control input{flex:1;min-width:40px;accent-color:white}.demo-control button{border:0;background:#e6f4ff;color:#15304c;border-radius:99px;padding:6px 12px;font-size:10px}.demo-brand{position:absolute;top:17px;left:6%;z-index:12;font:700 10px Inter,sans-serif;letter-spacing:.15em}.keel-copy .keel-tag{font-size:8px;white-space:normal}.keel-scroll-cue{display:none}@media(max-width:480px){.keel-head{bottom:42%}.keel-head h1,.keel-head h2{font-size:clamp(26px,8vw,40px)}.keel-lower{top:62%}.keel-cross-line{top:60%}.keel-lower p{font-size:11px}.keel-canvas,.mineral-poster{object-position:65% center}.keel-first-cloud{min-width:150px}.demo-control{left:3%;right:3%;gap:6px}.demo-control label{font-size:9px}}@media(prefers-reduced-motion:reduce){.demo-control input{accent-color:white}}
+
+html,body{height:100%;overflow:hidden}.keel-track,.keel-stage{height:100vh;min-height:0}.keel-stage{position:relative;touch-action:pan-y}.keel-work[hidden]{display:none!important}.demo-control{bottom:12px;gap:8px}.demo-control button{min-height:29px;white-space:nowrap}.demo-control input{height:22px}.keel-cross-line{top:68%}
+@media(max-width:519px){
+ .keel-stage{background:linear-gradient(180deg,#4778c5,#315b97 60%,#18385d)}
+ .keel-canvas,.mineral-poster{height:55%;top:0;bottom:auto;object-fit:cover;object-position:68% center!important;mask-image:linear-gradient(#000 84%,transparent 100%);-webkit-mask-image:linear-gradient(#000 84%,transparent 100%)}
+ .keel-copy{top:53%;bottom:64px;left:0;right:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 20px}
+ .keel-head,.keel-lower{position:static;inset:auto;max-width:none;display:block;width:auto}
+ .keel-head h1,.keel-head h2{font-size:clamp(29px,9vw,45px);line-height:1.04;margin-bottom:8px;letter-spacing:-.03em}
+ .keel-sub{font-size:16px;line-height:1.2;margin:0}
+ .keel-lower p{font-size:11px;line-height:1.45;margin-top:7px;max-width:none}
+ .keel-lower .keel-tag{font-size:8px;padding:5px 9px;letter-spacing:.08em}
+ .keel-cross-line,.keel-cross-star{display:none}.demo-brand{font-size:9px;top:15px;left:20px}
+ .keel-first-cloud{top:29%;width:68%;min-width:0;max-width:230px}
+ .demo-control{left:10px;right:10px;padding:7px 10px;bottom:10px}
+ .demo-control label{display:none}
+}
+@media(max-width:519px) and (max-height:490px){.keel-canvas,.mineral-poster{height:48%}.keel-copy{top:45%;gap:5px;bottom:55px;padding:0 17px}.keel-head h1,.keel-head h2{font-size:27px}.keel-sub{font-size:13px}.keel-lower p{font-size:10px;line-height:1.35}}
 </style></head><body><div class="keel-track" id="keel-track">
       <div class="keel-stage" id="keel-stage"><span class="demo-brand">STUDIO ELOSIA / MINÉRAL</span>
         <img id="mineralPoster" class="mineral-poster" src="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp" alt=""><canvas id="keel-canvas" class="keel-canvas" aria-hidden="true"></canvas>
@@ -104,7 +121,7 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
           </div>
           <div class="keel-lower">
             <span class="keel-tag">STUDIO CRÉATIF · SUR MESURE</span>
-            <p>Nous imaginons des sites web vivants, des films de marque et des expériences digitales qui mettent votre activité en lumière. Chaque projet naît de votre histoire, jamais d’un modèle tout fait.</p>
+            <p>Des sites vivants et des films de marque, imaginés sur mesure pour révéler votre identité.</p>
           </div>
         </div>
         <div class="keel-copy" id="standard" data-keel-show="standard" data-show="0.5,0.55,0.765,0.8">
@@ -113,12 +130,12 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
           </div>
           <div class="keel-lower">
             <span class="keel-tag">UNE SIGNATURE UNIQUE</span>
-            <p>De la première idée à la mise en ligne, Studio Elosia réunit direction artistique, design, mouvement et technologie pour faire de votre présence digitale une véritable expérience.</p>
+            <p>Direction artistique, design et mouvement : une présence digitale qui vous ressemble.</p>
           </div>
         </div>
         
       </div>
-    </div><section id="work" class="keel-work"><p>La matière devient une expérience.</p></section><div class="demo-control"><label for="timeline">Explorer le film</label><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Position du film"><button id="restart" type="button">Rejouer</button></div><script>'use strict';
+    </div><section id="work" class="keel-work" hidden></section><div class="demo-control"><label for="timeline">Explorer le film</label><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Position du film"><button id="playToggle" type="button" aria-pressed="true">Pause</button><button id="restart" type="button" aria-label="Rejouer">↻</button></div><script>'use strict';
 /* Studio Elosia — scroll-driven chrome film, progressive loading, gentle interpolation. */
 (() => {
   const track=document.getElementById('keel-track');
@@ -129,9 +146,9 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
   const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
   if(!ctx)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small=innerWidth<760;
+  const small=innerWidth<520;
   const lightWidth=small?640:960;
-  const sharpenWidth=(small||Math.max(innerWidth,innerHeight*16/9)*Math.min(devicePixelRatio||1,2)<1300)?1280:1920;
+  const sharpenWidth=small?960:1280;
   canvas.width=sharpenWidth;
   canvas.height=Math.round(sharpenWidth*1080/1932);
   const N=181;
@@ -193,7 +210,7 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
       if(light[i]||loading.has(i))continue;
       active++;loading.add(i);
       const img=new Image();
-      img.onload=()=>{light[i]=img;document.getElementById('mineralPoster')?.classList.add('loaded');paintRevision++;loading.delete(i);active--;pump()};
+      img.onload=()=>{light[i]=img;if(i===0)document.getElementById('mineralPoster')?.classList.add('loaded');paintRevision++;loading.delete(i);active--;pump()};
       img.onerror=()=>{failed.add(i);loading.delete(i);active--;pump()};
       img.decoding='async';img.src=url(i,'light');
     }
@@ -252,7 +269,7 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
   }
     function drawFilm(f,d,dt){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    const atRest=Math.abs(target-shown)<.0003;
+    const atRest=!playing&&Math.abs(target-shown)<.0003;
     const exact=(atRest?Math.round(clamp(f)*180):clamp(f)*180),lo=Math.floor(exact),hi=Math.min(180,lo+1),blend=exact-lo;
     const bias=.72-.22*smooth(0,.3,f);
     const around=surroundingFrames(exact);
@@ -296,8 +313,8 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
     el.style.visibility=opacity<.005?'hidden':'visible';
   }
   function updateCopy(f,d){
-    const first=1-smooth(.065,.105,f);
-    const second=smooth(.5,.55,f)*(1-smooth(.765,.8,f));
+    const first=1-smooth(.085,.15,f);
+    const second=smooth(.43,.50,f)*(1-smooth(.765,.84,f));
     visibility(opening,first*(1-d));
     visibility(standard,second*(1-d));
     if(firstCloud){
@@ -326,21 +343,45 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
       cloud.style.transform='translate3d(0,'+(drift+bob).toFixed(1)+'px,0)'+(i%2?' scaleX(-1)':'');
     });
   }
+  const slider=document.getElementById('timeline'),toggle=document.getElementById('playToggle'),replay=document.getElementById('restart');
+  let playing=!reduce,visible=window.top===window,held=0,ended=false,elapsed=0;
+  function setPlay(value){playing=value;toggle.textContent=playing?'Pause':'Lecture';toggle.setAttribute('aria-pressed',String(playing))}
+  function reset(){target=shown=0;elapsed=0;held=0;ended=false;slider.value='0';lastDraw=-1;setPlay(!reduce)}
+  function seek(value){setPlay(false);target=clamp(value);ended=false;held=0}
+  setPlay(!reduce);
+  slider.addEventListener('input',()=>seek(Number(slider.value)/1000));
+  toggle.addEventListener('click',()=>{if(!playing&&target>=.999)reset();else setPlay(!playing)});
+  replay.addEventListener('click',reset);
+  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.type==='elosia-visible')visible=!!e.data.visible});
+  // Wheel interaction controls this film, not an excessively tall nested page.
+  stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>0){e.preventDefault();seek(target+e.deltaY/1800)}},{passive:false});
+  let touchStart=null,touchValue=0;
+  stage.addEventListener('pointerdown',e=>{touchStart=e.clientX;touchValue=target;stage.setPointerCapture?.(e.pointerId)},{passive:true});
+  stage.addEventListener('pointermove',e=>{if(touchStart!==null&&Math.abs(e.clientX-touchStart)>5)seek(touchValue+(e.clientX-touchStart)/Math.max(1,stage.clientWidth))},{passive:true});
+  stage.addEventListener('pointerup',()=>touchStart=null);stage.addEventListener('pointercancel',()=>touchStart=null);
   function frame(now){
     const dt=Math.min(.05,Math.max(0,(now-previous)/1000));previous=now;
     const rect=track.getBoundingClientRect();
-    target=clamp(-rect.top/Math.max(1,track.offsetHeight-innerHeight));
-    shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*9));
+    if(visible&&!document.hidden&&playing){
+      if(light[0]||elapsed>5){
+        if(target<.999){const rate=target<.13?.027:target<.43?.105:target<.77?.052:.105;target=clamp(target+dt*rate)}
+        else{held+=dt;if(held>2.6){target=shown=0;held=0;lastDraw=-1}}
+      }
+      elapsed+=dt;
+    }
+    shown=reduce?target:shown+(target-shown)*(1-Math.exp(-dt*10));
+    slider.value=String(Math.round(target*1000));
+    if(!visible||document.hidden){requestAnimationFrame(frame);return;}
     const film=clamp(shown/.9),d=clamp((shown-.9)/.1);
     if(rect.bottom>0&&rect.top<innerHeight)prioritizeFrame(film*180);
     // The sharp image is requested after a stationary hold, even if the light canvas hasn't moved.
     if(rect.bottom>0&&rect.top<innerHeight){
       const targetIndex=Math.round(film*180);
-      if(Math.abs(target-shown)<.0003&&targetIndex===stillIndex&&performance.now()-stillSince>140&&light[targetIndex]){
+      if(!playing&&Math.abs(target-shown)<.0003&&targetIndex===stillIndex&&performance.now()-stillSince>140&&light[targetIndex]){
         requestSharp(targetIndex);
       }
       const drawing=Math.round(film*180*1000)/1000+d*1000+stillBlend;
-      const sharpening=sharpVisible===stillIndex&&stillBlend<1;
+      const sharpening=!playing&&sharpVisible===stillIndex&&stillBlend<1;
       if(Math.abs(drawing-lastDraw)>.00001||paintRevision!==lastPaintRevision||Math.abs(target-shown)>.00001||sharpening){
         canvas.style.objectPosition=(72-22*smooth(0,.3,film)).toFixed(2)+'% center';
         drawFilm(film,d,dt);lastDraw=drawing;lastPaintRevision=paintRevision;
@@ -369,5 +410,4 @@ html{scroll-behavior:auto;scroll-padding-top:0}body{margin:0}.keel-track{height:
     window.scrollTo({top:destination,behavior:reduce?'instant':'smooth'});
   }));
   requestAnimationFrame(frame);
-})();
-const trackEl=document.getElementById('keel-track'),slider=document.getElementById('timeline');const distance=()=>Math.max(1,trackEl.offsetHeight-innerHeight);slider.addEventListener('input',()=>window.scrollTo(0,distance()*Number(slider.value)/1000));window.addEventListener('scroll',()=>{slider.value=String(Math.min(1000,Math.round(scrollY/distance()*1000)))},{passive:true});document.getElementById('restart').addEventListener('click',()=>window.scrollTo(0,0));</script></body></html>
+})();</script></body></html>

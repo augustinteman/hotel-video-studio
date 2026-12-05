@@ -53,12 +53,17 @@ document.querySelectorAll('.steps details').forEach(detail=>{
 const lab=document.getElementById('designLab');
 if(lab){
  const choices={
-  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Défilez à l’intérieur de la création ou utilisez son curseur : le film chromé évolue à votre rythme.'},
-  solar:{src:'/experiences/solaire.html',title:'Solaire — composition en parallaxe',desc:'Déplacez votre souris ou faites glisser la scène : les plans architecturaux se déplacent à différentes profondeurs.'},
-  nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — sculpture liquide interactive',desc:'Effleurez la sculpture : ses particules se dispersent sous vos mouvements, puis retrouvent leur forme.'}
+  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Le film chromé se joue automatiquement. Utilisez son curseur pour explorer chaque instant.'},
+  solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Le ciel se déchire pour révéler un tableau. Déplacez votre souris ou touchez l’image pour créer vos propres ouvertures.'},
+  nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — énergie et particules',desc:'Des milliers de particules lumineuses se dispersent et se recomposent en trois structures. Approchez votre curseur pour les faire réagir.'}
  };
  const buttons=[...lab.querySelectorAll('[data-mood-choice]')],devices=[...lab.querySelectorAll('[data-device-choice]')];
  const iframe=document.getElementById('labFrame'),description=document.getElementById('labDescription'),full=document.getElementById('labFullscreen'),label=document.getElementById('labDeviceLabel');
+ let onScreen=false;
+ function syncVisibility(){iframe.contentWindow?.postMessage({type:'elosia-visible',visible:onScreen&&!document.hidden},location.origin)}
+ iframe.addEventListener('load',syncVisibility);
+ document.addEventListener('visibilitychange',syncVisibility);
+ if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;syncVisibility()},{threshold:.2});obs.observe(iframe)}else{onScreen=true;syncVisibility()}
  function selectMood(value){
   const c=choices[value];if(!c||lab.dataset.mood===value)return;
   lab.dataset.mood=value;
