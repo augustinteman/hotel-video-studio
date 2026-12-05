@@ -132,7 +132,7 @@
   }
     function drawFilm(f,d,dt){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    const atRest=Math.abs(target-shown)<.0003;
+    const atRest=!autoPlaying&&Math.abs(target-shown)<.0003;
     const exact=(atRest?Math.round(clamp(f)*180):clamp(f)*180),lo=Math.floor(exact),hi=Math.min(180,lo+1),blend=exact-lo;
     const bias=.72-.22*smooth(0,.3,f);
     const around=surroundingFrames(exact);
@@ -206,17 +206,18 @@
       cloud.style.transform='translate3d(0,'+(drift+bob).toFixed(1)+'px,0)'+(i%2?' scaleX(-1)':'');
     });
   }
-  // Opt-in cinematic playback: a single animation loop drives actual page
+  // Automatic cinematic playback: a single animation loop drives actual page
   // position, and manual interaction immediately returns control to the visitor.
   const autoButton=document.getElementById('autoScroll');
   const autoText=document.getElementById('autoScrollText');
   const autoProgress=document.querySelector('.keel-auto-progress i');
   const playback=document.querySelector('.keel-playback');
-  let autoPlaying=false,autoY=0;
+  let autoPlaying=false,autoY=0,autoHoldUntil=0,autoStartDeadline=0;
   function setAuto(value){
     autoPlaying=Boolean(value)&&!reduce;
     if(autoPlaying){
       autoY=window.scrollY;
+      autoHoldUntil=0;
       document.documentElement.classList.add('auto-scrolling');
     }else document.documentElement.classList.remove('auto-scrolling');
     if(autoButton){
@@ -232,6 +233,16 @@
     if(reduce)autoText.textContent='Défilement manuel';
     autoButton.addEventListener('click',()=>setAuto(!autoPlaying));
   }
+  // Start without requiring a click, only on a fresh visit at the top.
+  // Never override a deep link, restored scroll position or reduced-motion preference.
+  if(!reduce){
+    window.addEventListener('pageshow',()=>{
+      if(window.scrollY>5||location.hash||document.hidden)return;
+      setAuto(true);
+      autoStartDeadline=performance.now()+4000;
+      autoHoldUntil=performance.now()+2300;
+    },{once:true});
+  }
   function stopAuto(){if(autoPlaying)setAuto(false)}
   window.addEventListener('wheel',stopAuto,{passive:true});
   window.addEventListener('touchstart',e=>{if(!e.target.closest?.('#autoScroll'))stopAuto()},{passive:true});
@@ -244,9 +255,19 @@
     const stopAt=window.scrollY+document.getElementById('contact').getBoundingClientRect().top-68;
     const trackEnd=window.scrollY+track.getBoundingClientRect().bottom-stage.offsetHeight;
     const inFilm=autoY<trackEnd;
-    // Keep a steady cinematic cadence, then let visitors read the service list.
     const filmDistance=Math.max(1,track.offsetHeight-stage.offsetHeight);
-    const speed=inFilm?filmDistance/36:innerHeight*.23;
+    const trackStart=trackEnd-filmDistance;
+    const p=clamp((autoY-trackStart)/filmDistance);
+    // Briefly buffer the opening frames, but never block indefinitely.
+    const now=performance.now();
+    if(now<autoHoldUntil||(!light[0]&&p<.01&&now<autoStartDeadline))return;
+    // Approximately 25 seconds for the intro: slower under readable copy,
+    // faster between titles and through the chrome-only sequences.
+    const firstSlow=1-smooth(small?.105:.078,small?.15:.12,p);
+    const secondSlow=smooth(.42,.49,p)*(1-smooth(.70,.77,p));
+    const rate=.086-(.086-.0165)*firstSlow-(.086-.035)*secondSlow;
+    // Services advance at a legible pace, with room for each paragraph.
+    const speed=inFilm?filmDistance*rate:innerHeight*.15;
     autoY=Math.min(stopAt,autoY+speed*dt);
     window.scrollTo({top:autoY,behavior:'instant'});
     if(autoY>=stopAt-1)setAuto(false);
@@ -259,16 +280,16 @@
     shown=reduce||autoPlaying?target:shown+(target-shown)*(1-Math.exp(-dt*(small?5.8:5.2)));
     const film=clamp(shown/.9),d=clamp((shown-.9)/.1);
     if(autoProgress)autoProgress.style.transform='scaleX('+shown.toFixed(4)+')';
-    if(playback){const atContact=document.getElementById('contact').getBoundingClientRect().top<innerHeight*.55;playback.classList.toggle('is-hidden',atContact||(!autoPlaying&&rect.bottom<stage.offsetHeight*.35));}
+    if(playback){const atContact=document.getElementById('contact').getBoundingClientRect().top<innerHeight*.55;playback.classList.toggle('is-hidden',atContact);}
     if(rect.bottom>0&&rect.top<innerHeight)prioritizeFrame(film*180);
     // The sharp image is requested after a stationary hold, even if the light canvas hasn't moved.
     if(rect.bottom>0&&rect.top<innerHeight){
       const targetIndex=Math.round(film*180);
-      if(Math.abs(target-shown)<.0003&&targetIndex===stillIndex&&performance.now()-stillSince>140&&light[targetIndex]){
+      if(!autoPlaying&&Math.abs(target-shown)<.0003&&targetIndex===stillIndex&&performance.now()-stillSince>140&&light[targetIndex]){
         requestSharp(targetIndex);
       }
       const drawing=Math.round(film*180*1000)/1000+d*1000+stillBlend;
-      const sharpening=sharpVisible===stillIndex&&stillBlend<1;
+      const sharpening=!autoPlaying&&sharpVisible===stillIndex&&stillBlend<1;
       if(Math.abs(drawing-lastDraw)>.00001||paintRevision!==lastPaintRevision||Math.abs(target-shown)>.00001||sharpening){
         canvas.style.objectPosition=(72-22*smooth(0,.3,film)).toFixed(2)+'% center';
         drawFilm(film,d,dt);lastDraw=drawing;lastPaintRevision=paintRevision;
