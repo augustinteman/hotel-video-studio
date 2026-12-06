@@ -73,7 +73,8 @@ vec2 ambientField(vec2 uv, float t){
   vec2 a = vec2(vnoise(q+vec2(t*0.11,0.0))-0.5, vnoise(q+vec2(5.2,t*0.08)+3.1)-0.5);
   vec2 q2 = uv*vec2(7.5,4.0) + vec2(-t*0.19, t*0.13);
   vec2 b = vec2(vnoise(q2+1.7)-0.5, vnoise(q2+9.3)-0.5);
-  return a + b*0.45;
+  vec2 wave = vec2(sin(uv.y*9.0 + uv.x*4.0 - t*1.35), cos(uv.x*10.0 - uv.y*3.0 - t*1.1));
+  return a + b*0.45 + wave*0.8;
 }
 `
 
@@ -84,6 +85,12 @@ float energyAt(vec2 rectPx, vec2 mouse, float radius, float presence, float wake
   vec2 d = rectPx - mouse;
   float f = exp(-dot(d,d)/(radius*radius))*presence;
   return smoothstep(0.06, 0.5, f*1.15 + wakeEnergy*1.7);
+}
+float livingEnergy(vec2 uv, float t, float intensity){
+  float center = 0.5 + 0.38*sin(t*0.77);
+  float sweep = exp(-pow(abs(uv.x-center + 0.09*sin(uv.y*10.0-t))*6.0,2.0));
+  float pulse = 0.65+0.35*sin(t*1.3+uv.y*8.0);
+  return min(0.75, sweep*pulse*intensity*0.52);
 }
 `
 
@@ -233,13 +240,14 @@ void main(){
   vec4 cl = texelFetch(uCol, ij, 0);
 
   float wakeE = texture(uFlow, hm.xy).b;
-  float E = energyAt(hm.xy*uRect.zw, uMouse, uRadius, uPresence, wakeE);
+  float E = max(energyAt(hm.xy*uRect.zw, uMouse, uRadius, uPresence, wakeE),livingEnergy(hm.xy,uTime,uAmbient));
   float lift = smoothstep(0.35, 2.5, length(st.xy));
   float a = max(max(E, lift), max(uRest, 1.0-uIntroVis));
   if(a < 0.01 || hm.w <= 0.0){ gl_Position = vec4(2.0,2.0,2.0,1.0); return; }
 
   vec2 base = uRect.xy + hm.xy*uRect.zw + st.xy;
-  base -= ambientField(hm.xy, uTime)*10.0*uAmbient;
+  base -= ambientField(hm.xy, uTime)*21.0*uAmbient;
+  base += vec2(sin(hm.y*15.0-uTime*2.0),cos(hm.x*13.0-uTime*1.7))*livingEnergy(hm.xy,uTime,uAmbient)*13.0;
 
   vec2 v = st.zw;
   float sp = length(v);
@@ -320,7 +328,7 @@ void main(){
   vec2 toM = rp - uMouse;
   float fall = exp(-dot(toM,toM)/(uRadius*uRadius))*uPresence;
   vec2 disp = -toM*0.22*uStrength*fall - vel*10.0*uStrength;
-  disp += ambientField(uv, uTime)*10.0*uAmbient;
+  disp += ambientField(uv, uTime)*21.0*uAmbient;
   vec2 suv = uv + disp/size;
   vec4 tx = texture(uImg, suv);
   vec3 col = tx.rgb;
@@ -328,7 +336,7 @@ void main(){
   // cut-out images carry their own alpha; flat-background images are keyed by colour
   float key = uAlphaMode > 0.5 ? tx.a : smoothstep(0.012, 0.05, length(col-uImgBg));
   float k = key*e.x*e.y;
-  float E = energyAt(rp, uMouse, uRadius, uPresence, fl.b);
+  float E = max(energyAt(rp, uMouse, uRadius, uPresence, fl.b),livingEnergy(suv,uTime,uAmbient));
   float show = (1.0 - max(E, uRest))*uIntroVis;
   vec3 mat = uAlphaMode > 0.5 ? col : col*(uBg/max(uImgBg, vec3(0.001)));
   // premultiplied: empty areas stay transparent so the page (and the backdrop word) shows through
