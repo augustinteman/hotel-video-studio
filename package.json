@@ -10,7 +10,14 @@
   },
   "dependencies": {
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "@fontsource/dm-sans": "^5.1.0",
+    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/newsreader": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/oswald": "^5.1.0",
+    "@fontsource/montserrat": "^5.1.0"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

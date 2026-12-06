@@ -53,7 +53,7 @@ document.querySelectorAll('.steps details').forEach(detail=>{
 const lab=document.getElementById('designLab');
 if(lab){
  const choices={
-  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Le film chromé se joue automatiquement. Utilisez son curseur pour explorer chaque instant.'},
+  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Après votre accord, le film chromé se joue automatiquement. Utilisez son curseur pour explorer chaque instant.'},
   solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Le ciel se déchire pour révéler un tableau. Déplacez votre souris ou touchez l’image pour créer vos propres ouvertures.'},
   nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — énergie et particules',desc:'Des milliers de particules lumineuses se dispersent et se recomposent en trois structures. Approchez votre curseur pour les faire réagir.'}
  };
@@ -62,6 +62,7 @@ if(lab){
  let onScreen=false;
  function syncVisibility(){iframe.contentWindow?.postMessage({type:'elosia-visible',visible:onScreen&&!document.hidden},location.origin)}
  iframe.addEventListener('load',syncVisibility);
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===iframe.contentWindow&&e.data?.type==='elosia-demo-ready')syncVisibility()});
  document.addEventListener('visibilitychange',syncVisibility);
  if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;syncVisibility()},{threshold:.2});obs.observe(iframe)}else{onScreen=true;syncVisibility()}
  function selectMood(value){
@@ -89,7 +90,8 @@ if(dialog&&typeof dialog.showModal==='function'){
   {q:'Parlez-nous de votre univers.',help:'Votre activité, votre style, vos inspirations… Quelques mots suffisent.',options:[],placeholder:'Mon activité, mes envies, mes idées…'}
  ];
  let step=0,values=['','',''],trigger=null;
- function seen(){try{sessionStorage.setItem('elosia-project-seen','1')}catch{}}
+ let seenOnce=false;
+ function seen(){seenOnce=true}
  function render(){const s=steps[step];question.textContent=s.q;help.textContent=s.help;stepLabel.textContent='0'+(step+1)+' / 03';input.placeholder=s.placeholder;input.value=values[step];answers.replaceChildren();s.options.forEach(value=>{const btn=document.createElement('button');btn.type='button';btn.className='project-choice';btn.textContent=value;btn.addEventListener('click',()=>next(value));answers.appendChild(btn)});back.hidden=step===0;dialog.querySelectorAll('.project-meter i').forEach((el,i)=>el.classList.toggle('filled',i<=step));}
  function open(el){trigger=el||null;if(dialog.open)return;seen();render();dialog.showModal();document.documentElement.classList.add('project-open');question.setAttribute('tabindex','-1');question.focus({preventScroll:true})}
  function close(){seen();dialog.close()}
@@ -99,7 +101,7 @@ if(dialog&&typeof dialog.showModal==='function'){
  skip.addEventListener('click',close);document.getElementById('projectClose').addEventListener('click',close);
  dialog.addEventListener('close',()=>{seen();document.documentElement.classList.remove('project-open');trigger?.focus({preventScroll:true})});
  document.addEventListener('click',e=>{const el=e.target.closest?.('[data-project-open],a[href="#projet"]');if(el){e.preventDefault();open(el)}});
- let auto=true;try{auto=!sessionStorage.getItem('elosia-project-seen')}catch{}if(auto&&!location.hash&&!document.hidden)window.setTimeout(()=>{if(!dialog.open&&scrollY<100&&!document.hidden)open(null)},950);
+ if(!location.hash&&!document.hidden)window.setTimeout(()=>{if(!seenOnce&&!dialog.open&&scrollY<100&&!document.hidden)open(null)},950);
 }
 
 const contactForm=document.getElementById('contactForm');
