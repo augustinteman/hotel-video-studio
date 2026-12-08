@@ -108,10 +108,10 @@ html,body{height:100%;overflow:hidden}.keel-track,.keel-stage{height:100vh;min-h
 }
 @media(max-width:519px) and (max-height:490px){.keel-canvas,.mineral-poster{height:48%}.keel-copy{top:45%;gap:5px;bottom:55px;padding:0 17px}.keel-head h1,.keel-head h2{font-size:27px}.keel-sub{font-size:13px}.keel-lower p{font-size:10px;line-height:1.35}}
 
-.mineral-video{opacity:0;object-position:72% center}.mineral-video.ready{opacity:1}.mineral-video.dissolving{visibility:hidden}#keel-canvas{visibility:hidden}#keel-canvas.dissolving{visibility:visible}.mineral-status{position:absolute;top:15px;right:5%;z-index:15;font-size:10px;color:#fff;text-shadow:0 1px 5px #163c6a;pointer-events:none}.mineral-status[hidden]{display:none}
+#mineralFallback{z-index:1;visibility:visible}.mineral-video{opacity:0;object-position:72% center}.mineral-video.ready{opacity:1}.mineral-video.dissolving{visibility:hidden}#keel-canvas{visibility:hidden}#keel-canvas.dissolving{visibility:visible}.mineral-status{position:absolute;top:15px;right:5%;z-index:15;font-size:10px;color:#fff;text-shadow:0 1px 5px #163c6a;pointer-events:none}.mineral-status[hidden]{display:none}
 </style><style>.privacy-gate{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(ellipse at 72% 22%,#3d414d,#25242c 58%,#19181d);color:#f1ece8;display:grid;place-items:center;padding:18px;overflow:auto;font:400 13px/1.55 Arial,sans-serif}.privacy-gate-inner{width:min(100%,360px);margin:auto;text-align:center}.privacy-gate small{font-size:9px;letter-spacing:.14em;color:#d5c9dd}.privacy-gate h1{font:400 clamp(28px,6vw,46px)/1.05 Georgia,serif;margin:11px 0}.privacy-gate p{margin:10px 0}.privacy-gate a{color:inherit;text-decoration:underline}.privacy-gate-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:15px 0 0}.privacy-gate button,.privacy-revoke{font:600 11px Arial,sans-serif;padding:10px 13px;border:1px solid #ded5e4;background:#ffffff10;color:#f1ece8;border-radius:99px;cursor:pointer}.privacy-gate button:hover,.privacy-revoke:hover{background:#ffffff25}.privacy-gate button:focus-visible,.privacy-revoke:focus-visible{outline:2px solid white;outline-offset:3px}.privacy-revoke{position:fixed;z-index:2147483647;left:8px;bottom:4px;background:#25242cee;font-size:9px;padding:5px 8px}.privacy-revoke[hidden],.privacy-gate [hidden]{display:none}@media(max-height:300px){.privacy-gate{padding:8px}.privacy-gate h1{font-size:22px}.privacy-gate p{margin:4px 0}.privacy-gate-actions{margin-top:5px}.privacy-gate button{padding:5px 8px}}</style></head><body><section class="privacy-gate" id="mediaGate" aria-labelledby="mediaTitle"><div class="privacy-gate-inner"><small>STUDIO ELOSIA / CONTENU EXTERNE</small><h1 id="mediaTitle">Minéral.</h1><p>Cette expérience charge des médias hébergés par Cloudinary. Leur chargement peut transmettre votre adresse IP et des informations techniques, y compris hors de l’UE, et permettre l’utilisation de traceurs par ce fournisseur.</p><p>Vous pouvez aussi autoriser les trois expériences (Cloudinary et Higgsfield / CloudFront) en une fois. Votre choix est mémorisé pendant 24 heures.</p><p><a href="/confidentialite.html#medias" target="_blank" rel="noopener">En savoir plus sur la confidentialité <svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></p><div class="privacy-gate-actions" id="mediaActions"><button type="button" id="mediaAllow">Autoriser cette démonstration</button><button type="button" id="mediaAllowAll">Autoriser les trois démonstrations</button><button type="button" id="mediaDecline">Ne pas charger</button></div><p id="mediaDeclined" role="status" hidden>Contenu externe désactivé. Vous pouvez continuer à naviguer.</p><button id="mediaChange" type="button" hidden>Modifier mon choix</button></div></section><template id="mediaTemplate"><div class="keel-track" id="keel-track">
       <div class="keel-stage" id="keel-stage"><span class="demo-brand">STUDIO ELOSIA / MINÉRAL</span><span class="mineral-status" id="mineralStatus" role="status">Chargement du film…</span>
-        <img id="mineralPoster" class="mineral-poster" src="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp" alt=""><video id="mineralVideo" class="keel-canvas mineral-video" muted playsinline preload="auto" aria-hidden="true" poster="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp"><source src="https://res.cloudinary.com/ce2yatay/video/upload/keel/film.mp4" type="video/mp4"></video><canvas id="keel-canvas" class="keel-canvas" aria-hidden="true"></canvas>
+        <canvas id="mineralFallback" class="keel-canvas" aria-hidden="true"></canvas><img id="mineralPoster" class="mineral-poster" src="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp" alt=""><video id="mineralVideo" class="keel-canvas mineral-video" muted playsinline preload="auto" aria-hidden="true" poster="https://res.cloudinary.com/ce2yatay/video/upload/so_0.000,w_960,q_40/keel/film.webp"><source src="https://res.cloudinary.com/ce2yatay/video/upload/keel/film.mp4" type="video/mp4"></video><canvas id="keel-canvas" class="keel-canvas" aria-hidden="true"></canvas>
         <img class="keel-first-cloud" src="https://res.cloudinary.com/ce2yatay/image/upload/keel/cloud.webp" alt="" aria-hidden="true">
         <div class="keel-cross-line" aria-hidden="true"></div>
         <span class="keel-cross-star" aria-hidden="true"><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10C16 12 12 8 12 2Z"/></svg></span>
@@ -157,7 +157,23 @@ function startDemo(){'use strict';
  const opening=document.querySelector('[data-keel-show="opening"]'),standard=document.querySelector('[data-keel-show="standard"]'),cloud=document.querySelector('.keel-first-cloud');
  const ctx=canvas.getContext('2d',{alpha:true}),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const RATE=1.5,END_DURATION=1.12,clamp=x=>Math.max(0,Math.min(1,x)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
- let wanted=!reduced,visible=window.top===window,ended=false,finish=0,last=0,raf=0,pending=null,playPending=false,ready=false,cells=[];
+ let fallbackTime=0,failed=false, fallbackActive=true, wanted=!reduced,visible=window.top===window,ended=false,finish=0,last=0,raf=0,pending=null,playPending=false,ready=false,cells=[];
+ const fallback=document.getElementById('mineralFallback'),fc=fallback.getContext('2d');
+ function drawFallback(f,d=0){
+  if(!fc)return;
+  const w=960,h=540,t=f*Math.PI*2;if(fallback.width!==w||fallback.height!==h){fallback.width=w;fallback.height=h}
+  const bg=fc.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#527fc1');bg.addColorStop(.52,'#94b9ed');bg.addColorStop(1,'#365b99');fc.fillStyle=bg;fc.fillRect(0,0,w,h);
+  const x=w*(.69+.035*Math.sin(t)),y=h*(.46+.04*Math.cos(t)),r=155;
+  fc.save();fc.translate(x,y);fc.rotate(.22*Math.sin(t));fc.globalAlpha=1-d;
+  const shape=()=>{fc.beginPath();for(let i=0;i<=180;i++){const a=i/180*Math.PI*2,rr=r*(1+.17*Math.sin(a*3+t)+.09*Math.cos(a*5-t*1.4));const px=Math.cos(a)*rr*1.32,py=Math.sin(a)*rr*.85;i?fc.lineTo(px,py):fc.moveTo(px,py)}fc.closePath()};
+  shape();fc.shadowColor='#28477a99';fc.shadowBlur=33;fc.shadowOffsetY=25;const chrome=fc.createLinearGradient(-r,-r,r,r);for(const [a,c] of [[0,'#f8fdff'],[.15,'#afc9df'],[.29,'#253a58'],[.43,'#eaf6ff'],[.54,'#819ab8'],[.68,'#14283d'],[.84,'#c8dff2'],[1,'#f4fcff']])chrome.addColorStop(a,c);fc.fillStyle=chrome;fc.fill();fc.shadowBlur=0;fc.shadowOffsetY=0;fc.clip();
+  for(let i=0;i<5;i++){fc.beginPath();fc.ellipse(20*Math.sin(t+i),-r*.57+i*39,r*1.45,r*.23,.26*Math.sin(t+i),0,Math.PI*2);fc.strokeStyle=i%2?'#ffffff65':'#23375275';fc.lineWidth=7+i*2;fc.stroke()}
+  fc.restore();
+  if(d>0){for(let i=0;i<90;i++){const a=i*2.399,r0=40+(i%17)*8;const rr=r0+180*d,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr*.65;fc.fillStyle=i%3?'#dceaff':'#1f487e';fc.globalAlpha=(1-d)*.75;fc.fillRect(px,py,2+(i%4),2+(i%4))}fc.globalAlpha=1}
+ }
+ function activateFallback(){if(failed)return;failed=true;fallbackActive=true;fallback.style.visibility='visible';poster.classList.add('loaded');cloud.style.display='none';video.pause();video.style.visibility='hidden';showStatus('');wake()}
+ poster.addEventListener('error',()=>{poster.classList.add('loaded')});cloud.addEventListener('error',()=>{cloud.style.display='none'});
+ if(poster.complete&&!poster.naturalWidth)poster.classList.add('loaded');if(cloud.complete&&!cloud.naturalWidth)cloud.style.display='none';
  video.muted=true;video.defaultMuted=true;video.playbackRate=RATE;
  function duration(){return Number.isFinite(video.duration)&&video.duration>0?video.duration:15}
  function showStatus(message){status.textContent=message;status.hidden=!message}
@@ -166,12 +182,13 @@ function startDemo(){'use strict';
  function resize(){const w=innerWidth<520?960:1280;canvas.width=w;canvas.height=Math.round(w*1080/1932);const size=w/90;cells=[];for(let y=0;y<Math.ceil(canvas.height/size);y++)for(let x=0;x<90;x++){const xx=(x+.5)/90,yy=(y+.5)/Math.ceil(canvas.height/size),hash=((Math.sin(x*127.1+y*311.7)*43758.5453)%1+1)%1;cells.push({x:x*size,y:y*size,size,gone:.62*Math.min(1,Math.hypot((xx-.5)/.63,(yy-.46)/.57))+.38*hash,hash,dx:(xx-.5)*w*.6,dy:(yy-.46)*canvas.height*.8})}}
  resize();window.addEventListener('resize',resize,{passive:true});
  function render(){
-  const f=ended?1:clamp(video.currentTime/duration()),d=ended?clamp(finish/END_DURATION):0,bias=72-22*smooth(0,.3,f);
+  const f=ended?1:clamp((failed?fallbackTime:video.currentTime)/duration()),d=ended?clamp(finish/END_DURATION):0,bias=72-22*smooth(0,.3,f);
   video.style.objectPosition=bias+'% center';canvas.style.objectPosition=bias+'% center';
   copy(opening,(1-smooth(.085,.15,f))*(1-d));copy(standard,smooth(.43,.50,f)*(1-smooth(.765,.84,f))*(1-d));
   const opacity=smooth(.4,.85,d);cloud.style.opacity=String(opacity);cloud.style.transform='translate(-50%,-50%) scale('+(0.78+.22*opacity)+')';
   slider.value=String(Math.round((ended?.9+.1*d:.9*f)*1000));
-  const dissolving=ended&&ctx&&video.readyState>=2;
+  if(fallbackActive)drawFallback(f,d);
+  const dissolving=!failed&&ended&&ctx&&video.readyState>=2;
   video.classList.toggle('dissolving',!!dissolving);canvas.classList.toggle('dissolving',!!dissolving);
   if(dissolving){
    ctx.clearRect(0,0,canvas.width,canvas.height);try{const iw=video.videoWidth,ih=video.videoHeight,fit=Math.max(canvas.width/iw,canvas.height/ih),sw=canvas.width/fit,sh=canvas.height/fit;ctx.drawImage(video,(iw-sw)*.5,(ih-sh)*.5,sw,sh,0,0,canvas.width,canvas.height)}catch{video.classList.remove('dissolving');canvas.classList.remove('dissolving');return}
@@ -181,6 +198,7 @@ function startDemo(){'use strict';
  }
  function allowed(){return visible&&!document.hidden&&wanted}
  function sync(){
+  if(failed)return;
   if(!allowed()||ended){video.pause();return}
   if(playPending||!video.paused)return;
   video.playbackRate=RATE;playPending=true;
@@ -188,26 +206,26 @@ function startDemo(){'use strict';
  }
  function setPosition(p,autoplay=false){
   wanted=autoplay;ended=p>=.9;finish=ended?(p-.9)/.1*END_DURATION:0;const target=ended?Math.max(0,duration()-.04):p/.9*duration();video.pause();
-  if(video.readyState>=1){try{video.currentTime=target}catch{pending=p}}else pending=p;
+  if(failed){fallbackTime=target}else if(video.readyState>=1){try{video.currentTime=target}catch{pending=p}}else pending=p;
   updateButton();render();sync();
  }
  function restart(){setPosition(0,true)}
  function loop(now){raf=0;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
-  if(visible&&!document.hidden){if(ended&&wanted){finish+=dt;if(finish>=END_DURATION){restart()}}render()}
+  if(visible&&!document.hidden){if(failed&&wanted&&!ended){fallbackTime+=dt*RATE;if(fallbackTime>=duration()){fallbackTime=duration();ended=true;finish=0}}if(ended&&wanted){finish+=dt;if(finish>=END_DURATION){restart()}}render()}
   if(visible&&!document.hidden)raf=requestAnimationFrame(loop);
  }
  function wake(){if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(loop)}sync()}
  function sleep(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;sync()}
  video.addEventListener('loadedmetadata',()=>{video.playbackRate=RATE;if(pending!==null){const p=pending;pending=null;setPosition(p,wanted)}wake()});
- video.addEventListener('loadeddata',()=>{ready=true;video.classList.add('ready');poster.classList.add('loaded');showStatus('');render();wake()});
+ video.addEventListener('loadeddata',()=>{if(failed)return;ready=true;fallbackActive=false;fallback.style.visibility='hidden';video.classList.add('ready');poster.classList.add('loaded');showStatus('');render();wake()});
  video.addEventListener('playing',()=>showStatus(''));
  video.addEventListener('waiting',()=>{if(wanted&&!ended)showStatus('Mise en mémoire…')});
  video.addEventListener('canplay',()=>{showStatus('');sync()});
  video.addEventListener('seeked',()=>{render();sync()});
  video.addEventListener('ended',()=>{if(!ended){ended=true;finish=0;render()}});
- video.addEventListener('error',()=>{wanted=false;updateButton();showStatus('Film indisponible — réessayez');});
- toggle.addEventListener('click',()=>{if(video.error){video.load();wanted=true}else if(ended&&finish>=END_DURATION)restart();else wanted=!wanted;updateButton();wake()});
- replay.addEventListener('click',()=>{if(video.error)video.load();restart();wake()});
+ video.addEventListener('error',activateFallback);video.querySelector('source')?.addEventListener('error',activateFallback);setTimeout(()=>{if(!ready)activateFallback()},6500);
+ toggle.addEventListener('click',()=>{if(failed){if(ended)restart();else wanted=!wanted}else if(video.error){video.load();wanted=true}else if(ended&&finish>=END_DURATION)restart();else wanted=!wanted;updateButton();wake()});
+ replay.addEventListener('click',()=>{if(video.error&&!failed)video.load();restart();wake()});
  slider.addEventListener('input',()=>setPosition(Number(slider.value)/1000,false));
  stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>0){e.preventDefault();setPosition(clamp(Number(slider.value)/1000+e.deltaY/1800),false)}},{passive:false});
  let touchStart=null,touchValue=0;

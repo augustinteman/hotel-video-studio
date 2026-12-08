@@ -213,3 +213,6 @@ html,body{background:var(--page);color:var(--ink)}::selection{background:var(--t
 
 /* Informations légales : discrètes, lisibles et accessibles. */
 .privacy-inline{font-size:12px;line-height:1.6;color:var(--ink);margin:2px 0}.privacy-inline a,.project-privacy a,.footer-legal a{text-decoration:underline;text-underline-offset:3px}.footer-legal{display:flex;gap:12px;flex-wrap:wrap}.footer-legal a:focus-visible,.privacy-inline a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.footer-legal a{white-space:nowrap}
+
+/* Keep the mobile hero uncluttered. */
+@media(max-width:760px){.tide-art-caption{display:none!important}}
