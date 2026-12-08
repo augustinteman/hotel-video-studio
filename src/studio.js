@@ -53,7 +53,7 @@ document.querySelectorAll('.steps details').forEach(detail=>{
 const lab=document.getElementById('designLab');
 if(lab){
  const choices={
-  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Après votre accord, le film chromé se joue automatiquement. Utilisez son curseur pour explorer chaque instant.'},
+  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Le film chromé se joue automatiquement après votre choix. Utilisez son curseur pour explorer chaque instant.'},
   solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Le ciel se déchire pour révéler un tableau. Déplacez votre souris ou touchez l’image pour créer vos propres ouvertures.'},
   nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — énergie et particules',desc:'Des milliers de particules lumineuses se dispersent et se recomposent en trois structures. Approchez votre curseur pour les faire réagir.'}
  };
