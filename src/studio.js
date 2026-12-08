@@ -53,7 +53,7 @@ document.querySelectorAll('.steps details').forEach(detail=>{
 const lab=document.getElementById('designLab');
 if(lab){
  const choices={
-  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Le film chromé se joue automatiquement après votre choix. Utilisez son curseur pour explorer chaque instant.'},
+  mineral:{src:'/experiences/mineral.html',title:'Minéral — film chromé interactif',desc:'Une sculpture chromée prend vie. Explorez chaque instant avec le curseur.'},
   solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Le ciel se déchire pour révéler un tableau. Déplacez votre souris ou touchez l’image pour créer vos propres ouvertures.'},
   nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — énergie et particules',desc:'Des milliers de particules lumineuses se dispersent et se recomposent en trois structures. Approchez votre curseur pour les faire réagir.'}
  };
@@ -81,29 +81,6 @@ if(lab){
  if(matchMedia('(max-width:760px)').matches)selectDevice('mobile');
 }
 
-const dialog=document.getElementById('projectDialog');
-if(dialog&&typeof dialog.showModal==='function'){
- const question=document.getElementById('projectQuestion'),help=document.getElementById('projectHelp'),stepLabel=document.getElementById('projectStep'),answers=document.getElementById('projectAnswers'),input=document.getElementById('projectInput'),textForm=document.getElementById('projectTextForm'),back=document.getElementById('projectBack'),skip=document.getElementById('projectSkip');
- const steps=[
-  {q:'Quel projet imaginez-vous ?',help:'Choisissez ce qui vous ressemble. Nous adapterons la suite à vos envies.',options:['Film signature','Site vivant','Univers complet','Je ne sais pas encore'],placeholder:'Ou décrivez votre idée…'},
-  {q:'Qu’aimeriez-vous accomplir ?',help:'Votre objectif guide la création.',options:['Attirer de nouveaux clients','Moderniser mon image','Présenter mon savoir-faire','Lancer un nouveau projet'],placeholder:'Un autre objectif…'},
-  {q:'Parlez-nous de votre univers.',help:'Votre activité, votre style, vos inspirations… Quelques mots suffisent.',options:[],placeholder:'Mon activité, mes envies, mes idées…'}
- ];
- let step=0,values=['','',''],trigger=null;
- let seenOnce=false;
- function seen(){seenOnce=true}
- function render(){const s=steps[step];question.textContent=s.q;help.textContent=s.help;stepLabel.textContent='0'+(step+1)+' / 03';input.placeholder=s.placeholder;input.value=values[step];answers.replaceChildren();s.options.forEach(value=>{const btn=document.createElement('button');btn.type='button';btn.className='project-choice';btn.textContent=value;btn.addEventListener('click',()=>next(value));answers.appendChild(btn)});back.hidden=step===0;dialog.querySelectorAll('.project-meter i').forEach((el,i)=>el.classList.toggle('filled',i<=step));}
- function open(el){trigger=el||null;if(dialog.open)return;seen();render();dialog.showModal();document.documentElement.classList.add('project-open');question.setAttribute('tabindex','-1');question.focus({preventScroll:true})}
- function close(){seen();dialog.close()}
- function next(value){values[step]=value.trim();if(step<2){step++;render();question.focus({preventScroll:true});return}const form=document.getElementById('contactForm'),select=document.getElementById('offerSelect'),message=form?.querySelector('[name=message]');if(select){select.value=Array.from(select.options).some(o=>o.value===values[0])?values[0]:'Je ne sais pas encore'}if(message){const brief=['Prestation : '+(values[0]||'À définir'),'Objectif : '+(values[1]||'À définir'),values[2]?'Mon univers : '+values[2]:''].filter(Boolean).join('\n');if(message.value.trim())message.value+='\n\n'+brief;else message.value=brief}close();document.getElementById('contact')?.scrollIntoView({behavior:reduce?'instant':'smooth'});}
- textForm.addEventListener('submit',e=>{e.preventDefault();if(step<2&&!input.value.trim()){input.focus();return}next(input.value)});
- back.addEventListener('click',()=>{if(step>0){step--;render();question.focus({preventScroll:true})}});
- skip.addEventListener('click',close);document.getElementById('projectClose').addEventListener('click',close);
- dialog.addEventListener('close',()=>{seen();document.documentElement.classList.remove('project-open');trigger?.focus({preventScroll:true})});
- document.addEventListener('click',e=>{const el=e.target.closest?.('[data-project-open],a[href="#projet"]');if(el){e.preventDefault();open(el)}});
- if(!location.hash&&!document.hidden)window.setTimeout(()=>{if(!seenOnce&&!dialog.open&&scrollY<100&&!document.hidden)open(null)},950);
-}
-
 const contactForm=document.getElementById('contactForm');
 if(contactForm){
   contactForm.addEventListener('submit',async e=>{
@@ -114,14 +91,18 @@ if(contactForm){
     const note=document.getElementById('formNote');
     if(button){button.disabled=true;button.style.opacity='.6'}
     if(note){note.style.color='';note.textContent='Envoi de votre demande en cours…'}
+    const data=Object.fromEntries(new FormData(form));
+    const fallback=document.getElementById('emailFallback');
+    if(fallback)fallback.hidden=true;
     try{
-      const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      const response=await fetch(form.action,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(22000):undefined});
       const result=await response.json();
-      if(!response.ok||result.success===false||result.success==='false')throw Error('Échec de transmission');
-      if(note){note.textContent='Demande transmise. Merci ! Nous vous recontacterons dès que possible.';note.style.color='#21694d'}
+      if(!response.ok||result.success!==true)throw Error('Échec de transmission');
+      if(note){note.textContent='Votre demande a été transmise au service de messagerie. Merci !';note.style.color='#21694d'}
       form.reset();
     }catch{
-      if(note){note.textContent='Impossible de confirmer l’envoi. Réessayez ou écrivez à augustinteman@gmail.com.';note.style.color='#a33d34'}
+      if(note){note.textContent='L’envoi n’a pas pu être confirmé. Votre demande est conservée à l’écran ; vous pouvez l’envoyer directement par e-mail.';note.style.color='#a33d34'}
+      if(fallback){const body=[['Nom',data.nom],['E-mail',data.email],['Téléphone',data.telephone],['Entreprise',data.etablissement],['Prestation',data.offre],['Projet',data.message]].filter(x=>x[1]).map(x=>x.join(' : ')).join('\n\n');fallback.href='mailto:augustinteman@gmail.com?subject='+encodeURIComponent('Demande de devis Studio Elosia')+'&body='+encodeURIComponent(body);fallback.hidden=false}
     }finally{
       if(button){button.disabled=false;button.style.opacity=''}
     }
