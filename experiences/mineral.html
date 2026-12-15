@@ -1,12 +1,54 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deepfrost · Minéral — Studio Elosia</title><link rel="stylesheet" href="/src/deepfrost.css"></head>
-<body><main id="track"><section id="stage" aria-label="Visite du chalet Deepfrost">
-<div id="pictures" aria-hidden="true"></div><div class="shade"></div>
-<header><nav><button id="home">Accueil</button><button data-panel="house">La maison</button></nav><span class="mark">Deepfrost<small>Nordkyn</small></span><nav><button data-panel="contact" class="contact">Contact</button><button data-panel="booking">Séjour</button></nav></header>
-<h1 class="sr">Deepfrost, un chalet sur le fjord de Kvitfjord</h1>
-<div id="hero" aria-hidden="true"><div class="mask"><b>DEEP</b></div><i>frost</i></div>
-<dl id="facts"><div><dt>Lieu</dt><dd>Kvitfjord, Arctique norvégien</dd></div><div><dt>Capacité</dt><dd>4 personnes · 2 chambres</dd></div><div><dt>Surface</dt><dd>120 m²</dd></div><div><dt>Séjour</dt><dd>Maison entière · arrivée autonome</dd></div></dl>
-<button id="enter">Entrer par la verrière <span aria-hidden="true">↓︎</span></button>
-<article id="room" aria-live="polite" hidden></article></section></main>
-<dialog id="panel" aria-labelledby="panelTitle"><button id="close" aria-label="Fermer">Fermer</button><h2 id="panelTitle"></h2><div id="content"></div></dialog>
-<script type="module" src="/src/deepfrost.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="SUNFIZZ — an imaginative sparkling fruit soda product experience by Studio Elosia.">
+<title>SUNFIZZ · Minéral — Studio Elosia</title>
+<link rel="stylesheet" href="/src/sunfizz.css">
+</head>
+<body>
+<main id="track" aria-label="SUNFIZZ interactive collection">
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="manifesto" aria-hidden="true"><span>REAL FRUIT.</span><span>REAL FIZZ.</span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="gl" aria-label="Interactive 3D glass bottles"></canvas>
+  <div class="fallback" id="fallback" hidden aria-hidden="true"><div class="mock-bottle"><div class="mock-cap"></div><div class="mock-label">SUNFIZZ<span id="mockFlavor">PEACH FIZZ</span></div></div></div>
+  <header class="nav">
+    <button id="home" class="wordmark" aria-label="SUNFIZZ, return to collection">SUNFIZZ<sup>™</sup></button>
+    <div class="navright">
+      <button id="menuToggle" aria-expanded="false" aria-controls="menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="menu-text">MENU</span></button>
+      <button id="shop" class="shop">SHOP</button>
+    </div>
+  </header>
+  <nav id="menu" class="menu" aria-label="Sections" hidden>
+    <button data-jump="0">The flavours</button>
+    <button data-jump="1.25">What's inside</button>
+    <button data-jump="4.25">Our manifesto</button>
+    <button data-jump="5.95">The collection</button>
+  </nav>
+  <section id="hero" aria-label="Pick your flavour">
+    <div class="hero-title"><p>THE SUNFIZZ COLLECTION <span id="flavourCount">01 / 08</span></p><h1 id="flavour" aria-live="polite">PEACH FIZZ</h1></div>
+    <div class="hero-foot"><button id="discover" class="discover"><span>DISCOVER</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button><div class="arrows"><button id="prev" aria-label="Previous flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" aria-label="Next flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+    <div class="strip"></div>
+  </section>
+  <section id="story" aria-label="What's inside" aria-hidden="true">
+    <div class="story-icons" aria-label="Explore the ingredients">
+      <button data-jump="1.25" aria-label="Real fruit" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 3C10 2 3 8 5 15c7 5 16-2 15-12ZM4 21l12-12"/></svg></button>
+      <button data-jump="2.05" aria-label="Light fizz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="15" r="4"/><circle cx="17" cy="7" r="3"/><circle cx="18" cy="17" r="1.8"/></svg></button>
+      <button data-jump="2.88" aria-label="No sugar added"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 7c-5-5-11 0-9 7 2 8 7 8 9 5 2 3 7 3 9-5 2-7-4-12-9-7ZM12 7c0-4 3-6 7-5"/></svg></button>
+      <button data-jump="5.95" aria-label="See the collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5M4 4l4 4m8 8 4 4M20 4l-4 4m-8 8-4 4"/></svg></button>
+    </div>
+    <div class="story-copy">
+      <p class="story-tag" id="storyTag">01 — FRUIT</p>
+      <h2 id="storyTitle">REAL FRUIT.</h2>
+      <p id="storyBody">Made with real fruit juice and a splash of sparkling water. Bright, refreshing and naturally delicious.</p>
+    </div>
+  </section>
+  <section id="lineup" aria-hidden="true"><p>MEET THE COLLECTION</p><button id="restart">BACK TO THE FLAVOURS <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M6 5h13v13"/></svg></button></section>
+  <div id="loading" role="status">Chilling the bottles…</div>
+  <noscript><p class="noscript">Enable JavaScript to explore the SUNFIZZ experience.</p></noscript>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</main>
+<script type="module" src="/src/sunfizz.js"></script>
+</body></html>
