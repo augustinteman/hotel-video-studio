@@ -54,7 +54,7 @@ const lab=document.getElementById('designLab');
 if(lab){
  const choices={
   mineral:{src:'/experiences/mineral.html',title:'Minéral — BULLE, collection 3D interactive',desc:'Explorez une collection de boissons BULLE en 3D : choisissez une saveur ou laissez défiler la collection.'},
-  solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Déchirez le ciel du bout des doigts, puis explorez le portrait et ses détails.'},
+  solar:{src:'/experiences/solaire.html',title:'Solaire — Savarra',desc:'Parcourez le lodge Savarra et découvrez la savane en lignes animées au fil du défilement.'},
   nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — Tidewell',desc:'Parcourez les illustrations de Tidewell, puis traversez l’objectif de son appareil instantané.'}
  };
  const buttons=[...lab.querySelectorAll('[data-mood-choice]')],devices=[...lab.querySelectorAll('[data-device-choice]')];
@@ -81,12 +81,23 @@ if(lab){
  if(matchMedia('(max-width:760px)').matches)selectDevice('mobile');
 }
 
+const requestDialog=document.querySelector('#requestDialog');
+function contactOpen(){if(!requestDialog.open)requestDialog.showModal()}
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('a[href="#contact"],.reach button');
+ if(!trigger)return;
+ e.preventDefault();contactOpen()
+});
+requestDialog.querySelector('.dismiss').onclick=()=>requestDialog.close();
+requestDialog.onclick=e=>{if(e.target===requestDialog)requestDialog.close()};
+if(location.hash==='#contact')contactOpen();
+addEventListener('hashchange',()=>{if(location.hash==='#contact')contactOpen()});
 const contactForm=document.getElementById('contactForm');
 if(contactForm){
   contactForm.addEventListener('submit',async e=>{
     e.preventDefault();
     const form=e.currentTarget;
-    if(!form.reportValidity())return;
+    if(!form.reportValidity()||form.querySelector('[type=submit]').disabled)return;
     const button=form.querySelector('button[type="submit"]');
     const note=document.getElementById('formNote');
     if(button){button.disabled=true;button.style.opacity='.6'}
@@ -98,13 +109,14 @@ if(contactForm){
       const response=await fetch(form.action,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(22000):undefined});
       const result=await response.json();
       if(!response.ok||result.success!==true)throw Error('Échec de transmission');
-      if(note){note.textContent='Votre demande a été transmise au service de messagerie. Merci !';note.style.color='#21694d'}
+      if(note){note.textContent='Votre demande a été transmise au service de messagerie. Merci !';note.style.color='#165b47'}
       form.reset();
     }catch{
-      if(note){note.textContent='L’envoi n’a pas pu être confirmé. Votre demande est conservée à l’écran ; vous pouvez l’envoyer directement par e-mail.';note.style.color='#a33d34'}
-      if(fallback){const body=[['Nom',data.nom],['E-mail',data.email],['Téléphone',data.telephone],['Entreprise',data.etablissement],['Prestation',data.offre],['Projet',data.message]].filter(x=>x[1]).map(x=>x.join(' : ')).join('\n\n');fallback.href='mailto:augustinteman@gmail.com?subject='+encodeURIComponent('Demande de devis Studio Elosia')+'&body='+encodeURIComponent(body);fallback.hidden=false}
+      if(note){note.textContent='Envoi non confirmé. Ouvrez le courriel prérempli ci-dessous puis appuyez sur Envoyer, ou écrivez à elosiastudio@gmail.com.';note.style.color='#8d2b24'}
+      if(fallback){const body=[['Nom',data.nom],['E-mail',data.email],['Téléphone',data.telephone],['Entreprise',data.etablissement],['Prestation',data.offre],['Projet',data.message]].filter(x=>x[1]).map(x=>x.join(' : ')).join('\n\n');fallback.href='mailto:elosiastudio@gmail.com?subject='+encodeURIComponent('Demande de devis Studio Elosia')+'&body='+encodeURIComponent(body);fallback.hidden=false}
     }finally{
       if(button){button.disabled=false;button.style.opacity=''}
+      if(requestDialog.open)(fallback&&!fallback.hidden?fallback:note)?.scrollIntoView({block:'nearest'});
     }
   });
 }

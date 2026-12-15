@@ -1,0 +1,18 @@
+.reach{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px 40px;padding:clamp(35px,6vw,90px) 20px;border-top:1px solid var(--line)}
+.reach button{background:var(--action,#162d45);color:var(--paper,#fff);padding:16px 27px;border:none;border-radius:50px;font-weight:600;box-shadow:0 6px 25px var(--shadow)}
+.reach span{margin-left:18px}.reach a{font-size:clamp(15px,1.4vw,20px);border-bottom:1px solid currentColor}
+html:has(#requestDialog[open]){overflow:hidden}
+#requestDialog{margin:auto;padding:0;border:none;border-radius:24px;width:min(650px,94vw);max-height:92dvh;background:var(--paper,#eef5fb);color:var(--ink,#122638);overscroll-behavior:contain}
+#requestDialog::backdrop{background:#07192cb5;backdrop-filter:blur(8px)}
+#requestDialog .glass-form{padding:clamp(19px,4vw,36px);position:relative;border:none;border-radius:0}
+#requestDialog .dismiss{position:absolute;top:15px;right:15px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font:25px/1 Arial}
+#requestDialog .form-head{padding-right:30px;margin-bottom:17px}
+#requestDialog h3{font-size:clamp(29px,5vw,44px);margin:7px 0}
+#requestDialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#requestDialog label{min-width:0;font-size:12px;grid-column:auto}
+#requestDialog form>:not(label),#requestDialog label:has(select,textarea){grid-column:1/-1}
+#requestDialog :is(input,textarea,select){width:100%;min-width:0;padding:10px;font-size:16px;min-height:44px}
+#requestDialog textarea{height:80px}#requestDialog .privacy-inline{font-size:12px;line-height:1.45}#requestDialog .form-note:empty,#requestDialog [hidden]{display:none}
+@media(max-width:560px){#requestDialog form{grid-template-columns:1fr}}
+#requestDialog .email-fallback:not([hidden]){display:block;text-align:center;padding:12px;background:#1a3148;color:white;border-radius:20px;font-weight:600}
+#requestDialog .form-note:not(:empty){font-size:14px;line-height:1.45}

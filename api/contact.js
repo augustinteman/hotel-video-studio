@@ -1,4 +1,4 @@
-const recipient='augustinteman@gmail.com';
+const recipient='elosiastudio@gmail.com';
 const offers=new Set(['Film signature','Site vivant','Univers complet','Je ne sais pas encore']);
 const limits={nom:120,email:254,telephone:40,etablissement:180,offre:100,message:4000};
 export default async function handler(req,res){
