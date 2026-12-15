@@ -53,7 +53,7 @@ document.querySelectorAll('.steps details').forEach(detail=>{
 const lab=document.getElementById('designLab');
 if(lab){
  const choices={
-  mineral:{src:'/experiences/mineral.html',title:'Minéral — visite du chalet Deepfrost',desc:'Entrez dans un chalet arctique et explorez ses pièces face au fjord.'},
+  mineral:{src:'/experiences/mineral.html',title:'Minéral — SUNFIZZ, collection 3D interactive',desc:'Explorez une collection de boissons SUNFIZZ en 3D : choisissez une saveur et faites défiler pour découvrir les bouteilles.'},
   solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Le ciel se déchire pour révéler un tableau. Déplacez votre souris ou touchez l’image pour créer vos propres ouvertures.'},
   nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — énergie et particules',desc:'Des milliers de particules lumineuses se dispersent et se recomposent en trois structures. Approchez votre curseur pour les faire réagir.'}
  };
