@@ -1,22 +1,23 @@
+import {start} from './lecture.js';
 import * as THREE from 'three';
 
 const $=id=>document.getElementById(id);
 const canvas=$('gl'),root=document.documentElement;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const data=[
- ['PEACH FIZZ','#F27A3C','#E25B45','#E8673E','peach'],
- ['APRICOT FIZZ','#F39A2E','#E58A2A','#E8942F','apricot'],
- ['ROSE FIZZ','#EC6E8F','#D9567A','#D9567A','rose petal'],
- ['BLOOD ORANGE','#D63A2C','#C7332B','#C7332B','blood orange'],
- ['MANGO FIZZ','#F4AA2C','#E39A22','#E7A229','mango'],
- ['RASPBERRY','#D6436A','#C93A5C','#C93A5C','raspberry'],
- ['GUAVA FIZZ','#EF7464','#E2665E','#E2665E','guava'],
+ ['PÊCHE','#F27A3C','#E25B45','#E8673E','pêche'],
+ ['ABRICOT','#F39A2E','#E58A2A','#E8942F','abricot'],
+ ['ROSE','#EC6E8F','#D9567A','#D9567A','pétales de rose'],
+ ['ORANGE SANGUINE','#D63A2C','#C7332B','#C7332B','orange sanguine'],
+ ['MANGUE','#F4AA2C','#E39A22','#E7A229','mangue'],
+ ['FRAMBOISE','#D6436A','#C93A5C','#C93A5C','framboise'],
+ ['GOYAVE','#EF7464','#E2665E','#E2665E','goyave'],
  ['NECTARINE','#EA5A30','#D9502F','#D9502F','nectarine']
 ];
 const stories=[
- ['01 — FRUIT','REAL FRUIT.','Made with real fruit juice and a splash of sparkling water. Bright, refreshing and naturally delicious.'],
- ['02 — BUBBLES','LIGHT FIZZ.','Fine bubbles, never harsh. A soft sparkle that lifts the fruit instead of hiding it under gas.'],
- ['03 — SUGAR','NO SUGAR ADDED.','Sweetened only by ripe fruit. A naturally bright taste with nothing artificial inside.']
+ ['01 — FRUIT','DU FRUIT.','Du jus de fruits et un trait d’eau pétillante. Une recette simple qui laisse toute sa place au fruit.'],
+ ['02 — BULLES','BULLES FINES.','Des bulles légères qui éclatent en douceur et prolongent le goût du fruit.'],
+ ['03 — SUCRE','SANS SUCRES AJOUTÉS.','Toute la douceur vient des fruits mûrs. On ne rajoute pas de sucre.']
 ];
 const palette=[
  ['#EE9F84','#F7BBA2','#FFD8C4',.50,.65,.76],
@@ -72,7 +73,7 @@ function fruitArt(ctx,index,x,y){
  ctx.fillStyle='#648459';ctx.beginPath();ctx.ellipse(14,-46,25,10,-.65,0,Math.PI*2);ctx.fill();ctx.restore()
 }
 function frontTexture(i){
- const [c,ctx]=makeCanvas(1024,512);brush(ctx,1024,512);ctx.save();ctx.translate(512,250);ctx.rotate(-.105);ctx.textAlign='center';ctx.fillStyle=data[i][3];fitText(ctx,'SUNFIZZ',0,45,825,228);ctx.font='700 18px Manrope,Arial';ctx.fillText('SPARKLING FRUIT SODA',0,-116);fitText(ctx,data[i][0],-25,124,610,72,800);fruitArt(ctx,i,325,101);ctx.restore();return texture(c)
+ const [c,ctx]=makeCanvas(1024,512);brush(ctx,1024,512);ctx.save();ctx.translate(512,250);ctx.rotate(-.105);ctx.textAlign='center';ctx.fillStyle=data[i][3];fitText(ctx,'BULLE',0,45,825,228);ctx.font='700 18px Manrope,Arial';ctx.fillText('BOISSON FRUITÉE PÉTILLANTE',0,-116);fitText(ctx,data[i][0],-25,124,610,72,800);fruitArt(ctx,i,325,101);ctx.restore();return texture(c)
 }
 function miniIcon(ctx,i,x,y){
  ctx.save();ctx.translate(x,y);ctx.strokeStyle='#7d4030';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,38,0,Math.PI*2);ctx.stroke();
@@ -82,10 +83,10 @@ function miniIcon(ctx,i,x,y){
  ctx.restore()
 }
 function backTexture(i){
- const [c,ctx]=makeCanvas(1024,700);ctx.fillStyle='#FFF3EC';ctx.beginPath();ctx.roundRect(68,16,888,668,31);ctx.fill();ctx.fillStyle=data[i][3];ctx.textAlign='center';fitText(ctx,'SUNFIZZ',512,116,430,112);ctx.font='700 22px Manrope,Arial';ctx.fillText('SPARKLING FRUIT SODA',512,150);ctx.strokeStyle='#b5766250';ctx.lineWidth=2;
- const headings=['REAL FRUIT','LIGHT FIZZ','NO SUGAR ADDED'],details=['Real '+data[i][4]+' juice, never from concentrate','Fine bubbles, a soft natural sparkle','Naturally sweet, made with ripe fruit'];
+ const [c,ctx]=makeCanvas(1024,700);ctx.fillStyle='#FFF3EC';ctx.beginPath();ctx.roundRect(68,16,888,668,31);ctx.fill();ctx.fillStyle=data[i][3];ctx.textAlign='center';fitText(ctx,'BULLE',512,116,430,112);ctx.font='700 22px Manrope,Arial';ctx.fillText('BOISSON FRUITÉE PÉTILLANTE',512,150);ctx.strokeStyle='#b5766250';ctx.lineWidth=2;
+ const headings=['DU FRUIT','BULLES FINES','SANS SUCRES AJOUTÉS'],details=['Saveur : '+data[i][4]+'','Un pétillement tout en douceur','La douceur naturelle des fruits'];
  for(let j=0;j<3;j++){const y=178+j*150;ctx.beginPath();ctx.moveTo(143,y);ctx.lineTo(881,y);ctx.stroke();miniIcon(ctx,j,210,y+63);ctx.textAlign='left';ctx.fillStyle=data[i][3];fitText(ctx,headings[j],280,y+65,560,63,800);ctx.fillStyle='#5e382d';ctx.font='400 25px Manrope,Arial';ctx.fillText(details[j],280,y+104)}
- ctx.textAlign='center';ctx.fillStyle='#784c3c';ctx.font='700 23px Manrope,Arial';ctx.fillText('330 ml  ·  BEST SERVED COLD',512,660);return texture(c)
+ ctx.textAlign='center';ctx.fillStyle='#784c3c';ctx.font='700 23px Manrope,Arial';ctx.fillText('330 ml  ·  À SERVIR FRAIS',512,660);return texture(c)
 }
 function seeded(seed){return()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}}
 function makeNormals(){
@@ -159,8 +160,8 @@ async function initialize(){
   palettes=data.map((_,i)=>({front:frontTexture(i),back:backTexture(i)}));
   bottles=Array.from({length:N},(_,i)=>buildBottle(i));buildDisc();renderer.compile(scene,camera);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;$('fallback').hidden=false;canvas.style.visibility='hidden'});
- }catch(e){console.warn('SUNFIZZ: 3D unavailable',e);failed=true;$('fallback').hidden=false;canvas.style.visibility='hidden'}
- ready=true;intro=reduced?1:0;document.body.classList.add('ready');if(window.top!==window)parent.postMessage({type:'elosia-demo-ready'},location.origin);wake()
+ }catch(e){console.warn('BULLE: 3D unavailable',e);failed=true;$('fallback').hidden=false;canvas.style.visibility='hidden'}
+ ready=true;start();intro=reduced?1:0;document.body.classList.add('ready');if(window.top!==window)parent.postMessage({type:'elosia-demo-ready'},location.origin);wake()
 }
 function hPose(i,t){
  const d=shortest(i-car,N),ad=Math.abs(d),sgn=Math.sign(d),s1=lerp(.37,.154,k),s2=lerp(.25,.105,k);
@@ -287,3 +288,4 @@ function release(e,cancel=false){
 canvas.addEventListener('pointerup',e=>release(e));canvas.addEventListener('pointercancel',e=>release(e,true));canvas.addEventListener('pointerleave',()=>{hover=-1;if(drag&&!drag.horizontal){target=Math.round(car);drag=null}canvas.style.cursor='grab'});
 canvas.addEventListener('wheel',e=>{if(y<.3&&Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>1){e.preventDefault();target+=e.deltaX/220;wake();clearTimeout(settleTimer);settleTimer=setTimeout(()=>{target=Math.round(target);wake()},130)}},{passive:false});
 initialize();
+

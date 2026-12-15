@@ -53,9 +53,9 @@ document.querySelectorAll('.steps details').forEach(detail=>{
 const lab=document.getElementById('designLab');
 if(lab){
  const choices={
-  mineral:{src:'/experiences/mineral.html',title:'Minéral — SUNFIZZ, collection 3D interactive',desc:'Explorez une collection de boissons SUNFIZZ en 3D : choisissez une saveur et faites défiler pour découvrir les bouteilles.'},
-  solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Le ciel se déchire pour révéler un tableau. Déplacez votre souris ou touchez l’image pour créer vos propres ouvertures.'},
-  nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — énergie et particules',desc:'Des milliers de particules lumineuses se dispersent et se recomposent en trois structures. Approchez votre curseur pour les faire réagir.'}
+  mineral:{src:'/experiences/mineral.html',title:'Minéral — BULLE, collection 3D interactive',desc:'Explorez une collection de boissons BULLE en 3D : choisissez une saveur ou laissez défiler la collection.'},
+  solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Déchirez le ciel du bout des doigts, puis explorez le portrait et ses détails.'},
+  nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — Tidewell',desc:'Parcourez les illustrations de Tidewell, puis traversez l’objectif de son appareil instantané.'}
  };
  const buttons=[...lab.querySelectorAll('[data-mood-choice]')],devices=[...lab.querySelectorAll('[data-device-choice]')];
  const iframe=document.getElementById('labFrame'),description=document.getElementById('labDescription'),full=document.getElementById('labFullscreen'),label=document.getElementById('labDeviceLabel');
@@ -108,3 +108,4 @@ if(contactForm){
     }
   });
 }
+
