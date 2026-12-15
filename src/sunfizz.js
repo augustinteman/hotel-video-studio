@@ -161,26 +161,27 @@ async function initialize(){
   bottles=Array.from({length:N},(_,i)=>buildBottle(i));buildDisc();renderer.compile(scene,camera);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;$('fallback').hidden=false;canvas.style.visibility='hidden'});
  }catch(e){console.warn('BULLE: 3D unavailable',e);failed=true;$('fallback').hidden=false;canvas.style.visibility='hidden'}
- ready=true;start();intro=reduced?1:0;document.body.classList.add('ready');if(window.top!==window)parent.postMessage({type:'elosia-demo-ready'},location.origin);wake()
+ scrollTo(0,0);ready=true;intro=1;if(window.top!==window)parent.postMessage({type:'elosia-demo-ready'},location.origin);wake()
 }
+function spacing(){return lerp(.36,.195,k)}
 function hPose(i,t){
- const d=shortest(i-car,N),ad=Math.abs(d),sgn=Math.sign(d),s1=lerp(.37,.154,k),s2=lerp(.25,.105,k);
- const hc=Math.min(lerp(.45,.61,k)*VH/BH,lerp(.43,.23,k)*W/1.04);
+ const d=shortest(i-car,N),ad=Math.abs(d),sgn=Math.sign(d),s1=spacing(),s2=lerp(.32,.164,k);
+ const hc=Math.min(lerp(.43,.53,k)*VH/BH,lerp(.36,.184,k)*W/1.04);
  const s=hc*(1-.29*Math.min(ad,1)-.035*Math.max(0,ad-1));
- const bot=lerp(-.34,-.36,k)*VH+.047*VH*Math.min(ad,1);
+ const bot=lerp(-.258,-.30,k)*VH+.047*VH*Math.min(ad,1);
  const bob=reduced?0:Math.sin(t*1.1+i*1.7)*.037;
  const hovered=hover===i&&ad>.45&&ad<3?.085:0;
- const ip=out((intro-.045*ad)/.72),arrival=1-ip;
- return [sgn*(Math.min(ad,1)*s1+Math.max(0,ad-1)*s2)*W+sgn*.68*W*arrival,bot+s*BH/2+bob+hovered-(ad<.5?VH*.7*arrival:0),-Math.min(ad,6)*.32,s,
-  -d*.14+(reduced?0:Math.sin(t*.5+i)*.04),tilt[i]*smooth(ad)+(reduced?0:Math.sin(.8*t+i*2.3)*.02)+sgn*.45*arrival,1-.48*Math.min(ad,1)]
+ 
+ return [sgn*(Math.min(ad,1)*s1+Math.max(0,ad-1)*s2)*W,bot+s*BH/2+bob+hovered,-Math.min(ad,6)*.32,s,
+  -d*.14+(reduced?0:Math.sin(t*.5+i)*.04),tilt[i]*smooth(ad)+(reduced?0:Math.sin(.8*t+i*2.3)*.02),1-.48*Math.min(ad,1)]
 }
 function storyPose(s,t){
  let turn=ease(s/.14),f=clamp(s*3,0,2.999),step=Math.floor(f),follow=Math.min(2,step+smooth((f-step-.50)/.50));
  const start=Math.min(lerp(.78,1.08,k)*VH/BH,lerp(.78,.32,k)*W/1.04);
  const close=Math.min(lerp(.99,1.45,k)*VH/BH,lerp(.82,.36,k)*W/1.04);
  const scale=lerp(start,close,turn),x=lerp(0,-.17,k)*W,rowLocal=.62-BH/2+.88*(.5-(241+150*follow)/700);
- const part=lerp(-.29,.00,k)*VH,cy=part-rowLocal*scale;
- const firstY=lerp(-.14,.42,k)*VH-start*BH*.5;
+ const part=lerp(-.19,.00,k)*VH,cy=part-rowLocal*scale;
+ const firstY=lerp(.12,.42,k)*VH-start*BH*.5;
  return [x,lerp(firstY,cy,turn),0,scale,Math.PI*turn+(reduced?0:(follow-1)*.12*turn+Math.sin(.7*t)*.025*turn),lerp(lerp(.12,.27,k),.025,turn),1]
 }
 function manPose(m){
@@ -262,8 +263,9 @@ function frame(now){
   if(disc.visible){disc.position.set(0,heroCenter[1]-hc*BH/2-.035-hc*2*a,0);disc.scale.set(hc*1.21,hc,hc*1.21);ringColor.copy(accent).lerp(new THREE.Color('#fff3ec'),.34).multiplyScalar(1.7);ring.material.color.copy(ringColor);glow.material.color.copy(accent);glow.material.opacity=.45*(1-a)}
   renderer.render(scene,camera);
   // Tune resolution instead of dropping frames. Avoid interpreting background tab throttling as GPU load.
-  if(elapsed<.25){avg=lerp(avg,elapsed*1000,.12);if(avg>20&&dpr>.73&&now-lastDrop>900){dpr=Math.max(.7,dpr-.15);lastDrop=now;renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight,false)}else if(avg<17.3&&dpr<Math.min(devicePixelRatio,1.5)&&now-lastDrop>8000&&now-lastRaise>1200){dpr=Math.min(devicePixelRatio,1.5,dpr+.05);lastRaise=now;renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight,false)}}
+  if(elapsed>0){avg=lerp(avg,elapsed*1000,.12);if(avg>20&&dpr>.73&&now-lastDrop>900){dpr=Math.max(.7,dpr-.15);lastDrop=now;renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight,false)}else if(avg<17.3&&dpr<Math.min(devicePixelRatio,1.5)&&now-lastDrop>8000&&now-lastRaise>1200){dpr=Math.min(devicePixelRatio,1.5,dpr+.05);lastRaise=now;renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight,false)}}
  }
+ if(!document.body.classList.contains('ready')){document.body.classList.add('ready');start()}
  if(!reduced||drag)wake()
 }
 function hit(e){
@@ -276,7 +278,7 @@ canvas.addEventListener('pointermove',e=>{
  if(!drag){hover=hit(e);canvas.style.cursor=hover>=0?'pointer':'grab';return}
  if(drag.id!==e.pointerId)return;const now=performance.now(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.dx=dx;drag.dy=dy;
  if(!drag.horizontal&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.15){drag.horizontal=true;canvas.setPointerCapture?.(e.pointerId)}
- if(drag.horizontal){const step=lerp(.37,.154,k)*innerWidth;car=drag.car-dx/step;target=car;const dt=Math.max(.008,(now-drag.lastT)/1000);drag.v=lerp(drag.v,clamp(-(e.clientX-drag.lastX)/step/dt,-14,14),.35)}
+ if(drag.horizontal){const step=spacing()*innerWidth;car=drag.car-dx/step;target=car;const dt=Math.max(.008,(now-drag.lastT)/1000);drag.v=lerp(drag.v,clamp(-(e.clientX-drag.lastX)/step/dt,-14,14),.35)}
  drag.lastX=e.clientX;drag.lastT=now;wake()
 });
 function release(e,cancel=false){

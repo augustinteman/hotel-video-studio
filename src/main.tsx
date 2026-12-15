@@ -1,7 +1,3 @@
-const themeId=document.documentElement.dataset.elosiaTheme||'eclipse';
-const themeNames={"eclipse":"ÉCLIPSE","riviera":"RIVIERA","atelier":"ATELIER","horizon":"HORIZON"};
-const themeLabel=document.getElementById('tideThemeName');
-if(themeLabel)themeLabel.textContent=themeNames[themeId]||themeNames.eclipse;
 const themeStyle=getComputedStyle(document.documentElement);
 const filament=themeStyle.getPropertyValue('--filament-rgb').trim()||'212,198,236';
 const spark=themeStyle.getPropertyValue('--spark-rgb').trim()||'246,228,210';

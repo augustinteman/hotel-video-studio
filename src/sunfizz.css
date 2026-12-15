@@ -58,3 +58,12 @@ h1.roll-next{animation:rollNext .55s var(--ease)}h1.roll-prev{animation:rollPrev
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .hero-title h1{font-size:min(8.7vw,13vh,120px)}#manifesto{font-size:min(16vw,26vh)}.story-copy h2{font-size:min(6.6vw,11vh)}@media(max-aspect-ratio:4/5){.hero-title h1{font-size:10.8vw}.story-copy h2{font-size:9vw}.story-copy>p:last-child{font-size:min(3.6vw,2.4vh)}}
+
+#gl{transition:opacity .32s ease}
+body:not(.ready) :is(.nav,#hero,#story,#lineup,.lecture){visibility:hidden!important}
+#loading{font:900 italic clamp(30px,5vw,58px) 'Barlow Condensed',sans-serif;color:var(--cream)}
+.hero-foot{bottom:14px}
+body .lecture{bottom:16px;background:#4a1e17d9}
+.hero-title h1{font-size:min(7vw,10vh,110px)}
+@media(max-width:580px){.hero-foot{bottom:12px}.story-icons,#lineup button{bottom:60px}.arrows{gap:6px}.arrows button{width:36px}.discover{font-size:9px;gap:2px}.discover svg{width:17px}.navright .menu-text{display:none}.navright .shop{padding-inline:10px}.hero-title h1{font-size:min(10.5vw,8vh)}body .lecture{font-size:10px;padding:8px 10px}}
+@media(max-height:400px){.hero-title h1{font-size:min(7vw,10vh)}.hero-title{top:48px}.hero-foot{bottom:7px}body .lecture{bottom:8px}}
