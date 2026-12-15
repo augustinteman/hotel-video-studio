@@ -54,7 +54,7 @@ const lab=document.getElementById('designLab');
 if(lab){
  const choices={
   mineral:{src:'/experiences/mineral.html',title:'Minéral — BULLE, collection 3D interactive',desc:'Explorez une collection de boissons BULLE en 3D : choisissez une saveur ou laissez défiler la collection.'},
-  solar:{src:'/experiences/solaire.html',title:'Solaire — Savarra',desc:'Parcourez le lodge Savarra et découvrez la savane en lignes animées au fil du défilement.'},
+  solar:{src:'/experiences/solaire.html',title:'Solaire — révélation du portrait',desc:'Déchirez le ciel du bout des doigts, puis explorez le portrait et ses détails.'},
   nocturne:{src:'/experiences/nocturne.html',title:'Nocturne — Tidewell',desc:'Parcourez les illustrations de Tidewell, puis traversez l’objectif de son appareil instantané.'}
  };
  const buttons=[...lab.querySelectorAll('[data-mood-choice]')],devices=[...lab.querySelectorAll('[data-device-choice]')];
@@ -84,7 +84,7 @@ if(lab){
 const requestDialog=document.querySelector('#requestDialog');
 function contactOpen(){if(!requestDialog.open)requestDialog.showModal()}
 document.addEventListener('click',e=>{
- const trigger=e.target.closest('a[href="#contact"],.reach button');
+ const trigger=e.target.closest('a[href="#contact"]');
  if(!trigger)return;
  e.preventDefault();contactOpen()
 });

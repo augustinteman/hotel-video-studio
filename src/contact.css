@@ -1,6 +1,4 @@
-.reach{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px 40px;padding:clamp(35px,6vw,90px) 20px;border-top:1px solid var(--line)}
-.reach button{background:var(--action,#162d45);color:var(--paper,#fff);padding:16px 27px;border:none;border-radius:50px;font-weight:600;box-shadow:0 6px 25px var(--shadow)}
-.reach span{margin-left:18px}.reach a{font-size:clamp(15px,1.4vw,20px);border-bottom:1px solid currentColor}
+.footer{flex-wrap:wrap}
 html:has(#requestDialog[open]){overflow:hidden}
 #requestDialog{margin:auto;padding:0;border:none;border-radius:24px;width:min(650px,94vw);max-height:92dvh;background:var(--paper,#eef5fb);color:var(--ink,#122638);overscroll-behavior:contain}
 #requestDialog::backdrop{background:#07192cb5;backdrop-filter:blur(8px)}
