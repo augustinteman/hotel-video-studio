@@ -110,3 +110,27 @@ iframe{width:100%;height:100%;border:0}.launch-demo{padding:14px 22px;border-rad
 .design-lab[data-mood=solar] .lab-device:has(iframe[hidden]){background:linear-gradient(#26384c50,#26384c66),url('/solaire/ciel.webp') center/cover}
 .design-lab[data-mood=mineral] .lab-device:has(iframe[hidden]){background:repeating-radial-gradient(ellipse at 68% 115%,#bec3bf 0 2%,#c9ccc4 3%,#969f9e 5%,#748389 8%,#bcc0b9 11%)}
 .design-lab[data-mood=nocturne] .lab-device:has(iframe[hidden]){background:radial-gradient(ellipse at 70% 75%,#9ea9b1,#4e6478 20%,#2b3c52 47%,#1d283b 68%)}
+
+/* A burnished rim, an ivory engraving and a pool of raking light. */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tide-hero{position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 86% 30%,#50647a 0,transparent 56%),linear-gradient(112deg,#25374b 19%,#2d4055 72%,#26384c)}
+.tide-layout{min-height:min(820px,84svh);grid-template-columns:1.24fr 1fr;gap:4vw}
+.seal{margin:0;min-width:0;width:100%;max-width:620px;justify-self:center}
+.seal-plate{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(14px,2.4vw,40px);aspect-ratio:1}
+.seal-plate:before{content:'';position:absolute;inset:12% 0 -4% 5%;z-index:-1;background:radial-gradient(ellipse at 53% 55%,#111f31a8,transparent 69%);transform:rotate(-18deg)}
+.seal-disc{--beam-x:30%;--beam-y:24%;position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:#081225;cursor:zoom-in;box-shadow:0 2px 0 #b69b74,0 5px 0 #3f3d37,0 7px 0 #756a57,2px 12px 10px #101c2a66,13px 34px 40px #0f1a2c66}
+.seal-disc:before{content:'';position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 25deg,#b99a69,#4b453d 15%,#dfc99e 34%,#71634f 53%,#968260 73%,#e7d0a6 87%,#b99a69)}
+.seal-disc img{position:absolute;inset:1%;width:98%;height:98%;border-radius:50%;object-fit:contain;display:block}
+.seal-disc:after{content:'';position:absolute;inset:2.6%;border:1px solid #c9ab7f40;border-radius:50%;pointer-events:none}
+.seal-light{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at var(--beam-x) var(--beam-y),#fff1c720 0,transparent 48%),linear-gradient(125deg,#d9e8ff0a 8%,transparent 42%,#c9bba108 65%,transparent);mix-blend-mode:screen}
+.seal-loupe{pointer-events:none;position:absolute;z-index:2;display:block;width:39%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#0b1528 url('/images/poire-gravee.webp') no-repeat;opacity:0;box-shadow:inset 0 0 0 2px #f4e3bf,inset 0 0 0 5px #5e594b,0 5px 20px #0009;transition:opacity .2s}
+.seal-loupe:after{content:'';position:absolute;inset:3px;border-radius:inherit;background:linear-gradient(145deg,#fff3 0%,transparent 28%,transparent 68%,#fff1);pointer-events:none}
+.seal-disc[aria-pressed=true]{cursor:crosshair}.seal-disc[aria-pressed=true] .seal-loupe{opacity:1}
+.seal figcaption{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:12px;color:#eddfca}
+.engraving-rule{width:26px;height:1px;background:var(--gold)}
+#seal-mode{min-height:44px;background:transparent;border:0;color:inherit;padding:5px 3px;font-size:.81rem;letter-spacing:.025em}
+#seal-mode span{margin-left:7px}.tide-nav .tide-links{margin-left:auto}
+@media(min-width:1000px){.tide-nav .tide-links{margin-right:20px}}
+@media(max-width:700px){.tide-nav{display:flex;flex-wrap:wrap;gap:12px}.tide-nav .tide-links{order:0;grid-column:auto;width:auto;border:0;padding:0}.tide-nav .tide-links a{font-size:.77rem}.tide-contact{min-height:40px;padding:5px 11px;font-size:.78rem}.tide-brand{font-size:26px}.tide-layout{grid-template-columns:1fr;gap:26px;min-height:auto}.seal{width:min(100%,360px)}.seal-plate{padding:10px 24px}.seal figcaption{padding-top:2px}}
+@media(max-width:358px){.tide-nav{column-gap:8px}.tide-brand{font-size:22px}.tide-contact{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.seal-loupe{transition:none}}

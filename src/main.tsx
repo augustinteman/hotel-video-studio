@@ -1,78 +1,60 @@
-// An engraved pear built from latitude rings and chased meridians.
-const stage = document.querySelector<HTMLElement>('#tideStage');
-const canvas = document.querySelector<HTMLCanvasElement>('#tideCanvas');
-const pause = document.querySelector<HTMLButtonElement>('.motion-control');
-if (stage && canvas && pause) {
-  const ctx = canvas.getContext('2d');
-  if (ctx) {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let frozen = reduced.matches, visible = true, frame = 0, last = 0, time = 0;
-    let width = 1, height = 1;
-    const tau = Math.PI * 2;
-    function project(a: number, u: number) {
-      const latitude = u * Math.PI;
-      const radius = Math.pow(Math.sin(latitude), .76) * (.28 + .67 * u + .15 * Math.cos(tau * (u - .61)));
-      const theta = a + .17 * Math.sin(latitude * 1.8) + time * .15;
-      const x = Math.cos(theta) * radius + .07 * (1-u);
-      const depth = Math.sin(theta) * radius;
-      return [x * .81 - (u - .55) * .13, (u - .5) * 1.48 - depth * .14, depth];
-    }
-    function draw() {
-      ctx.clearRect(0,0,width,height);
-      ctx.save();
-      const unit = Math.min(width * .53, height * .48);
-      ctx.translate(width * .5, height * .56);
-      ctx.scale(unit, unit);
-      function engrave(points: number[][], alpha: number) {
-        ctx.beginPath();
-        let drawing=false;
-        for (const [x,y,z] of points) {
-          if(z < -.012) {drawing=false;continue;}
-          if(drawing) ctx.lineTo(x,y); else ctx.moveTo(x,y);
-          drawing=true;
-        }
-        ctx.strokeStyle='rgba(236,210,171,'+alpha+')';
-        ctx.lineWidth=.85/unit;
-        ctx.stroke();
-      }
-      for(let ring=1;ring<48;ring++){
-        const u=ring/48;
-        engrave(Array.from({length:89},(_,i)=>project(i*tau/88,u)),.35+.30*Math.sin(u*Math.PI));
-      }
-      for(let meridian=0;meridian<92;meridian++){
-        const a=meridian*tau/92;
-        engrave(Array.from({length:49},(_,i)=>project(a,i/48)),.38+.44*Math.pow(Math.cos(a+time*.15),4));
-      }
-      ctx.strokeStyle='#d5b894'; ctx.lineWidth=2/unit;
-      ctx.beginPath();ctx.moveTo(.12,-.73);ctx.quadraticCurveTo(.12,-.87,.24,-.99);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(.14,-.83);ctx.bezierCurveTo(.01,-.83,-.06,-.93,-.09,-1.02);
-      ctx.quadraticCurveTo(.10,-1.02,.14,-.83);ctx.closePath();ctx.stroke();
-      ctx.lineWidth=.8/unit;
-      for(let i=1;i<8;i++){const u=i/9;ctx.beginPath();ctx.moveTo(.14-.22*u,-.83-.18*u);ctx.lineTo(.14-.19*u,-.83-.23*u);ctx.stroke();}
-      ctx.restore();
-    }
-    function tick(now:number) {
-      frame=0;
-      if(frozen || !visible || document.hidden) {last=0;return;}
-      if(!last || now-last>=32) {time+=last?Math.min(.08,(now-last)/1000):0;last=now;draw();}
-      frame=requestAnimationFrame(tick);
-    }
-    function sync() {
-      if(frame) cancelAnimationFrame(frame);
-      frame=0;last=0;
-      if(!frozen && visible && !document.hidden) frame=requestAnimationFrame(tick);
-      pause.textContent=frozen?'Animer':'Pause';
-      pause.setAttribute('aria-label', frozen?'Animer la sculpture':'Mettre la sculpture en pause');
-    }
-    new ResizeObserver(()=>{
-      width=stage.clientWidth;height=stage.clientHeight;
-      const dpr=Math.min(devicePixelRatio||1,2);
-      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);draw();
-    }).observe(stage);
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(stage);
-    pause.hidden=false;pause.onclick=()=>{frozen=!frozen;sync();};
-    reduced.addEventListener('change',()=>{frozen=reduced.matches;sync();});
-    document.addEventListener('visibilitychange',sync);sync();
+// The loupe samples the exact same engraving at the coordinates below its glass.
+const disc = document.querySelector<HTMLButtonElement>('.seal-disc');
+const mode = document.querySelector<HTMLButtonElement>('#seal-mode');
+if (disc && mode) {
+  const glass = disc.querySelector<HTMLElement>('.seal-loupe')!;
+  disc.disabled = false;
+  mode.hidden = false;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let enlarged = false;
+  let x = .56, y = .48;
+  const scale = 2.35;
+  const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+
+  function render() {
+    const size = disc.clientWidth;
+    const lens = glass.offsetWidth;
+    disc.style.setProperty('--beam-x', (x * 100) + '%');
+    disc.style.setProperty('--beam-y', (y * 100) + '%');
+    if (!enlarged || !size) return;
+    const cx = clamp(x * size, lens/2, size - lens/2);
+    const cy = clamp(y * size, lens/2, size - lens/2);
+    glass.style.left = cx + 'px';
+    glass.style.top = cy + 'px';
+    const imageSize = size * .98;
+    const inset = (size - imageSize) / 2;
+    glass.style.backgroundSize = (imageSize * scale) + 'px';
+    glass.style.backgroundPosition = (lens/2 - (cx - inset) * scale) + 'px ' + (lens/2 - (cy - inset) * scale) + 'px';
   }
+  function toggle(active: boolean) {
+    enlarged = active;
+    disc.setAttribute('aria-pressed', String(active));
+    mode.setAttribute('aria-pressed', String(active));
+    mode.firstChild!.textContent = active ? 'Vue d’ensemble ' : 'Observer la gravure ';
+    mode.lastElementChild!.textContent = active ? '−' : '＋';
+    render();
+  }
+  function aim(event: MouseEvent) {
+    const r = disc.getBoundingClientRect();
+    x = clamp((event.clientX - r.left) / r.width, 0, 1);
+    y = clamp((event.clientY - r.top) / r.height, 0, 1);
+    render();
+  }
+  disc.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && (enlarged || !reduced.matches)) aim(event);
+  });
+  disc.addEventListener('click', event => {
+    if (event.detail) aim(event);
+    if (!enlarged || !event.detail || matchMedia('(hover:hover)').matches) toggle(!enlarged);
+  });
+  mode.addEventListener('click', () => { toggle(!enlarged); if (enlarged) disc.focus({preventScroll:true}); });
+  disc.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { toggle(false); return; }
+    const steps: Record<string, [number, number]> = {ArrowRight:[.08,0],ArrowLeft:[-.08,0],ArrowDown:[0,.08],ArrowUp:[0,-.08]};
+    if (!enlarged || !steps[event.key]) return;
+    event.preventDefault();
+    const [dx,dy] = steps[event.key];
+    x=clamp(x+dx,0,1);y=clamp(y+dy,0,1);render();
+  });
+  new ResizeObserver(render).observe(disc);
 }
