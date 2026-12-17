@@ -17,9 +17,13 @@ export default async function handler(req,res){
  if(!clean.nom||!clean.message||!offers.has(clean.offre)||!/^\S+@[^\s@]+\.[^\s@]+$/.test(clean.email)||/[\r\n]/.test(clean.email))return res.status(400).json({success:false});
  try{
   const result=await fetch('https://formsubmit.co/ajax/'+recipient,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','Referer':'https://www.elosiastudio.com/','Origin':'https://www.elosiastudio.com'},body:JSON.stringify({...clean,_subject:'Nouvelle demande Studio Elosia',_template:'table',_replyto:clean.email}),signal:AbortSignal.timeout(16000)});
+  if(!result.ok){console.warn('Contact provider HTTP',result.status);return res.status(502).json({success:false})}
   const payload=await result.json();
   const msg=String(payload?.message??'');
-  if(!result.ok||!(payload?.success===true||payload?.success==='true')||/activat|confirm your|verify your|captcha|spam/i.test(msg))return res.status(502).json({success:false});
+  if(!(payload?.success===true||payload?.success==='true')||/activat|confirm your|verify your|captcha|spam/i.test(msg)){
+   console.warn('Contact provider rejection',/activat|confirm your|verify your/i.test(msg)?'activation':/captcha|spam/i.test(msg)?'filter':'other');
+   return res.status(502).json({success:false});
+  }
   return res.status(200).json({success:true});
- }catch{return res.status(502).json({success:false})}
+ }catch(error){console.warn('Contact provider failure',error instanceof SyntaxError?'invalid JSON':error?.name==='TimeoutError'?'timeout':'network');return res.status(502).json({success:false})}
 }
