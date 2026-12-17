@@ -17,3 +17,5 @@ html:has(#requestDialog[open]){overflow:hidden}
 
 #requestDialog .contact-direct{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 #requestDialog .contact-direct a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+#requestDialog .dismiss{min-height:44px;min-width:44px}#requestDialog .micro{font-size:.8rem}#requestDialog .form-head h3{font-family:var(--serif)}

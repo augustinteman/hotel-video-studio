@@ -61,6 +61,13 @@ if(lab){
  };
  const buttons=[...lab.querySelectorAll('[data-mood-choice]')],devices=[...lab.querySelectorAll('[data-device-choice]')];
  const iframe=document.getElementById('labFrame'),description=document.getElementById('labDescription'),full=document.getElementById('labFullscreen'),label=document.getElementById('labDeviceLabel');
+ const launch=document.getElementById('launchDemo');
+ function openDemo() {
+  iframe.hidden=false;
+  launch.hidden=true;
+  iframe.src=choices[lab.dataset.mood].src;
+ }
+ launch.addEventListener('click',openDemo);
  let onScreen=false;
  function syncVisibility(){iframe.contentWindow?.postMessage({type:'elosia-visible',visible:onScreen&&!document.hidden},location.origin)}
  iframe.addEventListener('load',syncVisibility);
@@ -71,7 +78,10 @@ if(lab){
   const c=choices[value];if(!c||lab.dataset.mood===value)return;
   lab.dataset.mood=value;
   buttons.forEach(b=>{const on=b.dataset.moodChoice===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
-  description.textContent=c.desc;iframe.title=c.title;iframe.src=c.src;full.href=c.src;
+  description.textContent=c.desc;
+  iframe.title=c.title;
+  if (!iframe.hidden) iframe.src=c.src;
+  full.href=c.src;
  }
  buttons.forEach(b=>b.addEventListener('click',()=>selectMood(b.dataset.moodChoice)));
  function selectDevice(value){

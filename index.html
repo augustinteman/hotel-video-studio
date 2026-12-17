@@ -2,6 +2,7 @@
 <html lang="fr" data-elosia-theme="riviera" style="background-color:#26384C">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#26384C">
 <meta name="description" content="Studio Elosia — direction artistique, films de marque et sites web sur mesure. Donnons vie à votre univers.">
 <title>Studio Elosia — L’art de donner vie à votre imaginaire.</title>
@@ -12,22 +13,26 @@
 <link rel="stylesheet" href="/src/contact.css"></head>
 <body id="top">
 <div class="reading-progress" aria-hidden="true"><i></i></div>
-<main>
-<header id="hero-root" class="tide-hero">
-<!-- studio:nav -->
-<div class="tide-layout">
-<div class="tide-copy"><h1>L’art de donner vie<br> <em>à votre imaginaire.</em></h1><p class="tide-sub">Site vivant. Film signature.<br>Des univers qui vous ressemblent.</p><div class="tide-actions"><a class="tide-primary" href="#contact" aria-haspopup="dialog" aria-controls="requestDialog">Imaginez mon projet <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></div></div>
-<div class="tide-stage" id="tideStage"><div class="tide-aura" aria-hidden="true"></div><canvas id="tideCanvas" aria-hidden="true"></canvas></div>
-</div>
-</header>
-
+<header class="studio-page-header"><!-- studio:nav --></header>
+<main id="contenu">
+<section class="tide-hero" aria-labelledby="titre">
+  <div class="tide-layout">
+    <div class="tide-copy">
+      <h1 id="titre">L’art de donner vie<br><em>à votre imaginaire.</em></h1>
+      <p class="tide-sub">Site vivant. Film signature.<br>Des univers qui vous ressemblent.</p>
+      <div class="tide-actions"><a class="tide-primary" href="#contact" aria-haspopup="dialog" aria-controls="requestDialog">Imaginez mon projet <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="sculpture"><div class="tide-stage" id="tideStage"><canvas id="tideCanvas" aria-hidden="true"></canvas></div>
+      <button class="motion-control" type="button" aria-label="Mettre la sculpture en pause" hidden>Pause</button></div>
+  </div>
+</section>
 <section class="services section-shell" id="offres">
 
-<div class="service-heading reveal"><h2 class="display">Trois façons<br><em>de créer.</em></h2><p>Film, site web ou identité digitale complète.</p></div>
+<div class="service-heading reveal"><h2 class="display">Trois façons<br><em>de créer.</em></h2><p>Film, site web ou direction artistique complète.</p></div>
 <div class="offer-grid">
-<article class="offer reveal" data-card-offer="Film signature"><div class="offer-top"><span>01 / IMAGE</span><span class="offer-type">FILM</span></div><div class="offer-kinetic kinetic-film" aria-hidden="true"><span class="kinetic-number">01</span><div class="kinetic-timeline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div><span class="kinetic-word">MOTION<span> / </span>IMAGE</span></div><h3>Le film <em>signature.</em></h3><p>Une vidéo de marque qui capte l'attention et traduit votre savoir-faire en images.</p><ul><li>Direction artistique</li><li>Animation &amp; montage</li><li>Formats adaptés à votre communication</li></ul><a href="#contact" aria-haspopup="dialog" aria-controls="requestDialog" class="offer-link" data-offer="Film signature">Demander un devis <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></article>
-<article class="offer featured reveal" data-card-offer="Site vivant"><div class="offer-top"><span>02 / DIGITAL</span><span class="offer-type">SITE WEB</span></div><div class="offer-kinetic kinetic-web" aria-hidden="true"><span class="kinetic-number">02</span><div class="kinetic-type"><span>Pensé.</span><span>Créé.</span><span>Vivant.</span></div><span class="kinetic-word">DIGITAL<span> / </span>EXPÉRIENCE</span></div><h3>Le site <em>vivant.</em></h3><p>Un site personnalisé, fluide et professionnel qui transforme l'attention en demandes.</p><ul><li>Design sur mesure et responsive</li><li>Mise en ligne &amp; accompagnement</li><li>Short vertical offert pour les réseaux</li></ul><a href="#contact" aria-haspopup="dialog" aria-controls="requestDialog" class="offer-link" data-offer="Site vivant">Demander un devis <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></article>
-<article class="offer reveal" data-card-offer="Univers complet"><div class="offer-top"><span>03 / IMMERSION</span><span class="offer-type">COMPLET</span></div><div class="offer-kinetic kinetic-world" aria-hidden="true"><span class="kinetic-number">03</span><div class="kinetic-union"><span>Film</span><i>+</i><span>Site</span><i>+</i><span>Identité</span></div><span class="kinetic-word">CRÉATION<span> / </span>COHÉRENCE</span></div><h3>L'univers <em>complet.</em></h3><p>Un site immersif, un film promotionnel et une direction artistique cohérente.</p><ul><li>Site premium et animations sur mesure</li><li>Film promotionnel principal</li><li>Maintenance &amp; évolutions mensuelles</li></ul><a href="#contact" aria-haspopup="dialog" aria-controls="requestDialog" class="offer-link" data-offer="Univers complet">Construire mon projet <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></article>
+<article class="offer reveal" data-card-offer="Film signature"><h3>Le film <em>signature.</em></h3><p>Une vidéo de marque qui capte l'attention et traduit votre savoir-faire en images.</p><ul><li>Direction artistique</li><li>Animation &amp; montage</li><li>Formats adaptés à votre communication</li></ul><a href="#contact" aria-haspopup="dialog" aria-controls="requestDialog" class="offer-link" data-offer="Film signature">Demander un devis <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></article>
+<article class="offer featured reveal" data-card-offer="Site vivant"><h3>Le site <em>vivant.</em></h3><p>Un site personnalisé, fluide et professionnel qui transforme l'attention en demandes.</p><ul><li>Design sur mesure et responsive</li><li>Mise en ligne &amp; accompagnement</li><li>Short vertical offert pour les réseaux</li></ul><a href="#contact" aria-haspopup="dialog" aria-controls="requestDialog" class="offer-link" data-offer="Site vivant">Demander un devis <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></article>
+<article class="offer reveal" data-card-offer="Univers complet"><h3>L'univers <em>complet.</em></h3><p>Un site immersif, un film promotionnel et une direction artistique cohérente.</p><ul><li>Site premium et animations sur mesure</li><li>Film promotionnel principal</li><li>Maintenance &amp; évolutions mensuelles</li></ul><a href="#contact" aria-haspopup="dialog" aria-controls="requestDialog" class="offer-link" data-offer="Univers complet">Construire mon projet <span><svg class="ui-symbol" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;color:inherit;flex:none"><path d="M5 19 19 5 M6 5h13v13"/></svg></span></a></article>
 </div>
 
 <p class="fineprint">Chaque projet fait l'objet d'un devis personnalisé. Les services tiers, licences et hébergements éventuels sont précisés dans le devis. La maintenance mensuelle concerne le site et ses évolutions, pas la réalisation d'une nouvelle vidéo chaque mois.</p>

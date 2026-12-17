@@ -1,53 +1,78 @@
-const themeStyle=getComputedStyle(document.documentElement);
-const filament=themeStyle.getPropertyValue('--filament-rgb').trim()||'212,198,236';
-const spark=themeStyle.getPropertyValue('--spark-rgb').trim()||'246,228,210';
-
-const stage=document.getElementById('tideStage');
-const canvas=document.getElementById('tideCanvas');
-if(stage&&canvas){
- const ctx=canvas.getContext('2d',{alpha:true});
- const media=matchMedia('(prefers-reduced-motion: reduce)');
- let reduced=media.matches,visible=true,frame=0,last=0,t=0,w=1,h=1,dpr=1;
- const TAU=Math.PI*2;
- function resize(){const r=stage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.8);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
- function draw(){
-  if(!ctx)return;
-  ctx.clearRect(0,0,w,h);
-  const cx=w*.50,cy=h*.47;
-  const scale=Math.min(w*.43,h*.40), count=w<500?38:62, steps=w<500?124:180;
-  const rot=.34+Math.sin(t*.21)*.17;
-  const cr=Math.cos(rot),sr=Math.sin(rot);
-  const drift=.22*Math.sin(t*.39);
-  // A continuous woven light field. Each filament is generated mathematically.
-  function point(u,v){
-    const a=TAU*u,phase=v*TAU;
-    const r=1+.19*Math.sin(3*a+phase+t*.72)+.10*Math.cos(5*a-phase-t*.52);
-    const x=(r*Math.cos(a)+.21*Math.cos(2*a+phase+t*.42))*(.82+.14*Math.cos(phase));
-    const y=(r*Math.sin(a)*.67+.27*Math.sin(2*a-phase-t*.44))*(.88+.12*Math.sin(phase));
-    const z=.5+.5*Math.sin(2*a+phase+t*.51);
-    return [cx+scale*(x*cr-y*sr+drift),cy+scale*(x*sr+y*cr),z];
+// An engraved pear built from latitude rings and chased meridians.
+const stage = document.querySelector<HTMLElement>('#tideStage');
+const canvas = document.querySelector<HTMLCanvasElement>('#tideCanvas');
+const pause = document.querySelector<HTMLButtonElement>('.motion-control');
+if (stage && canvas && pause) {
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frozen = reduced.matches, visible = true, frame = 0, last = 0, time = 0;
+    let width = 1, height = 1;
+    const tau = Math.PI * 2;
+    function project(a: number, u: number) {
+      const latitude = u * Math.PI;
+      const radius = Math.pow(Math.sin(latitude), .76) * (.28 + .67 * u + .15 * Math.cos(tau * (u - .61)));
+      const theta = a + .17 * Math.sin(latitude * 1.8) + time * .15;
+      const x = Math.cos(theta) * radius + .07 * (1-u);
+      const depth = Math.sin(theta) * radius;
+      return [x * .81 - (u - .55) * .13, (u - .5) * 1.48 - depth * .14, depth];
+    }
+    function draw() {
+      ctx.clearRect(0,0,width,height);
+      ctx.save();
+      const unit = Math.min(width * .53, height * .48);
+      ctx.translate(width * .5, height * .56);
+      ctx.scale(unit, unit);
+      function engrave(points: number[][], alpha: number) {
+        ctx.beginPath();
+        let drawing=false;
+        for (const [x,y,z] of points) {
+          if(z < -.012) {drawing=false;continue;}
+          if(drawing) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+          drawing=true;
+        }
+        ctx.strokeStyle='rgba(236,210,171,'+alpha+')';
+        ctx.lineWidth=.85/unit;
+        ctx.stroke();
+      }
+      for(let ring=1;ring<48;ring++){
+        const u=ring/48;
+        engrave(Array.from({length:89},(_,i)=>project(i*tau/88,u)),.35+.30*Math.sin(u*Math.PI));
+      }
+      for(let meridian=0;meridian<92;meridian++){
+        const a=meridian*tau/92;
+        engrave(Array.from({length:49},(_,i)=>project(a,i/48)),.38+.44*Math.pow(Math.cos(a+time*.15),4));
+      }
+      ctx.strokeStyle='#d5b894'; ctx.lineWidth=2/unit;
+      ctx.beginPath();ctx.moveTo(.12,-.73);ctx.quadraticCurveTo(.12,-.87,.24,-.99);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(.14,-.83);ctx.bezierCurveTo(.01,-.83,-.06,-.93,-.09,-1.02);
+      ctx.quadraticCurveTo(.10,-1.02,.14,-.83);ctx.closePath();ctx.stroke();
+      ctx.lineWidth=.8/unit;
+      for(let i=1;i<8;i++){const u=i/9;ctx.beginPath();ctx.moveTo(.14-.22*u,-.83-.18*u);ctx.lineTo(.14-.19*u,-.83-.23*u);ctx.stroke();}
+      ctx.restore();
+    }
+    function tick(now:number) {
+      frame=0;
+      if(frozen || !visible || document.hidden) {last=0;return;}
+      if(!last || now-last>=32) {time+=last?Math.min(.08,(now-last)/1000):0;last=now;draw();}
+      frame=requestAnimationFrame(tick);
+    }
+    function sync() {
+      if(frame) cancelAnimationFrame(frame);
+      frame=0;last=0;
+      if(!frozen && visible && !document.hidden) frame=requestAnimationFrame(tick);
+      pause.textContent=frozen?'Animer':'Pause';
+      pause.setAttribute('aria-label', frozen?'Animer la sculpture':'Mettre la sculpture en pause');
+    }
+    new ResizeObserver(()=>{
+      width=stage.clientWidth;height=stage.clientHeight;
+      const dpr=Math.min(devicePixelRatio||1,2);
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);draw();
+    }).observe(stage);
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(stage);
+    pause.hidden=false;pause.onclick=()=>{frozen=!frozen;sync();};
+    reduced.addEventListener('change',()=>{frozen=reduced.matches;sync();});
+    document.addEventListener('visibilitychange',sync);sync();
   }
-  ctx.globalCompositeOperation='screen';
-  for(let i=0;i<count;i++){
-    const v=i/(count-1), glow=.5+.5*Math.sin(v*TAU+t*.38);
-    ctx.beginPath();
-    for(let k=0;k<=steps;k++){const p=point(k/steps,v);if(k===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}
-    ctx.lineWidth=i%8===0?1.55:.68;
-    ctx.strokeStyle=i%11===0?'rgba('+spark+','+(.35+glow*.23)+')':'rgba('+filament+','+(.14+glow*.28)+')';
-    ctx.stroke();
-  }
-  for(let j=0;j<20;j++){const v=(j*0.173)%1,u=(t*.062+j*.173)%1,p=point(u,v);ctx.beginPath();ctx.fillStyle=j%4===0?'rgba('+spark+',.9)':'rgba('+filament+',.82)';ctx.arc(p[0],p[1],j%4===0?2.1:1.3,0,TAU);ctx.fill();}
-  ctx.globalCompositeOperation='source-over';
- }
- function loop(now){frame=0;if(!visible||document.hidden||reduced)return;const dt=last?Math.min(.045,(now-last)/1000):0;last=now;t+=dt;draw();frame=requestAnimationFrame(loop);}
- function start(){if(!frame&&!reduced&&visible&&!document.hidden){last=0;frame=requestAnimationFrame(loop)}}
- function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
- if(ctx){
-  stage.classList.add('tide-ready');resize();
-  const ro=new ResizeObserver(resize);ro.observe(stage);
-  const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()});io.observe(stage);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
-  media.addEventListener?.('change',()=>{reduced=media.matches;if(reduced){stop();draw()}else start()});
-  start();
- }
 }
