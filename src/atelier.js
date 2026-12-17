@@ -5,7 +5,7 @@ const rim = 'rgba(255,255,255,.82)';
 const targets = [
   '.tide-nav', '.tide-brand', '.tide-links a', '.tide-contact', '.tide-copy h1',
   '.tide-stage', '.tide-sub', '.tide-actions a', '.service-heading h2', '.offer',
-  '.lab-heading h2', '.mood-choice', '.lab-stage', '.lab-cta', '.method h2',
+  '.lab-heading .display', '.mood-choice', '.lab-stage', '.lab-cta', '.method .display',
   '.steps details', '.footer-brand'
 ];
 

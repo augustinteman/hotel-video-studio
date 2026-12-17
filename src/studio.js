@@ -123,3 +123,12 @@ if(contactForm){
   });
 }
 
+
+if (location.pathname === '/' || location.pathname === '/index.html') {
+  const followSectionLink = () => {
+    const page = { '#univers': '/univers.html', '#methode': '/methode.html' }[location.hash];
+    if (page) location.replace(page);
+  };
+  followSectionLink();
+  addEventListener('hashchange', followSectionLink);
+}

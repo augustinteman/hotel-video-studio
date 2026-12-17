@@ -233,3 +233,11 @@ html,body{background:var(--page);color:var(--ink)}::selection{background:var(--t
   .tide-copy { container-type: inline-size; }
   .tide-copy h1 { font-size: 13cqi; line-height: 1.02; letter-spacing: -.05em; }
 }
+
+.studio-page-header { background: #26384c; color: var(--paper); }
+.tide-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
+@media (max-width: 760px) {
+  .tide-nav { flex-wrap: wrap; }
+  .tide-nav .tide-links { order: 3; display: flex; width: 100%; justify-content: space-between; gap: 8px; }
+  .tide-links a { display: inline-flex; align-items: center; min-height: 36px; }
+}
