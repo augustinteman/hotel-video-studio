@@ -122,16 +122,146 @@ function point(j,u,v){
  const a=u*2*PI,b=v*PI;
  switch(j){
  case 0:case 5:
- if(v<.09)return [.32*u*u,-.91-.44*u,.025*sin(a)+v*.5];
- if(v<.17)return [.14+.65*u,-1.15-.12*u+sin(b*12)*.15*sin(a/2),.12*sin(a/2)];
+ if(v<.09)return sculpture(j,v*11,u,0);
+ if(v<.17)return sculpture(j,(v-.09)*12,u,1);
  const t=(v-.17)/.83*PI,q=sin(t)*(.68-.26*cos(t)-.11*sin(3*t));
  return [q*cos(a),-cos(t)+.09,q*sin(a)];
- case 1:return [(u-.5)*2.1,(v-.5)*1.6+.26*sin(a+b),.5*cos(a-b)];
+ case 1:return sculpture(j,u,(v*5)%1,Math.min(4,Math.floor(v*5)));
  case 2:const c=z=>Math.sign(z)*Math.abs(z)**.36;return [.74*c(cos(a)*sin(b)),.74*c(cos(b)),.74*c(sin(a)*sin(b))];
  case 3:return [(u-.5)*2.4,.62*sin(a+b*1.6),.61*cos(a+b*1.6)];
  default:const k=.66+.29*cos(b*2)+.18*sin(5*a);return [k*cos(a),k*sin(a),.34*sin(b*2)+.26*cos(a*5)]
  }}
 const lines=86,N=110,forms=scenes.map((_,j)=>Array.from({length:lines},(_,l)=>Array.from({length:N+1},(_,m)=>point(j,m/N,l/(lines-1)))));
+function sculpture(j,u,v,k){
+ const a=u*2*PI,b=v*PI;
+ if(j===0||j===5){
+ if(k===0)return [.055+.19*v*v+.027*cos(a),-.77-.44*v,.028*sin(a)];
+ if(k===1){const r=.15*sin(b)**.8;return [.12-.67*v,-1.03-.19*v-.09*sin(b)+r*cos(a),.045*sin(a)*sin(b)+.12*sin(b)]}
+ const t=(k-2+v)/16*PI,h=-cos(t),q=sin(t)*(.63+.21*h-.065*sin(3*t-.8))*(1+.013*cos(a*5));
+ return [q*cos(a)+.045*h*h,.88*h+.065+.04*cos(2*t),q*sin(a)]
+ }
+ if(j===1){
+ const s=z=>Math.sign(z)*Math.abs(z)**.14;
+ return [.86*s(cos(a)*sin(b)),.56*s(cos(b)),.034*s(sin(a)*sin(b))+(k-2)*.185]
+ }
+ if(j===2){
+ const s=z=>Math.sign(z)*Math.abs(z)**.32,t=(k+v)/12*PI;
+ return [.72*s(cos(a)*sin(t)),.72*s(cos(t)),.72*s(sin(a)*sin(t))]
+ }
+ if(j===3){let t=a+2*PI*(k+v*.85)/12;return [(u-.5)*2.22,.58*sin(t),.58*cos(t)]}
+ const r=.68+.28*cos(b*2)+.18*sin(5*a);
+ return [r*cos(a),r*sin(a),.34*sin(b*2)+.26*cos(a*5)]
+}
+function makeGlass(){
+ const surface=document.createElement('canvas'),g=surface.getContext('webgl2',{alpha:true,antialias:true});
+ if(!g)return;
+ const program=g.createProgram();
+ function shader(type,src){
+ const sh=g.createShader(type);g.shaderSource(sh,'#version 300 es\nprecision highp float; precision highp int;\n'+src);g.compileShader(sh);
+ if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh));
+ g.attachShader(program,sh)}
+ shader(g.VERTEX_SHADER,`
+ layout(location=0) in vec3 pos;
+ layout(location=1) in vec3 info;
+ uniform float time,burst,turn,tilt;
+ uniform int scene;
+ out vec3 world;
+ out vec3 uv;
+ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+ void main(){
+ vec3 p=pos;uv=info;
+ float k=scene==4?info.x*5.:info.z,t=time,phase=k*0.52+t*1.6;
+ float wave=sin(phase),open=pow(.5+.5*sin(t*1.28),3.);
+ if(scene==0||scene==5){
+ if(k>=2.){p.xz*=1.+.017*wave+.095*open*sin(k*.65);p.y+=.037*open*sin(k*.49);}
+ else if(k==1.)p.y+=.047*info.y*sin(t*2.);
+ p.xy=rot(.11*sin(t*.9))*p.xy;
+ }else if(scene==1){
+ p.z+=(k-2.)*(.105+.065*sin(t*1.65));
+ p.y+=.16*wave;p.x+=.10*(k-2.)*sin(t);
+ p.xy=rot((k-2.)*.15*sin(t*1.24))*p.xy;
+ }else if(scene==2){
+ p.xz=rot(.55*wave*open+t*.27)*p.xz;
+ p.y+=.029*(k-5.5)*open;
+ }else if(scene==3){
+ p.yz=rot(t*1.18+.48*sin(t*1.4+info.x*5.))*p.yz;
+ p.yz*=.95+.19*wave;
+ }else{
+ float a=info.x*6.2831853;
+ p.xy*=1.+.17*sin(5.*a-t*2.)+.07*sin(t*2.);
+ p.z+=.24*sin(5.*a+t*2.)+.16*cos(t*2.+info.y*6.28);
+ p.xy=rot(t*.55)*p.xy;
+ }
+ p*=1.-burst*.68;
+ p+=burst*vec3(sin(k*4.+t),cos(k*3.+t),sin(k))*1.18;
+ p.xz=rot(turn+burst*3.)*p.xz;
+ p.yz=rot(tilt)*p.yz;
+ p.xy=rot(-.11)*p.xy;
+ world=p;
+ gl_Position=vec4(p.x,-p.y,-p.z*.32,1.56-.19*p.z);
+ }`);
+ shader(g.FRAGMENT_SHADER,`
+ in vec3 world,uv;
+ out vec4 color;
+ uniform vec3 tint;
+ uniform float time,burst;
+ uniform int scene;
+ float shine(vec3 n,vec3 l,float power){return pow(max(0.,dot(n,normalize(l))),power);}
+ void main(){
+ vec3 n=normalize(cross(dFdx(world),dFdy(world)));
+ if(n.z<0.)n=-n;
+ vec3 v=normalize(vec3(-world.xy*.22,1.)),r=reflect(-v,n);
+ float edge=pow(1.-abs(dot(v,n)),2.);
+ float t=time;
+ float band=.5+.5*cos(r.y*6.+r.x*3.+sin(t)*1.6+world.y*3.);
+ float light=shine(n,vec3(-.6,-.7,1.),12.);
+ float strip=exp(-abs(r.x+.56+.13*sin(t)+r.y*.26)*32.)*smoothstep(-.4,.65,-r.y);
+ float glint=shine(r,vec3(.8,-.4+.22*sin(t),.4),64.)+shine(r,vec3(-.7,-.5,.4),90.);
+ float vein=pow(.5+.5*cos(120.*uv.x+sin(uv.y*7.+t)),12.);
+ float rim=1.-smoothstep(.0,.055,min(uv.y,1.-uv.y));
+ if(scene==4)rim=0.;
+ if((scene==0||scene==5)&&uv.z<1.5)rim=0.;
+ vec3 c=tint*(.16+.75*band*band+.66*edge+.25*light)+vec3(.018,.014,.052);
+ c+=vec3(.68,.81,1.)*(edge*.84+light*.37+strip+glint+rim*.27+.085*vein);
+ c+=tint.bgr*.24*shine(r,vec3(.4,.8,-.4),9.);
+ color=vec4(c,1.);
+ }`);
+ g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+ g.useProgram(program);g.enable(g.DEPTH_TEST);
+ const loc=n=>g.getUniformLocation(program,n),meshes=[];
+ function build(j){
+ const data=[],indices=[],cols=144,rows=[10,28,12,5,96,10][j];
+ for(let k=0;k<[18,5,12,12,1,18][j];k++){
+ for(let m=0;m<=rows;m++)for(let n=0;n<=cols;n++){
+ const u=n/cols,v=m/rows,id=data.length/6;
+ data.push(...sculpture(j,u,v,k),u,v,k);
+ if(n&&m)indices.push(id-cols-2,id-1,id,id-cols-2,id,id-cols-1)
+ }}
+ const vao=g.createVertexArray();g.bindVertexArray(vao);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(data),g.STATIC_DRAW);
+ for(let a=0;a<2;a++){g.enableVertexAttribArray(a);g.vertexAttribPointer(a,3,g.FLOAT,false,24,a*12)}
+ g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),g.STATIC_DRAW);
+ return {vao,count:indices.length}
+ }
+ return (j,t,p,S,mobile)=>{
+ if(g.isContextLost())return false;
+ const size=Math.min(1280,Math.round(S*3.12*Math.min(devicePixelRatio,2)));
+ if(surface.width!==size)surface.width=surface.height=size;
+ g.viewport(0,0,size,size);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+ const mesh=meshes[j]??=build(j);g.bindVertexArray(mesh.vao);
+ g.uniform1i(loc('scene'),j);g.uniform3fv(loc('tint'),[[.29,.29,1],[.08,.76,.9],[1,.47,.21],[.98,.24,.63],[.21,.86,.54],[.29,.29,1]][j]);
+ g.uniform1f(loc('time'),t);g.uniform1f(loc('turn'),(j===1?.59:j===3?.08:.23)+.32*sin(t*.76)+x);
+ g.uniform1f(loc('tilt'),(j===1||j===2?.37:.08)+y+.15*cos(t*.81));
+ g.uniform1f(loc('burst'),sin(PI*p)**3);
+ g.drawElements(g.TRIANGLES,mesh.count,g.UNSIGNED_INT,0);
+ ctx.save();ctx.translate(w*(mobile?.5:.738),h*(mobile?.292:.5)+S*.024*sin(t));
+ ctx.globalAlpha=Math.min(1,Math.abs(2*p-1)*7);
+ ctx.drawImage(surface,-1.56*S,-1.56*S,3.12*S,3.12*S);ctx.restore();return true
+ }
+}
+let glass;
+try{glass=makeGlass()}catch(e){console.warn(e)}
+
 let frame;
 function draw(now){
  cancelAnimationFrame(frame);
@@ -140,6 +270,7 @@ function draw(now){
  const p=still?1:Math.min(1,Math.max(0,(now-start)/930)),f=p*p*(3-2*p),mix=(a,b)=>a+(b-a)*f;
  ctx.clearRect(0,0,w,h);
  const mobile=w<=h,S=mobile?Math.min(w*.35,h*.144):Math.min(w*.195,h*.316);
+ if(glass&&glass(p<.5?from:i,clock,p,S,mobile)){if(!still&&!document.hidden)frame=requestAnimationFrame(draw);return}
  const angle=.34+sin(clock*.56)*.38+x+sin(f*PI)*2.3,tilt=.24+y+.12*cos(clock*.5);
  const A=cos(angle),B=sin(angle),C=cos(tilt),D=sin(tilt);
  ctx.save();ctx.translate(w*(mobile?.5:.738),h*(mobile?.295:.5)+S*.024*sin(clock));ctx.rotate(-.16+.08*sin(clock*.4));
@@ -147,7 +278,7 @@ function draw(now){
  for(let l=0;l<lines;l++){
  ctx.beginPath();const P=forms[from][l],Q=forms[i][l];
  for(let m=0;m<=N;m++){
- const a=P[m],b=Q[m],X=mix(a[0],b[0]),Y=mix(a[1],b[1]),Z=mix(a[2],b[2]),z=Z*A-X*B,R=S/(1-(z*C+Y*D)*.19);
+ const a=P[m],b=Q[m],X=mix(a[0],b[0])*(1+.11*sin(clock*2+l*.12))+sin(f*PI)*.5*sin(l),Y=mix(a[1],b[1])+.11*sin(clock*2+l*.15)+sin(f*PI)*.45*cos(l),Z=mix(a[2],b[2]),z=Z*A-X*B,R=S/(1-(z*C+Y*D)*.19);
  ctx.lineTo((X*A+Z*B)*R,(Y*C-z*D)*R)}
  ctx.lineWidth=.65+.65*Math.pow(cos(l*.08+clock),8);
  ctx.strokeStyle='hsla('+ (mix(scenes[from][6],scenes[i][6])+25*sin(l*.06))+',95%,78%,'+(.29+.45*Math.pow(sin(l*.065-clock*.52),6))+')';ctx.stroke()
