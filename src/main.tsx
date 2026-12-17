@@ -7,7 +7,7 @@ const canvas=document.getElementById('tideCanvas');
 if(stage&&canvas){
  const ctx=canvas.getContext('2d',{alpha:true});
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- let reduced=media.matches,visible=true,frame=0,last=0,t=0,w=1,h=1,dpr=1;
+ let reduced=media.matches,paused=false,visible=true,frame=0,last=0,t=0,w=1,h=1,dpr=1;
  const TAU=Math.PI*2;
  function resize(){const r=stage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.8);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
  function draw(){
@@ -39,8 +39,8 @@ if(stage&&canvas){
   for(let j=0;j<20;j++){const v=(j*0.173)%1,u=(t*.062+j*.173)%1,p=point(u,v);ctx.beginPath();ctx.fillStyle=j%4===0?'rgba('+spark+',.9)':'rgba('+filament+',.82)';ctx.arc(p[0],p[1],j%4===0?2.1:1.3,0,TAU);ctx.fill();}
   ctx.globalCompositeOperation='source-over';
  }
- function loop(now){frame=0;if(!visible||document.hidden||reduced)return;const dt=last?Math.min(.045,(now-last)/1000):0;last=now;t+=dt;draw();frame=requestAnimationFrame(loop);}
- function start(){if(!frame&&!reduced&&visible&&!document.hidden){last=0;frame=requestAnimationFrame(loop)}}
+ function loop(now){frame=0;if(!visible||document.hidden||reduced||paused)return;const dt=last?Math.min(.045,(now-last)/1000):0;last=now;t+=dt;draw();frame=requestAnimationFrame(loop);}
+ function start(){if(!frame&&!reduced&&!paused&&visible&&!document.hidden){last=0;frame=requestAnimationFrame(loop)}}
  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0}
  if(ctx){
   stage.classList.add('tide-ready');resize();
@@ -48,6 +48,10 @@ if(stage&&canvas){
   const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop()});io.observe(stage);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
   media.addEventListener?.('change',()=>{reduced=media.matches;if(reduced){stop();draw()}else start()});
+  const toggle=document.getElementById('motionToggle');
+  function syncToggle(){if(!toggle)return;toggle.hidden=reduced;toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Relancer l’animation':'Mettre l’animation en pause');toggle.title=toggle.getAttribute('aria-label');}
+  toggle?.addEventListener('click',()=>{paused=!paused;if(paused)stop();else start();syncToggle()});
+  media.addEventListener?.('change',syncToggle);syncToggle();
   start();
  }
 }
