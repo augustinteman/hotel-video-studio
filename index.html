@@ -1,57 +1,130 @@
 <!doctype html>
-<html lang="fr" data-elosia-theme="riviera" style="background-color:#faf8f3">
+<html lang="fr" data-elosia-theme="riviera" style="background-color:#f8f9fc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f3">
-  <meta name="description" content="Studio Elosia crée vos sites web, applications et identités visuelles, modèles 3D et films sur mesure. Imaginez votre projet et parlons-en.">
-  <title>Studio Elosia — Sites web, applications, 3D, films et identité visuelle</title>
+  <meta name="theme-color" content="#f8f9fc">
+  <meta name="description" content="Studio de création web en France. Conception et développement de sites vitrines, boutiques en ligne et applications sur mesure. Identité visuelle, 3D et vidéo.">
+  <title>Studio Elosia — Création de sites web et applications sur mesure</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/poire.png">
   <link rel="apple-touch-icon" href="/poire.png">
   <link rel="stylesheet" href="/src/fonts-main.css">
   <link rel="stylesheet" href="/src/landing.css">
-<link rel="canonical" href="https://www.elosiastudio.com/"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Studio Elosia — Studio de création numérique"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://www.elosiastudio.com/"><meta property="og:type" content="website"><style>
-body#top{margin:0;background:#faf8f3;color:#221c18;--paper:#faf8f3;--edge:4.4vw;--head:clamp(72px,10vh,96px);--font:Newsreader,Georgia,serif}
-#house,#directory,#detail{font:500 15px/1.5 "DM Sans",Arial,sans-serif;color:#221c18}
-#house button,#directory button,#detail button{padding:0;border:0;color:inherit;background:transparent;font:inherit;cursor:pointer}
-#house :focus-visible,#directory :focus-visible,#detail :focus-visible{outline:2px solid currentColor;outline-offset:6px}
-#house{position:relative;overflow:hidden;height:100dvh;min-height:510px;touch-action:pan-y pinch-zoom}
-#house header,#house .line,#directory .line,#detail .line{display:flex;align-items:center;justify-content:space-between}
-#house header{height:var(--head);position:relative;background:var(--paper);padding:0 var(--edge);z-index:3}
-#house #logo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font:400 clamp(29px,3vw,49px)/1 var(--font);letter-spacing:.115em;padding-left:.115em}
-#house #menu{display:flex;align-items:center;gap:14px}
-#house #menu:before{content:"";width:24px;height:7px;display:block;border-block:1px solid}
-#house header a{display:flex;gap:13px;align-items:center}
-#house header a:after{content:"↗";font-size:19px}
+<link rel="canonical" href="https://www.elosiastudio.com/"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Studio Elosia — Studio de création web"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://www.elosiastudio.com/"><meta property="og:type" content="website"><style>body#top{margin:0;--paper:#f8f9fc;--head:clamp(64px,10vh,92px);--font:'DM Sans',Arial,sans-serif;--ink:#13192a;--blue:#354cfc;background:var(--paper);color:var(--ink);font:500 15px/1.5 var(--font)}
+#house button,#directory button,#detail button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}
+#house :focus-visible,dialog :focus-visible{outline:2px solid #5364ff;outline-offset:4px}
+#house{height:100dvh;min-height:510px;overflow:hidden;position:relative;touch-action:pan-y pinch-zoom}
+#house header,.line{display:flex;align-items:center;justify-content:space-between}
+#house header{height:var(--head);margin:0 5vw;border-bottom:1px solid #13192a26;gap:3vw}
+#house #logo{margin-right:auto;display:flex;align-items:center;gap:10px;font:800 clamp(20px,1.8vw,33px)/1 Manrope,Arial;letter-spacing:-.065em}
+#logo img{width:1.55em;border-radius:50%}
+#house #menu{display:flex;align-items:center;gap:10px}
+#menu:before{content:'';border-block:1.5px solid;width:20px;height:7px}
+#house header a,#house .primary{display:inline-flex;align-items:center;gap:22px;border-radius:7px;padding:13px 20px;background:var(--ink);color:white;transition:background .3s;text-decoration:none}
+#house .primary{background:var(--blue)}
+#house header a:hover,#house .primary:hover{background:#2435c8}
 #window{height:calc(100% - var(--head));position:relative;overflow:hidden}
-#reel{height:100%;will-change:transform}
-.scene{height:100%;width:100%;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;padding:0 7.5vw 3vh;color:#fffaf1;background:#221611}
-.scene .shot,.scene:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.scene:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(15,9,7,.6),transparent 79%),linear-gradient(0deg,#0b060645,transparent 30%)}
-.scene:first-child{color:#2c190e;background:#edcca0}
-.scene:first-child .shot{object-fit:cover;left:auto;width:min(100%,calc((100dvh - var(--head))*1.5));mask-image:linear-gradient(90deg,transparent,#000 23%)}
-.scene:first-child:before{background:linear-gradient(90deg,#f3d9b3 0%,#f3d9b39a 23%,transparent 55%)}
-.scene:last-child:before{background:linear-gradient(90deg,#27180cd9,transparent 75%),linear-gradient(0deg,#1d12099c,transparent 26%)}
-.scene .editorial{position:relative;max-width:66vw}
-#house .kicker,#directory small,#detail small{font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase}
-#house h1,#house h2,#detail h2{color:inherit;font:400 min(8.7vw,14vh)/.94 var(--font);letter-spacing:-.061em;margin:4vh 0 2.4vh}
-#house h1 em,#house h2 em{font-weight:400}
-#house p{font:400 clamp(16px,1.22vw,21px)/1.52 'DM Sans',sans-serif;max-width:36ch;letter-spacing:-.012em;margin:0 0 4.3vh;text-wrap:pretty}
-#house .read,#detail .read,#directory .read{display:inline-flex;align-items:center;gap:32px;padding:0 0 6px;border-bottom:1px solid;font-weight:500;line-height:1.55}
-.read span{display:inline-block;transition:transform .35s;font-size:19px}
-.read:hover span{transform:translateX(6px)}
-#house #base{position:absolute;bottom:0;left:0;right:0;padding:0 var(--edge) 3.8vh;color:#fff;transition:color .45s}
-#house #base.dark{color:#291a0f}
-#house #base .line{gap:15px}
-#house #base button{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:100%;transition:background .3s}
-#house #base button:hover{background:#ffffff35}
-#house #base svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.35}
-#house #base .count{display:flex;align-items:center;gap:15px;font-size:12px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
-#house #progress{width:clamp(70px,8vw,140px);height:1px;background:currentColor;position:relative}
-#progress span{width:25%;height:3px;position:absolute;top:-1px;left:0;background:currentColor;transition:transform 1s ease-in-out}
-#house #base .hint{font:500 11px/1.4 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
-#house .strip{position:absolute;inset:0;pointer-events:none}
-#house .strip span{position:absolute;inset:0}
+#reel{height:100%}
+.scene{height:100%;display:grid;grid-template-columns:44% 56%;align-items:center;overflow:hidden;position:relative;padding:0 5vw clamp(60px,10vh,98px);isolation:isolate}
+.scene:before,.scene:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.scene:before{background:radial-gradient(ellipse at 79% 59%,var(--glow,#c6ceff),transparent 52%)}
+.scene:after{background-image:linear-gradient(#2b437411 1px,transparent 1px),linear-gradient(90deg,#2b437411 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 77% 47%,black,transparent 57%)}
+.scene:nth-child(2){--glow:#bce9e0}
+.scene:nth-child(3){--glow:#b2b9eb}
+.scene:nth-child(4){--glow:#ffd6b5}
+#house .kicker{display:flex;align-items:center;gap:10px;font:600 11px/1.5 var(--font);letter-spacing:.13em;text-transform:uppercase;color:#36405b;margin:0}
+.kicker:before{content:'';width:22px;height:2px;background:var(--blue)}
+#house h1,#house h2{color:inherit;font:600 min(6.6vw,11.3vh)/.99 var(--font);letter-spacing:-.078em;margin:2.7vh 0}
+#house em{color:var(--blue);font:inherit}
+#house .editorial p{font:400 clamp(16px,1.32vw,23px)/1.52 var(--font);letter-spacing:-.012em;color:#434c61;width:88%;max-width:36ch;margin:0 0 3.8vh}
+#house .read,#detail .read,#directory .read{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;border-bottom:1px solid;padding:5px 0}
+#house .actions{display:flex;align-items:center;gap:1.8vw;flex-wrap:wrap}
+#house .actions .read{border:0}
+.read span{transition:translate .3s}
+.read:hover span{translate:5px 0}
+#base{position:absolute;left:5vw;right:5vw;bottom:0;height:clamp(60px,10vh,98px);border-top:1px solid #13192a26}
+#base .line,#base .count{display:flex;align-items:center;gap:12px}
+#base .count,#caption,.label{font:500 11px/1.4 monospace;text-transform:uppercase;letter-spacing:.1em}
+#progress{width:8vw;height:2px;background:#ccd0e0}
+#progress span{display:block;width:25%;height:100%;background:var(--blue);transition:transform 1s}
+#house #base button{width:40px;height:40px;border-radius:50%;border:1px solid #171d333b;display:grid;place-items:center}
+#house #base button:hover{border-color:var(--blue);color:var(--blue)}
+#base svg{fill:none;stroke:currentColor;stroke-width:1.5;width:18px}
+#house #base #pauseFx{border:0}
+#house #base [hidden]{display:none}
+.art{position:relative;width:min(100%,78vh);aspect-ratio:1.34;justify-self:center;container-type:inline-size}
+.label{position:absolute;bottom:-1%;left:5%;color:#435070;letter-spacing:.065em;font-size:clamp(9px,1.65cqw,13px)}
+.browser,.phone,.board{position:absolute;border-radius:1.9cqw;overflow:hidden;box-shadow:0 3cqw 6cqw -2cqw #18244744,0 .5cqw 1.4cqw #0d1e4017;background:white}
+.browser{width:92%;left:4%;top:5%;height:80%}
+.chrome{height:9%;display:flex;align-items:center;padding:0 2.8%;gap:.58cqw;background:#fbfbfc;border-bottom:1px solid #0001}
+.chrome i{background:#aab1be;width:1cqw;height:1cqw;border-radius:50%}
+.chrome b{font:500 1.37cqw var(--font);background:#ecedf2;padding:.17cqw 0;text-align:center;border-radius:.6cqw;margin-left:17%;width:48%;color:#4b5262}
+.arch{position:relative;overflow:hidden;height:91%;color:white;background:#7a2c15;font:500 1.55cqw var(--font)}
+.arch:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1d0a0280,transparent 80%),url('/maison/object.svg') center/cover;animation:zoom 11s ease-in-out infinite alternate}
+.arch>*{position:relative}
+.arch .line{margin:0 5%;height:17%;border-bottom:1px solid #fff6}
+.arch b{font-size:2.3cqw;letter-spacing:.08em}
+.arch strong{font:400 8cqw/.96 Newsreader,Georgia;display:block;margin:10% 5% 3%}
+.arch small{margin-left:5%;font-size:1.6cqw;border-bottom:1px solid;padding-bottom:.5cqw}
+.phone{width:24%;height:62%;right:0;bottom:6%;border: .75cqw solid #14151d;border-radius:3.3cqw;background:#181920;animation:lift 5s ease-in-out infinite alternate}
+.phone .arch{height:100%;border-radius:2.55cqw}
+.phone .arch:before{background-position:63% center}
+.phone .line{height:15%;margin:0 8%}
+.phone .arch b{font-size:1.75cqw}
+.phone .arch strong{font-size:3.75cqw;margin:62% 7% 9%}
+.phone small{font-size:1.3cqw;margin-left:7%}
+.pointer{position:absolute;top:66%;left:26%;animation:point 7s ease-in-out infinite;color:white;font:600 1.9cqw var(--font)}
+.pointer svg{display:block;width:3.4cqw;filter:drop-shadow(0 1px 2px #0006)}
+.pointer b{display:block;margin:-.7cqw 0 0 2.6cqw;background:var(--blue);padding:.55cqw 1.45cqw;border-radius:.6cqw 2cqw 2cqw 2cqw}
+@keyframes lift{to{translate:0 -4%}}
+@keyframes zoom{to{transform:scale(1.13)}}
+@keyframes point{0%,100%{translate:0 0}42%,52%{translate:29cqw -20cqw}72%{translate:14cqw -7cqw}}
+.dash{padding:4cqw 5cqw;color:#192638;font-size:2cqw}
+.dash strong{font-size:3.4cqw;letter-spacing:-.05em}
+.dash b{color:#067466;background:#d6f6ed;padding:.6cqw 1.5cqw;border-radius:3cqw}
+.chart{width:100%;height:22cqw;margin:3cqw 0;background:repeating-linear-gradient(#dbe6e7 0 1px,transparent 1px 5cqw)}
+.chart path{stroke-dasharray:520;animation:trace 5s ease-in-out infinite alternate}
+@keyframes trace{from{stroke-dashoffset:485}to{stroke-dashoffset:0}}
+.task{padding:1.5cqw 0;border-top:1px solid #dfe4ec}
+.toast{position:absolute;bottom:11%;right:0;background:#113d38;color:white;font:500 2.35cqw var(--font);padding:2.6cqw 4cqw;border-radius:1.8cqw;box-shadow:0 2cqw 4cqw #15433942;animation:lift 3s ease-in-out infinite alternate}
+.player{height:91%;background:#0b1120;position:relative;color:white}
+.player canvas{width:100%;height:100%;display:block}
+.timeline{position:absolute;bottom:5%;width:88%;left:6%;display:flex;align-items:center;gap:2cqw;font:500 1.65cqw monospace}
+.timeline i{height:.45cqw;background:#fff3;flex:1}
+.timeline i:before{content:'';display:block;height:100%;background:#91aaff;animation:play 8s linear infinite}
+@keyframes play{from{width:0}to{width:100%}}
+.board{top:5%;left:4%;width:92%;height:80%;background:#fcf8f3;padding:4cqw;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.brandblock{color:white;background:#151d39;display:grid;place-items:center;font:700 8.6cqw Manrope;letter-spacing:-.09em}
+.symbol{display:grid;place-items:center;background:#ff642b}
+.symbol svg{width:55%;animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.palette{display:flex;grid-column:span 2;height:8cqw}
+.palette i{flex:1}
+body.resting .art *,body.resting .art *:before,body:has(dialog[open]) .art *,body:has(dialog[open]) .art *:before,.scene[inert] .art *,.scene[inert] .art *:before{animation-play-state:paused!important}
+@media(max-aspect-ratio:1/1){
+body#top{--head:72px}
+#house{min-height:680px}
+.scene{grid-template-columns:100%;grid-template-rows:auto auto;align-content:center;gap:1.4vh;padding-bottom:70px}
+.art{width:min(97%,49vh);grid-row:1}
+.label{left:4%;bottom:0}
+#house h1,#house h2{font-size:min(10vw,6.2vh);margin:1.6vh 0}
+#house h1 br,#house h2 br{display:none}
+#house em:before{content:' '}
+#house .editorial p{margin-bottom:2vh;max-width:45ch;width:100%;font-size:clamp(15px,3.8vw,20px)}
+#house .actions{gap:20px}
+#house .primary,#house header a{padding:11px 14px;gap:10px}
+#house .kicker,#caption{display:none}
+#house #menu{font-size:0;gap:0;min-height:42px}
+#house header{gap:16px}
+#house #logo{font-size:18px;gap:7px}
+#base{height:66px}
+#base .line{gap:5px}
+#progress{width:14vw}
+.scene:before{background:radial-gradient(ellipse at 60% 26%,var(--glow,#c6ceff),transparent 56%)}
+}
+@media(max-height:740px) and (orientation:portrait){.art{width:min(92%,43vh)}#house{min-height:610px}#house .editorial p{font-size:14px}#house .actions{gap:12px;font-size:13px}}
+@media(max-height:560px) and (orientation:landscape){#house{min-height:390px}body#top{--head:54px}#base{height:48px}.scene{padding-bottom:48px}#house h1,#house h2{margin:12px 0;font-size:10vh}#house .editorial p{font-size:14px;margin-bottom:12px}#house .primary,#house header a{padding:9px 13px}#house .actions{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#house *,#house *:before{animation:none!important;transition:none!important}}
 #directory,#detail{margin:0;border:none;padding:0;background:var(--paper);width:min(580px,100%);height:100dvh;max-height:none;max-width:none;overscroll-behavior:contain}
 #detail{margin-left:auto}
 #directory::backdrop,#detail::backdrop{background:#160f096b;backdrop-filter:blur(5px)}
@@ -71,111 +144,17 @@ body#top{margin:0;background:#faf8f3;color:#221c18;--paper:#faf8f3;--edge:4.4vw;
 body:has(dialog[open]){overflow:hidden}
 #erase{border:0;background:none;text-decoration:underline;color:#39465c;font-size:13px;padding:12px 0}
 
-@media(max-aspect-ratio:6/5){
-.scene:first-child .shot{width:100%;height:100%;object-fit:cover;object-position:46% center}
-#house h1,#house h2{font-size:9.4vw}
-#house p{max-width:31ch}
-.scene:first-child:before{background:linear-gradient(90deg,#f4dcbf 0%,#efcfa578 45%,transparent 70%)}
-}
-@media(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait){
-body#top{--head:66px;--edge:6vw}
-#house{min-height:615px;font-size:14px}
-#house #logo{font-size:26px}
-#house #menu{font-size:0;gap:0;min-height:44px;min-width:44px}
-#house header a{gap:0;font-size:13px}
-#house header a:after,#house .hint{display:none!important}
-.scene{align-items:flex-end;padding:0 var(--edge) clamp(82px,12vh,130px)}
-.scene .editorial{max-width:100%}
-#house h1,#house h2{font-size:min(14.4vw,8.5vh);margin:2vh 0 1.4vh}
-#house p{font-size:15px;margin-bottom:2.4vh;line-height:1.43;max-width:35ch}
-#house .kicker{font-size:10px}
-.scene:first-child .shot{height:55%;width:100%;object-position:96% 38%;mask-image:linear-gradient(#000 74%,transparent)}
-.scene:first-child{background:#f1d8b7}
-.scene:first-child:before{background:linear-gradient(0deg,#f1d8b7 0%,transparent 53%)}
-.scene:not(:first-child):before{background:linear-gradient(0deg,#100b08db 0%,#0e070486 49%,transparent 91%)}
-#house #base{padding-bottom:max(2.5vh,env(safe-area-inset-bottom))}
-#house #base .line{gap:10px}
-#house #base button{width:40px;height:40px}
-}
-@media(max-height:710px) and (orientation:portrait){#house h1,#house h2{font-size:12vw;margin:10px 0}#house p{font-size:14px;margin-bottom:13px}.scene:first-child .shot{height:49%}}
-@media(max-height:600px) and (orientation:landscape){
-body#top{--head:55px}
-#house{min-height:375px;font-size:13px}
-#house h1,#house h2{font-size:12vh;margin:12px 0}
-#house p{font-size:14px;max-width:42ch;margin:0 0 12px}
-#house #base{padding-bottom:10px}
-#house #base button{width:34px;height:34px}
-#house .hint{display:none}
-}
-@media(prefers-reduced-motion:reduce){#house *,#directory *{transition:none!important}}
-#house #base.dark button{background:#ffefd6d9}
-#house #base.dark .hint{visibility:hidden}
-#house #base:not(.dark) .hint{display:none}
-#house #base button:hover{background:#fff5}
-#house #base.dark button:hover{background:#fff2df}
-#house .scene:nth-child(4):before{background:linear-gradient(90deg,#211509da,transparent 77%),linear-gradient(0deg,#1d12099c,transparent 26%)}
-@media(min-aspect-ratio:2/1){.scene:first-child:before{background:linear-gradient(90deg,#f3d9b3,transparent 70%)}}
-@media(max-aspect-ratio:4/5){#house .scene:nth-child(4):before{background:linear-gradient(0deg,#180e07ed,#2016089e 49%,transparent 85%)}}
-
-.scene .shot{overflow:hidden;pointer-events:none}
-.shot .focus,.shot .lens,.shot .print,.shot img,.shot .ray,.shot .reflection,.shot canvas{position:absolute;inset:0;width:100%;height:100%}
-.shot .print{inset:auto;transform-origin:center}
-.shot img{display:block;object-fit:fill}
-.shot .ray,.shot .reflection,.shot canvas{pointer-events:none}
-.shot .reflection{background:linear-gradient(112deg,transparent 36%,#fff5cf3b 46%,#fffddfbd 49%,#fffcee54 50%,transparent 55%);background-size:380% 100%;background-position:100% 0}
-.scene:first-child .reflection{clip-path:polygon(51% 69%,52% 59%,57% 47%,60% 31%,66% 27%,70% 30%,74% 44%,79% 58%,79% 71%,75% 82%,68% 87%,60% 86%,54% 80%)}
-.scene:first-child .ray{background:radial-gradient(ellipse at 71% 75%,#ffd263ab,transparent 12%),radial-gradient(ellipse at 88% 95%,#ffb32a99,transparent 18%),radial-gradient(ellipse at 79% 18%,#ffe8a06b,transparent 11%)}
-.shot .spark{position:absolute;display:block;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff 0%,#fffde4cc 6%,#ffc76055 31%,transparent);}
-.spark:before,.spark:after{content:"";position:absolute;inset:49% 0;background:linear-gradient(90deg,transparent,#fffee5,transparent)}
-.spark:after{transform:rotate(90deg)}
-.scene:nth-child(2) .ray{background:linear-gradient(125deg,transparent 35%,#ffc58044 48%,#ffda904f 60%,transparent 60.3%);background-size:160% 100%}
-.scene:nth-child(2) .reflection{background:linear-gradient(128deg,transparent 45%,#4718105c 45.25%,#49201240 60%,transparent 60.35%);background-size:175% 100%}
-.scene:nth-child(3) .ray{background:radial-gradient(ellipse at 61% 40%,#9fb5ff44,transparent 45%)}
-.scene:nth-child(3) .reflection{display:none}
-.scene:nth-child(4) .reflection{mask-image:radial-gradient(ellipse 14% 23% at 55% 52%,black 22%,transparent 100%);background:linear-gradient(117deg,transparent 44%,#ffad3870 48%,#fff9dccc 49%,transparent 53%);background-size:270% 100%}
-.scene:nth-child(4) .ray{background:linear-gradient(117deg,transparent 32%,#ffeac355 44%,transparent 61%);background-size:185% 100%}
-#base #pauseFx{border-color:transparent;background:none}
-#pauseFx[hidden]{display:none!important}
-#house .scene .editorial{z-index:1}
-@media(max-width:365px){#house #progress{width:44px}#house #base .count{gap:9px}#house #base .line{gap:4px}}
-@media(prefers-reduced-motion:no-preference){
-body:not(.resting) :is(#directory,#detail)[open]{animation:drawerIn .6s cubic-bezier(.2,.8,.2,1)}
-body:not(.resting) #detail[open]{--side:100%}
-body:not(.resting) #requestDialog[open]{animation:briefIn .42s ease-out}
-body:not(.resting) #directory[open] nav button{animation:labelIn .55s .15s both}
-body:not(.resting) #directory[open] nav button:nth-child(2){animation-delay:.21s}
-body:not(.resting) #directory[open] nav button:nth-child(3){animation-delay:.27s}
-body:not(.resting) #directory[open] nav button:nth-child(4){animation-delay:.33s}
-}
-@keyframes drawerIn{from{transform:translateX(var(--side,-100%))}}
-@keyframes briefIn{from{opacity:0;translate:0 24px}}
-@keyframes labelIn{from{opacity:0;translate:0 22px}}
-.resting .ray,.resting .reflection{display:none}
-.shot .focus{transform-origin:65% 42%}
+#detail h2{font:600 clamp(38px,4vw,65px)/1 var(--font);letter-spacing:-.06em}#directory,#detail{color:var(--ink)}#directory nav button:hover{color:var(--blue)}@media(max-width:350px){#house header{gap:10px}#house header a{padding:9px 10px}#house #logo{font-size:16px}#house .actions{gap:8px}#house .primary{padding:10px}}
 </style></head>
 <body id="top">
 <main id="house">
-<header><button id="menu" aria-haspopup="dialog" aria-label="Ouvrir le menu">Menu</button><button id="logo" aria-label="Studio Elosia, accueil">ELOSIA</button><a href="#contact" aria-haspopup="dialog">Contact</a></header>
-<div id="window"><div id="reel"><section class="scene" aria-labelledby="titre0" >
-<img alt="Poire en verre ambré et feuille d’or sur une pierre baignée de soleil" src="/maison/cover.svg" fetchpriority="high" width="1536" height="1024">
-<div class="editorial"><div class="kicker">Studio Elosia</div><h1 id="titre0">Création<br><em>numérique</em></h1><p>Sites web, applications, images 3D et films de marque. Du premier dessin à la mise en ligne.</p>
-<button class="read" >Découvrir le studio<span aria-hidden="true">→</span></button></div></section><section class="scene" aria-labelledby="titre1" inert>
-<img alt="Escalier de pierre sous une arche en terre cuite" src="/maison/object.svg" fetchpriority="low" width="1536" height="1024">
-<div class="editorial"><div class="kicker">Web & applications</div><h2 id="titre1">Espaces<br><em>numériques</em></h2><p>Un site de réservation, une boutique en ligne ou un outil métier. Chaque écran part d’un geste précis.</p>
-<button class="read" aria-haspopup="dialog">Explorer le savoir-faire<span aria-hidden="true">→</span></button></div></section><section class="scene" aria-labelledby="titre2" inert>
-<img alt="Plis de satin bleu nuit dans la lumière" src="/maison/fabric.svg" fetchpriority="low" width="1536" height="1024">
-<div class="editorial"><div class="kicker">3D & film</div><h2 id="titre2">Matière en<br><em>mouvement</em></h2><p>Nous modélisons vos produits et les mettons en scène, en image fixe, en animation ou en film.</p>
-<button class="read" aria-haspopup="dialog">Explorer le savoir-faire<span aria-hidden="true">→</span></button></div></section><section class="scene" aria-labelledby="titre3" inert>
-<img alt="Emblème de la poire gravé sur papier ivoire" src="/maison/paper.svg" fetchpriority="low" width="1536" height="1024">
-<div class="editorial"><div class="kicker">Identité visuelle</div><h2 id="titre3">Signes<br><em>distinctifs</em></h2><p>Du logo au papier, nous donnons à votre marque une identité qui se reconnaît au premier regard.</p>
-<button class="read" aria-haspopup="dialog">Explorer le savoir-faire<span aria-hidden="true">→</span></button></div></section></div>
-<nav id="base" class="line dark" aria-label="Chapitres">
+<header><button id="logo" aria-label="Studio Elosia, accueil"><img src="/poire.png" alt="">Studio Elosia</button><button id="menu" aria-haspopup="dialog">Menu</button><a href="#contact" aria-haspopup="dialog">Contact <span>↗</span></a></header><div id="window"><div id="reel"><section class="scene" aria-labelledby="titre0" ><div class="editorial"><div class="kicker">Studio web indépendant · France</div><h1 id="titre0">Création de<br><em> sites web</em></h1><p>Studio Elosia dessine et développe des sites vitrines et des boutiques en ligne sur mesure, pour ordinateur et mobile.</p><div class="actions"><a class="primary" href="#contact" aria-haspopup="dialog">Parler de mon site ↗</a><button class="read" aria-haspopup="dialog">Nos services <span>→</span></button></div></div><div class="art" role="img" aria-label="Concept 01 / Site d’architecture"><div class="browser"><div class="chrome"><i></i><i></i><i></i><b>forma — atelier d’architecture</b></div><div class="arch"><div class="line"><b>FORMA®</b><span>Projets　　 Atelier　　 Contact ↗</span></div><strong>Habiter<br>la lumière.</strong><small>Voir les projets　↗</small></div></div><div class="phone"><div class="arch"><div class="line"><b>FORMA®</b><span>☰</span></div><strong>Habiter<br>la lumière.</strong><small>Voir les projets　↗</small></div></div><div class="pointer"><svg viewBox="0 0 24 24"><path d="M2 2L22 15 13 16 8 23Z" fill="#354cfc" stroke="white" stroke-width="1.5"/></svg><b>Elosia</b></div><div class="label">Concept 01 / Site d’architecture</div></div></section><section class="scene" aria-labelledby="titre1" inert><div class="editorial"><div class="kicker">Développement sur mesure</div><h2 id="titre1">Applications<br><em> web</em></h2><p>Réservations, espace client ou suivi des projets. Nous développons les outils dont votre équipe a besoin au quotidien.</p><div class="actions"><button class="read" aria-haspopup="dialog">Voir les prestations <span>→</span></button></div></div><div class="art" role="img" aria-label="Concept 02 / Tableau de bord"><div class="browser"><div class="chrome"><i></i><i></i><i></i><b>tempo / espace de travail</b></div><div class="dash"><div class="line"><strong>Activité de l’équipe</strong><b>Cette semaine ⌄</b></div><svg class="chart" viewBox="0 0 400 100" preserveAspectRatio="none"><path fill="none" stroke="#009882" stroke-width="3" d="M0 94 Q25 88 43 65 T88 63 T134 49 T190 41 T240 32 T282 38 T340 21 T400 6"/></svg><div class="task line">Refonte de la page d’accueil <b>En cours</b></div><div class="task line">Validation des maquettes <b>Terminé</b></div></div></div><div class="toast">✓　Maquette validée</div><div class="label">Concept 02 / Tableau de bord</div></div></section><section class="scene" aria-labelledby="titre2" inert><div class="editorial"><div class="kicker">3D & production vidéo</div><h2 id="titre2">Le web en<br><em> mouvement</em></h2><p>Un produit à faire tourner, un mécanisme à expliquer, un film de marque à intégrer. Nous créons les contenus animés de votre site.</p><div class="actions"><button class="read" aria-haspopup="dialog">Voir les prestations <span>→</span></button></div></div><div class="art" role="img" aria-label="Étude 03 / Animation 3D"><div class="browser"><div class="chrome"><i></i><i></i><i></i><b>Elosia / étude de volume</b></div><div class="player"><canvas width="840" height="460"></canvas><div class="timeline">▶ <i></i> 00:08</div></div></div><div class="label">Étude 03 / Animation 3D</div></div></section><section class="scene" aria-labelledby="titre3" inert><div class="editorial"><div class="kicker">Direction artistique</div><h2 id="titre3">Identité<br><em> visuelle</em></h2><p>Du logo aux boutons de votre site, nous déclinons votre identité sur chaque écran et sur vos supports imprimés.</p><div class="actions"><button class="read" aria-haspopup="dialog">Voir les prestations <span>→</span></button></div></div><div class="art" role="img" aria-label="Concept 04 / Identité de marque"><div class="board"><div class="brandblock">Orbe</div><div class="symbol"><svg viewBox="-50 -50 100 100"><ellipse cy="-23" rx="6" ry="22" transform="rotate(0)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(22.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(45)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(67.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(90)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(112.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(135)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(157.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(180)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(202.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(225)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(247.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(270)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(292.5)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(315)" fill="#fff3cd"/><ellipse cy="-23" rx="6" ry="22" transform="rotate(337.5)" fill="#fff3cd"/></svg></div><div class="palette"><i style="background:#151d39"></i><i style="background:#ff642b"></i><i style="background:#ffb686"></i><i style="background:#ffe4cd"></i><i style="background:#b2bffa"></i></div></div><div class="label">Concept 04 / Identité de marque</div></div></section></div><nav id="base" class="line dark" aria-label="Chapitres">
 <div class="count"><span id="number">01</span><div id="progress"><span></span></div>04</div>
-<span id="caption" class="hint">Défiler pour découvrir</span>
+<span id="caption" class="hint">Sites web</span>
 <div class="line"><button id="pauseFx" aria-label="Suspendre les animations"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3V17M13 3V17"/></svg></button><button id="up" aria-label="Chapitre précédent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V2M3 9l7-7 7 7"/></svg></button><button id="down" aria-label="Chapitre suivant"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3 11l7 7 7-7"/></svg></button></div>
 </nav></div></main>
 <dialog id="directory" aria-label="Menu du studio"><div class="sheet"><div class="line"><small>Studio Elosia</small><button class="close" aria-label="Fermer le menu">×</button></div>
-<nav><button>Accueil</button><button>Web & applications</button><button>3D & film</button><button>Identité visuelle</button></nav>
+<nav><button>Sites web</button><button>Applications web</button><button>3D & film</button><button>Identité visuelle</button></nav>
 <a href="#contact" class="read">Parler de mon projet <span>↗</span></a>
 <a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a>
 <footer><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></footer>
@@ -206,23 +185,45 @@ body:not(.resting) #directory[open] nav button:nth-child(4){animation-delay:.33s
     </div>
   </dialog><script type="module">const by=id=>document.getElementById(id),pages=[...document.querySelectorAll('.scene')],track=by('reel'),root=by('house'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,end=0,animations=[];
-function enter(page,direction,initial=false){
- if(motion.matches||paused)return;
- const title=page.querySelector('h1,h2'),wrap=document.createElement('span'),html=title.dataset.original||title.innerHTML;title.dataset.original=html;
- wrap.className='strip';wrap.setAttribute('aria-hidden','true');
- title.style.position='relative';
- const base=document.createElement('span');base.innerHTML=html;base.style.opacity='0';title.replaceChildren(base,wrap);
- const count=20;
- for(let k=0;k<count;k++){
- const band=document.createElement('span');band.innerHTML=html;
- band.style.clipPath='inset(-18% '+((count-1-k)*100/count-.08)+'% -18% '+(k*100/count-.08)+'%)';
- wrap.append(band);
- const anim=band.animate([{opacity:0,transform:'translateY('+direction*38+'%)'},{opacity:1,transform:'translateY(0)'}],{duration:690,delay:(initial?40:480)+k*10+(k*53%117),fill:'both',easing:'cubic-bezier(.18,.8,.24,1)'});
- animations.push(anim)
+let paused=false,raf=0,t=0,lastDraw=0;
+const pauseFx=by('pauseFx'),canvas=document.querySelector('.player canvas'),ctx=canvas.getContext('2d');
+function render(time){
+ cancelAnimationFrame(raf);
+ const play=current===2&&!paused&&!motion.matches&&!document.hidden&&!document.querySelector('dialog[open]');
+ if(play)t+=Math.min(50,time-lastDraw)*.001;lastDraw=time;
+ const {cos,sin,PI}=Math;
+ ctx.clearRect(0,0,840,460);
+ const ang=t*PI/4,ca=cos(ang),sa=sin(ang);
+ for(let i=0;i<125;i++){
+ const a=i/125*PI*2;
+ ctx.beginPath();
+ for(let j=0;j<=54;j++){
+ const b=j/54*2*PI,rad=132+54*cos(3*a)+32*cos(b),x=rad*cos(2*a),y=rad*sin(2*a),z=78*sin(3*a)+32*sin(b);
+ const X=x*ca-z*sa,Z=x*sa+z*ca,f=1/(1-Z/1100);
+ ctx.lineTo(420+X*f,211+(y*.84+Z*.38)*f)
  }
- const restore=()=>{if(wrap.isConnected)title.innerHTML=html};animations.at(-1).onfinish=restore;animations.at(-1).oncancel=restore;
- for(const el of page.querySelectorAll('.kicker,p,.read'))animations.push(el.animate([{opacity:0,translate:'0 '+direction*22+'px'},{opacity:1,translate:'0 0'}],{duration:740,delay:initial?240:700,easing:'ease-out',fill:'backwards'}));
- animations.push(page.querySelector('.focus').animate([{scale:1.135},{scale:1}],{duration:1900,easing:'cubic-bezier(.17,.8,.23,1)'}))
+ ctx.strokeStyle='hsla('+(214+35*cos(a+ang))+',99%,'+(66+22*sin(a+ang))+'%,.91)';ctx.lineWidth=1.6;ctx.stroke()
+ }
+ if(play)raf=requestAnimationFrame(render)
+}
+function syncFx(){
+ const still=paused||motion.matches;
+ document.body.classList.toggle('resting',still);
+ pauseFx.hidden=motion.matches;
+ pauseFx.setAttribute('aria-label',paused?'Relancer les animations':'Suspendre les animations');
+ pauseFx.title=pauseFx.getAttribute('aria-label');
+ pauseFx.querySelector('path').setAttribute('d',paused?'M6 3L16 10L6 17Z':'M7 3V17M13 3V17');
+ if(still){for(const a of animations)a.cancel();animations=[];track.style.transition='none'}
+ render(performance.now())
+}
+pauseFx.onclick=()=>{paused=!paused;syncFx()};
+const observer=new MutationObserver(syncFx);
+document.querySelectorAll('dialog').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['open']}));
+document.addEventListener('visibilitychange',syncFx);motion.addEventListener('change',syncFx);
+function enter(page,direction,initial=false){
+ if(paused||motion.matches)return;
+ const els=page.querySelectorAll('.kicker,h1,h2,p,.actions,.browser,.phone,.board,.toast');
+ els.forEach((el,k)=>animations.push(el.animate([{opacity:0,translate:'0 '+direction*(k>3?70:32)+'px'},{opacity:1,translate:'0 0'}],{duration:790,delay:(initial?0:450)+k*75,easing:'cubic-bezier(.16,.76,.18,1)',fill:'backwards'})))
 }
 function go(n){
  if(document.querySelector('dialog[open]')||n===current||n<0||n>3)return;
@@ -233,14 +234,14 @@ function go(n){
  track.style.transform='translate3d(0,'+(-100*n)+'%,0)';
  by('base').classList.toggle('dark',n===0);by('number').textContent='0'+(n+1);
  by('progress').firstElementChild.style.transform='translateX('+n*100+'%)';
- by('caption').textContent=['Défiler pour découvrir','Web & applications','3D & film','Identité visuelle'][n];
+ by('caption').textContent=['Défiler pour découvrir','Applications web','3D & film','Identité visuelle'][n];
  by('down').setAttribute('aria-label',n===3?'Retour à l’accueil':'Chapitre suivant');
  if(scrollY)window.scrollTo(0,0);enter(pages[n],dir)
 }
-const offers=[null,
-['Web & applications','Pour un hôtel, le parcours commence par une chambre qui donne envie de rester. Il se termine par une réservation confirmée. Nous concevons le site et les outils qui relient ces deux moments.','Sites vitrines et boutiques en ligne','Réservation et espaces clients','Applications métier et tableaux de bord','Conception des interfaces et développement'],
+const offers=[['Sites web','Nous définissons ensemble le parcours des visiteurs, puis nous dessinons les écrans et développons votre site. Avant sa mise en ligne, nous vérifions les pages sur ordinateur et mobile.','Sites vitrines et portfolios','Boutiques en ligne','Réservation et demandes de devis','Refonte, design et intégration responsive'],
+['Applications web','Pour un hôtel, une application peut réunir les demandes de réservation, la disponibilité des chambres et les messages des voyageurs. Nous construisons votre outil à partir de vos usages.','Espaces clients et portails','Outils de réservation','Tableaux de bord','Interfaces métier'],
 ['3D & film','Montrer la texture d’un objet, expliquer son mécanisme ou filmer le geste qui le façonne. Nous partons de vos croquis, de vos plans ou de vos images pour choisir le bon point de vue.','Modèles 3D et rendus de produits','Animations et vues interactives','Films de marque et montage vidéo','Formats courts et habillage animé'],
-['Identité visuelle','Pour Elosia, une poire se décline en gravure sur papier et en sculpture de verre à l’écran. Nous cherchons avec vous le signe qui pourra vivre sur tous vos supports.','Direction artistique','Logotype, typographies et couleurs','Charte graphique et supports imprimés','Déclinaisons numériques']];
+['Identité visuelle','Un logo doit rester lisible dans un onglet de navigateur comme sur une enseigne. Nous testons ses déclinaisons, puis nous définissons la palette et les caractères qui structureront votre site.','Direction artistique','Logotype, typographies et couleurs','Charte graphique et supports imprimés','Déclinaisons numériques']];
 const menu=by('directory'),detail=by('detail');
 by('menu').onclick=()=>menu.showModal();by('logo').onclick=()=>go(0);
 for(const el of [menu,detail]){
@@ -250,7 +251,7 @@ for(const el of [menu,detail]){
 }
 menu.querySelectorAll('nav button').forEach((b,k)=>b.onclick=()=>{menu.close();go(k)});
 pages.forEach((page,n)=>page.querySelector('button').onclick=()=>{
- if(!n){go(1);return}
+ 
  const [title,copy,...items]=offers[n];by('offer').textContent=title;detail.querySelector('p').textContent=copy;
  detail.querySelector('ul').replaceChildren(...items.map(label=>{const li=document.createElement('li');li.textContent=label;return li}));
  detail.showModal();detail.scrollTop=0
@@ -277,101 +278,4 @@ window.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
  const n={ArrowDown:current+1,ArrowRight:current+1,PageDown:current+1,ArrowUp:current-1,ArrowLeft:current-1,PageUp:current-1,Home:0,End:3}[e.key];if(n!=null){e.preventDefault();go(n)}
 });
-let paused=false,px=0,py=0,fxFrame=0,tick=0,elapsed=0,lastPaint=-200;
-const pauseFx=by('pauseFx'),fx=[];
-function loop(n,el,frames,duration,delay=0,direction='alternate'){
- if(frames[0].backgroundPosition){
- const factor=n===0?3.8:n===1?(el.classList.contains('ray')?1.6:1.75):el.classList.contains('ray')?1.85:2.7;
- const beam=document.createElement('div'),css=getComputedStyle(el);
- Object.assign(beam.style,{position:'absolute',inset:'0',width:(factor*100)+'%',backgroundImage:css.backgroundImage});
- el.style.backgroundImage='none';el.style.overflow='hidden';el.append(beam);
- frames=frames.map(({backgroundPosition,...keys})=>({...keys,transform:'translateX('+(-parseFloat(backgroundPosition)*(factor-1)/factor)+'%)'}));el=beam;
- }
- const anim=el.animate(frames,{duration,iterations:Infinity,easing:'ease-in-out',direction,delay,fill:'both'});
- anim.pause();fx.push({n,anim})
-}
-const shots=pages.map((page,n)=>{
- const img=page.querySelector('img');
- const div=(name,parent)=>{const d=document.createElement('div');d.className=name;parent.append(d);return d};
- const shot=div('shot',page),focus=div('focus',shot),lens=div('lens',focus),print=div('print',lens);
- print.append(img);
- const ray=div('ray',print),ref=div('reflection',print);
- function size(){
- const w=shot.clientWidth,h=shot.clientHeight,W=Math.max(w,h*1.5),H=W/1.5;
- const narrow=matchMedia('(max-aspect-ratio:4/5),(max-width:620px) and (orientation:portrait)').matches;
- const x=n===0?(narrow?.96:matchMedia('(max-aspect-ratio:6/5)').matches?.46:.5):.5;
- Object.assign(print.style,{width:W+'px',height:H+'px',left:(w-W)*x+'px',top:(h-H)*(!n&&narrow?.38:.5)+'px'})
- }
- new ResizeObserver(size).observe(shot);size();
- const paths=[
- ['scale(1.025) translate(-.5%,.5%)','scale(1.075) translate(.45%,-.4%)'],
- ['scale(1.035) translate(1%,.5%)','scale(1.16) translate(-2.2%,-1.6%)'],
- ['scale(1.09) translate(-2%,1%) rotate(-1deg)','scale(1.14) translate(2%,-1.5%) rotate(1.4deg)'],
- ['scale(1.12) translate(-1.6%,-1%) rotate(.75deg)','scale(1.04) translate(.75%,.5%) rotate(-.5deg)']
- ];
- lens.style.transformOrigin=n===0?'64% 37%':'center';
- loop(n,lens,paths[n].map(transform=>({transform})),[6400,8500,5100,7400][n]);
- if(n===0||n===2)loop(n,ray,[{opacity:.08,translate:'-3% 1%'},{opacity:.95,translate:'2% -2%'}],n===0?2450:3400);
- else loop(n,ray,[{backgroundPosition:'0% 50%'},{backgroundPosition:'100% 50%'}],n===1?7200:5300);
- if(n===1)loop(n,ref,[{backgroundPosition:'100% 0'},{backgroundPosition:'15% 0'}],8000);
- if(n===0||n===3)loop(n,ref,[{backgroundPosition:'100% 0',opacity:0},{backgroundPosition:'70% 0',opacity:.68,offset:.21},{backgroundPosition:'30% 0',opacity:.85,offset:.62},{backgroundPosition:'0% 0',opacity:0,offset:.86},{backgroundPosition:'0% 0',opacity:0}],n===0?5700:4800,0,'normal');
- if(n===0||n===3){
- const points=n===0?[[74.5,15,0],[61,40,1200],[74.2,69.8,2350],[67,84,3450]]:[[52,53,800],[56,41,1800],[60,57,2600]];
- for(const [x,y,d] of points){
- const spark=div('spark',print);Object.assign(spark.style,{left:x+'%',top:y+'%',opacity:0});
- loop(n,spark,[{opacity:0,scale:.1,rotate:'0deg'},{opacity:.94,scale:1,rotate:'15deg',offset:.1},{opacity:0,scale:.24,rotate:'38deg',offset:.26},{opacity:0,scale:.1,rotate:'38deg'}],n===0?5700:4800,d,'normal')
- }
- }
- return {shot,focus,print}
-});
-const silk=document.createElement('canvas');silk.width=320;silk.height=214;shots[2].print.append(silk);
-const brush=silk.getContext('2d'),light=brush.createImageData(320,214);
-function ripples(t){
- const {sin,cos}=Math;
- for(let a=0;a<320;a++){
- const x=a/320,phase=x*8-t*1.15,arc=.46*sin(phase)+.2*cos(x*14+t*.8);
- for(let b=0;b<214;b++){
- const y=b/214,z=7*(y+.53*x)+arc+.24*sin(y*9+x*3+t);
- const q=.5+.5*cos(3.1*z+t*.9+.68*sin(z+t)),v=q*q*q*q;
- const r=(b*320+a)*4;
- light.data[r]=110;light.data[r+1]=152;light.data[r+2]=230;light.data[r+3]=v*v*(31+21*sin(x*5+t))*Math.min(1,x*2)
- }}
- brush.putImageData(light,0,0)
-}
-let ax=0,ay=0;
-function drift(now){
- const dt=Math.min(48,now-tick);tick=now;elapsed+=dt;
- ax+=(px-ax)*.075;ay+=(py-ay)*.075;
- shots[current].print.style.translate=ax*8+'px '+ay*5+'px';
- if(current===2&&now-lastPaint>41){ripples(elapsed*.001);lastPaint=now}
- if(current===2||Math.abs(px-ax)+Math.abs(py-ay)>.005)fxFrame=requestAnimationFrame(drift);else fxFrame=0
-}
-function syncFx(){
- const still=paused||motion.matches,blocked=still||document.hidden||!!document.querySelector('dialog[open]');
- document.body.classList.toggle('resting',still);
- for(const {n,anim} of fx){
- if(still)anim.cancel();else if(n===current&&!blocked)anim.play();else if(anim.playState!=='idle')anim.pause()
- }
- silk.hidden=still;
- cancelAnimationFrame(fxFrame);fxFrame=0;
- if(!blocked){tick=performance.now();fxFrame=requestAnimationFrame(drift)}
- if(still){
- for(const a of animations)a.cancel();animations=[];track.style.transition='none';
- for(const item of shots)item.print.style.translate='none';
- }
- pauseFx.hidden=motion.matches;
- pauseFx.setAttribute('aria-label',paused?'Relancer les animations':'Suspendre les animations');
- pauseFx.title=pauseFx.getAttribute('aria-label');
- pauseFx.querySelector('path').setAttribute('d',paused?'M6 3L16 10L6 17Z':'M7 3V17M13 3V17')
-}
-root.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||paused||motion.matches)return;
- px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;
- if(!fxFrame)fxFrame=requestAnimationFrame(drift)
-});
-pauseFx.onclick=()=>{paused=!paused;syncFx()};
-const observer=new MutationObserver(syncFx);
-document.querySelectorAll('dialog').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['open']}));
-document.addEventListener('visibilitychange',syncFx);motion.addEventListener('change',syncFx);syncFx();
-
-enter(pages[0],1,true);</script><script type="module" src="/src/project.js"></script></body></html>
+syncFx();enter(pages[0],1,true);</script><script type="module" src="/src/project.js"></script></body></html>
