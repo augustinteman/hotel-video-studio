@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr" data-elosia-theme="riviera" style="background-color:#10102b">
+<html lang="fr" data-elosia-theme="riviera" style="background-color:#060d1d">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10102b">
+  <meta name="theme-color" content="#060d1d">
   <meta name="description" content="Studio Elosia crée vos sites web, expériences numériques, modèles 3D et films sur mesure. Imaginez votre projet et parlons-en.">
   <title>Studio Elosia — L’art de donner vie à votre imaginaire.</title>
   <link rel="stylesheet" href="/src/fonts-main.css">
@@ -24,7 +24,7 @@ body#top{margin:0;background:#0b0c1b;color:white;display:block}
 #show .circle:hover,#show .pill:hover,#show .start{background:white;color:#101124}
 #show .start{display:inline-flex;gap:30px;margin-top:3.5vh}
 #show article{align-self:center;max-width:49vw}
-#show h1{font:500 min(6.65vw,12vh)/.99 "DM Sans";letter-spacing:-.075em;margin:3vh 0;color:white}
+#show h1{font:500 min(6.65vw,12vh)/.99 "DM Sans";letter-spacing:-.075em;margin:3vh 0;color:inherit}
 #show em{font:italic 400 1.04em Newsreader;letter-spacing:-.055em}
 #show p{font:400 clamp(15px,1.2vw,20px)/1.52 "DM Sans";max-width:38ch;color:#fffD;margin:0}
 #show small{font:500 11px "DM Sans";text-transform:uppercase;letter-spacing:.18em}
@@ -82,12 +82,12 @@ body#top{margin:0;background:#0b0c1b;color:white;display:block}
   </dialog>
   <script type="module" >const $=id=>document.getElementById(id),root=$('show'),canvas=$('art'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 const scenes=[
-['Studio de création numérique','Donner vie','à vos idées.','Sites web, applications, images 3D et films sur mesure. De la première esquisse à la mise en ligne, nous créons avec vous.','#5345c1','#10102b',245],
+['Studio de création numérique','Donner vie','à vos idées.','Sites web, applications, images 3D et films sur mesure. De la première esquisse à la mise en ligne, nous créons avec vous.','#172746','#060d1d',245],
 ['Web & applications','Du premier','clic au dernier.','Réserver une table, choisir un produit ou piloter son activité. Chaque écran simplifie une étape du parcours.','#007d92','#031e2e',180],
 ['Modélisation 3D','Sous tous','les angles.','Une esquisse devient un objet en volume. Explorez ses matières, ses proportions et ses mouvements avant la fabrication.','#bd613b','#280e19',30],
 ['Film & vidéo','Le sens','du rythme.','Un geste, un détail, un changement de lumière. Nous composons des films qui racontent votre savoir-faire.','#913775','#190c26',322],
 ['Identité & design','Une marque','singulière.','Du dessin du logo au choix des caractères, nous créons une identité qui se reconnaît sur chaque support.','#376f55','#081e20',145],
-['Contact','Créons','ensemble.','Décrivez votre idée en quelques questions pour recevoir une proposition personnalisée, sans engagement.','#5548b3','#11112b',245]];
+['Contact','Créons','ensemble.','Décrivez votre idée en quelques questions pour recevoir une proposition personnalisée, sans engagement.','#172746','#060d1d',245]];
 let i=0,from=0,start=-2000,last=-2000,clock=0,prev=0,paused=false,w,h,x=0,y=0;
 const dots=[],layers=[];
 scenes.forEach((s,j)=>{
@@ -95,7 +95,7 @@ scenes.forEach((s,j)=>{
  const l=document.createElement('div');l.className='wash';l.style.background='radial-gradient(ellipse at 74% 40%,'+s[4]+', '+s[5]+' 65%, #070813)';root.prepend(l);layers.push(l)
 });
 function show(dir){
- const s=scenes[i];layers.forEach((l,j)=>{l.style.opacity=+(j===i);dots[j].setAttribute('aria-current',j===i)});
+ root.style.color=i===0||i===5?"#ffe3ad":"white";const s=scenes[i];layers.forEach((l,j)=>{l.style.opacity=+(j===i);dots[j].setAttribute('aria-current',j===i)});
  $('num').textContent='0'+(i+1)+' / 06';
  $('copy').innerHTML='<small>'+s[0]+'</small><h1>'+s[1]+'<br><em>'+s[2]+'</em></h1><p>'+s[3]+'</p>';
  $('links').hidden=i!==5;$('hint').textContent=i===5?'Retour au studio ↓':'Défiler pour explorer ↓';
@@ -124,8 +124,7 @@ function point(j,u,v){
  case 0:case 5:
  if(v<.09)return sculpture(j,v*11,u,0);
  if(v<.17)return sculpture(j,(v-.09)*12,u,1);
- const t=(v-.17)/.83*PI,q=sin(t)*(.68-.26*cos(t)-.11*sin(3*t));
- return [q*cos(a),-cos(t)+.09,q*sin(a)];
+ const h=(v-.17)/.83*16,L=Math.min(15,Math.floor(h));return sculpture(j,u,h-L,L+2);
  case 1:return sculpture(j,u,(v*5)%1,Math.min(4,Math.floor(v*5)));
  case 2:const c=z=>Math.sign(z)*Math.abs(z)**.36;return [.74*c(cos(a)*sin(b)),.74*c(cos(b)),.74*c(sin(a)*sin(b))];
  case 3:return [(u-.5)*2.4,.62*sin(a+b*1.6),.61*cos(a+b*1.6)];
@@ -135,10 +134,16 @@ const lines=86,N=110,forms=scenes.map((_,j)=>Array.from({length:lines},(_,l)=>Ar
 function sculpture(j,u,v,k){
  const a=u*2*PI,b=v*PI;
  if(j===0||j===5){
- if(k===0)return [.055+.19*v*v+.027*cos(a),-.77-.44*v,.028*sin(a)];
- if(k===1){const r=.15*sin(b)**.8;return [.12-.67*v,-1.03-.19*v-.09*sin(b)+r*cos(a),.045*sin(a)*sin(b)+.12*sin(b)]}
- const t=(k-2+v)/16*PI,h=-cos(t),q=sin(t)*(.63+.21*h-.065*sin(3*t-.8))*(1+.013*cos(a*5));
- return [q*cos(a)+.045*h*h,.88*h+.065+.04*cos(2*t),q*sin(a)]
+ const xyz=(X,Y,Z)=>[(X-650)/285,(Y-480)/285,Z/285];
+ const curve=(a,b,c,d,f=v)=>a*(1-f)**3+3*b*f*(1-f)**2+3*c*f*f*(1-f)+d*f**3;
+ if(k===0){const r=10+4*v+5*Math.exp(-900*(v-.55)**2);return xyz(curve(614,598,652,714)+r*cos(a),curve(320,241,172,146)+v*7*cos(a),r*sin(a))}
+ if(k===1){
+ const width=(2*u-1)*Math.max(0,sin(b))**1.3*(.16+.84*Math.min(1,v*6))*80;
+ return xyz(curve(625,746,958,870)-width*sin(v*1.52),curve(226,223,362,517)+width*cos(v*1.52),26*sin(b)-Math.abs(width)*.4)}
+ const t=(k-2+v)/4,n=Math.min(3,Math.floor(t)),f=t-n;
+ const q=curve(...[[0,59,86,101],[101,120,204,212],[212,224,177,106],[106,63,38,0]][n],f);
+ const H=curve(...[[315,277,317,398],[398,489,509,635],[635,715,787,811],[811,831,835,819]][n],f);
+ return xyz(615+6*t/4+q*cos(a),H,q*sin(a))
  }
  if(j===1){
  const s=z=>Math.sign(z)*Math.abs(z)**.14;
@@ -174,8 +179,8 @@ function makeGlass(){
  float wave=sin(phase),open=pow(.5+.5*sin(t*1.28),3.);
  if(scene==0||scene==5){
  if(k>=2.){p.xz*=1.+.017*wave+.095*open*sin(k*.65);p.y+=.037*open*sin(k*.49);}
- else if(k==1.)p.y+=.047*info.y*sin(t*2.);
- p.xy=rot(.11*sin(t*.9))*p.xy;
+ else if(k==1.)p.y+=.084*info.y*sin(t*2.);
+ p.xy=rot(.11+.045*sin(t*.9))*p.xy;
  }else if(scene==1){
  p.z+=(k-2.)*(.105+.065*sin(t*1.65));
  p.y+=.16*wave;p.x+=.10*(k-2.)*sin(t);
@@ -194,11 +199,11 @@ function makeGlass(){
  }
  p*=1.-burst*.68;
  p+=burst*vec3(sin(k*4.+t),cos(k*3.+t),sin(k))*1.18;
- p.xz=rot(turn+burst*3.)*p.xz;
- p.yz=rot(tilt)*p.yz;
+ p.xz=rot(((scene==0||scene==5)?(turn-.23)*.54:turn)+burst*3.)*p.xz;
+ p.yz=rot((scene==0||scene==5)?tilt*.38:tilt)*p.yz;
  p.xy=rot(-.11)*p.xy;
  world=p;
- gl_Position=vec4(p.x,-p.y,-p.z*.32,1.56-.19*p.z);
+ gl_Position=vec4(p.x,-p.y,-p.z*.32,1.56-((scene==0||scene==5)?.045:.19)*p.z);
  }`);
  shader(g.FRAGMENT_SHADER,`
  in vec3 world,uv;
@@ -224,6 +229,19 @@ function makeGlass(){
  vec3 c=tint*(.16+.75*band*band+.66*edge+.25*light)+vec3(.018,.014,.052);
  c+=vec3(.68,.81,1.)*(edge*.84+light*.37+strip+glint+rim*.27+.085*vein);
  c+=tint.bgr*.24*shine(r,vec3(.4,.8,-.4),9.);
+ if(scene==0||scene==5){
+ float U=uv.x,V=uv.y;
+ float phase=world.y*224.+world.x*78.+18.*sin(world.x*3.+world.y*1.8+t*.31)+12.*n.z;
+ if(uv.z<.5)phase=V*170.+4.*sin(6.283*U);
+ else if(uv.z<1.5)phase=V*135.+24.*abs(U-.5)+3.*sin(V*9.+U*4.);
+ float glow=shine(n,vec3(-.62+.35*sin(t),-.26,1.),4.);
+ float mask=.26+.57*glow+.12*light+.28*edge;
+ float aa=clamp(fwidth(phase)*.12,.08,.92);
+ float ink=smoothstep(-aa,aa,sin(phase)+2.*mask-1.);
+ if(uv.z>.5&&uv.z<1.5)ink=max(ink,1.-smoothstep(.006,.021,abs(U-.5)));
+ vec3 gold=vec3(1.,.817,.49)*(.72+.32*glow+.16*band)+vec3(.26)*glint;
+ c=mix(vec3(.022,.038,.092)+gold*.095*band,gold,ink)+gold*(.18*edge+.27*strip+.13*light);
+ }
  color=vec4(c,1.);
  }`);
  g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
@@ -281,7 +299,7 @@ function draw(now){
  const a=P[m],b=Q[m],X=mix(a[0],b[0])*(1+.11*sin(clock*2+l*.12))+sin(f*PI)*.5*sin(l),Y=mix(a[1],b[1])+.11*sin(clock*2+l*.15)+sin(f*PI)*.45*cos(l),Z=mix(a[2],b[2]),z=Z*A-X*B,R=S/(1-(z*C+Y*D)*.19);
  ctx.lineTo((X*A+Z*B)*R,(Y*C-z*D)*R)}
  ctx.lineWidth=.65+.65*Math.pow(cos(l*.08+clock),8);
- ctx.strokeStyle='hsla('+ (mix(scenes[from][6],scenes[i][6])+25*sin(l*.06))+',95%,78%,'+(.29+.45*Math.pow(sin(l*.065-clock*.52),6))+')';ctx.stroke()
+ ctx.strokeStyle=(i===0||i===5)?'#ffdda1cc':'hsla('+ (mix(scenes[from][6],scenes[i][6])+25*sin(l*.06))+',95%,78%,'+(.29+.45*Math.pow(sin(l*.065-clock*.52),6))+')';ctx.stroke()
  }
  ctx.restore();if(!still&&!document.hidden)frame=requestAnimationFrame(draw)
 }
