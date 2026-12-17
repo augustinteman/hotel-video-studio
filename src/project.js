@@ -112,7 +112,7 @@ function addSummary(){
  summary.append(dl);content.append(summary);
 }
 function render(focus=true){
- clearValidation();note.hidden=true;note.textContent='';fallback.hidden=true;
+ clearValidation();note.hidden=true;note.textContent='';fallback.hidden=true;fallback.removeAttribute('href');
  document.getElementById('copyFallback')?.remove();
  content.replaceChildren();actions.hidden=false;
  document.getElementById('stepName').textContent=names[step];
@@ -168,6 +168,10 @@ if(location.hash==='#contact')openDialog();
 window.addEventListener('hashchange',()=>{if(location.hash==='#contact')openDialog()});
 previous.addEventListener('click',()=>{if(!submitting&&step>0){step--;render()}});
 next.addEventListener('click',()=>{if(valid()&&step<4){step++;render()}});
+document.getElementById('erase')?.addEventListener('click',()=>{
+ if(!confirm('Effacer les réponses de ce questionnaire sur cette page ?'))return;
+ state={types:[]};step=0;complete=false;form.reset();render();dialog.scrollTop=0;
+});
 function showFallback(data){
  const rows=[['Nom',data.nom],['E-mail',data.email],['Téléphone',data.telephone],['Entreprise',data.etablissement],['Projet',data.offre],['Réponses',data.message]].filter(x=>x[1]).map(x=>x.join(' : ')).join('\n\n');
  fallback.href='mailto:elosiastudio@gmail.com?subject='+encodeURIComponent('Demande de projet Studio Elosia')+'&body='+encodeURIComponent(rows);
