@@ -138,9 +138,9 @@ function render(focus=true){
    heading('Pensons à la réalisation.','Ces informations nous aident à vous proposer des options réalistes. Vous pouvez les laisser ouvertes si vous n’avez pas encore décidé.');
    grid(constraints);
  }else{
-   heading('Faisons connaissance.','Laissez-nous vos coordonnées et, si vous le souhaitez, une dernière précision. Nous reviendrons vers vous avec une proposition adaptée.');
+   heading('Faisons connaissance.','Laissez vos coordonnées et, si vous le souhaitez, une dernière précision. Nous préparerons votre message à envoyer directement au studio.');
    grid(contacts);addSummary();
-   const privacy=el('p','privacy');privacy.append('Vos réponses et coordonnées seront transmises au studio via FormSubmit pour traiter votre demande et préparer un devis. Ne partagez pas de données sensibles. ',Object.assign(el('a','','Confidentialité'),{href:'/confidentialite.html',target:'_blank',rel:'noopener'}),'.');
+   const privacy=el('p','privacy');privacy.append('Le questionnaire prépare votre courriel pour Studio Elosia. Les réponses ne sont pas envoyées tant que vous n’avez pas envoyé le message depuis votre messagerie. Ne partagez pas de données sensibles. ',Object.assign(el('a','','Confidentialité'),{href:'/confidentialite.html',target:'_blank',rel:'noopener'}),'.');
    content.append(privacy);
  }
  if(dialog.open&&focus){dialog.scrollTop=0;document.getElementById('requestTitle').focus({preventScroll:true})}
@@ -177,27 +177,13 @@ function showFallback(data){
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(rows);copy.textContent='Réponses copiées ✓'}catch{copy.textContent='Copie indisponible : utilisez le courriel prérempli.'}};
  fallback.after(copy);
 }
-form.addEventListener('submit',async e=>{
+form.addEventListener('submit',e=>{
  e.preventDefault();
- if(submitting)return;
  if(step!==4){if(valid()){step++;render()}return}
  if(!valid())return;
- // Read only chosen project-specific answers. Unselected branches never leave the browser.
  const rows=dataRows();
- const data={nom:state.nom.trim(),email:state.email.trim(),telephone:(state.telephone||'').trim(),etablissement:(state.etablissement||'').trim(),offre:rows[0][1],message:rows.slice(1).map(x=>x.join(' : ')).join('\n\n'),_honey:form.elements._honey.value};
- submitting=true;send.disabled=true;previous.disabled=true;dialog.querySelector('.dismiss').disabled=true;
- note.hidden=false;note.className='form-note';note.textContent='Transmission de votre demande…';fallback.hidden=true;document.getElementById('copyFallback')?.remove();
- try{
-   const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(24000):undefined});
-   const result=await response.json();
-   if(!response.ok||result.success!==true)throw new Error('Transmission non confirmée');
-   complete=true;state={types:[]};content.replaceChildren();actions.hidden=true;
-   document.getElementById('stepName').textContent='Demande transmise';
-   const wrap=el('div','success-panel');const heading=el('h2','','Merci pour votre confiance.');heading.id='requestTitle';heading.tabIndex=-1;
-   wrap.append(heading,el('p','','Votre demande a été acceptée par notre service de messagerie. Nous reviendrons vers vous pour échanger sur votre projet et vous proposer des options et un devis personnalisé.'));
-   const close=el('button','next-button','Retour au studio ↗');close.type='button';close.onclick=()=>dialog.close();wrap.append(close);content.append(wrap);note.hidden=true;heading.focus();dialog.scrollTop=0;
- }catch{
-   note.className='form-note error';note.textContent='L’envoi n’a pas pu être confirmé. Vos réponses sont conservées ici : réessayez, ou ouvrez le courriel prérempli et envoyez-le depuis votre messagerie.';showFallback(data);note.scrollIntoView({block:'nearest'});
- }finally{submitting=false;send.disabled=false;previous.disabled=false;dialog.querySelector('.dismiss').disabled=false}
+ const data={nom:state.nom.trim(),email:state.email.trim(),telephone:(state.telephone||'').trim(),etablissement:(state.etablissement||'').trim(),offre:rows[0][1],message:rows.slice(1).map(x=>x.join(' : ')).join('\n\n')};
+ note.hidden=false;note.className='form-note';note.textContent='Votre message est prêt. Ouvrez votre messagerie, vérifiez le courriel puis appuyez sur Envoyer. Studio Elosia pourra alors vous recontacter.';
+ showFallback(data);note.scrollIntoView({block:'nearest'});
 });
 render(false);
