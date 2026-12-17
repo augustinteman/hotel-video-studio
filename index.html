@@ -121,18 +121,18 @@ body#top{--head:55px}
 .shot .focus,.shot .lens,.shot .print,.shot img,.shot .ray,.shot .reflection,.shot canvas{position:absolute;inset:0;width:100%;height:100%}
 .shot .print{inset:auto;transform-origin:center}
 .shot img{display:block;object-fit:fill}
-.shot .ray,.shot .reflection,.shot canvas{mix-blend-mode:screen;pointer-events:none}
+.shot .ray,.shot .reflection,.shot canvas{pointer-events:none}
 .shot .reflection{background:linear-gradient(112deg,transparent 36%,#fff5cf3b 46%,#fffddfbd 49%,#fffcee54 50%,transparent 55%);background-size:380% 100%;background-position:100% 0}
 .scene:first-child .reflection{clip-path:polygon(51% 69%,52% 59%,57% 47%,60% 31%,66% 27%,70% 30%,74% 44%,79% 58%,79% 71%,75% 82%,68% 87%,60% 86%,54% 80%)}
 .scene:first-child .ray{background:radial-gradient(ellipse at 71% 75%,#ffd263ab,transparent 12%),radial-gradient(ellipse at 88% 95%,#ffb32a99,transparent 18%),radial-gradient(ellipse at 79% 18%,#ffe8a06b,transparent 11%)}
-.shot .spark{position:absolute;display:block;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff 0%,#fffde4cc 6%,#ffc76055 31%,transparent);mix-blend-mode:screen}
+.shot .spark{position:absolute;display:block;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff 0%,#fffde4cc 6%,#ffc76055 31%,transparent);}
 .spark:before,.spark:after{content:"";position:absolute;inset:49% 0;background:linear-gradient(90deg,transparent,#fffee5,transparent)}
 .spark:after{transform:rotate(90deg)}
 .scene:nth-child(2) .ray{background:linear-gradient(125deg,transparent 35%,#ffc58044 48%,#ffda904f 60%,transparent 60.3%);background-size:160% 100%}
-.scene:nth-child(2) .reflection{mix-blend-mode:multiply;background:linear-gradient(128deg,transparent 45%,#4718105c 45.25%,#49201240 60%,transparent 60.35%);background-size:175% 100%}
+.scene:nth-child(2) .reflection{background:linear-gradient(128deg,transparent 45%,#4718105c 45.25%,#49201240 60%,transparent 60.35%);background-size:175% 100%}
 .scene:nth-child(3) .ray{background:radial-gradient(ellipse at 61% 40%,#9fb5ff44,transparent 45%)}
 .scene:nth-child(3) .reflection{display:none}
-.scene:nth-child(4) .reflection{clip-path:ellipse(12% 21% at 55% 52%);background:linear-gradient(117deg,transparent 44%,#ffad3870 48%,#fff9dccc 49%,transparent 53%);background-size:270% 100%}
+.scene:nth-child(4) .reflection{mask-image:radial-gradient(ellipse 14% 23% at 55% 52%,black 22%,transparent 100%);background:linear-gradient(117deg,transparent 44%,#ffad3870 48%,#fff9dccc 49%,transparent 53%);background-size:270% 100%}
 .scene:nth-child(4) .ray{background:linear-gradient(117deg,transparent 32%,#ffeac355 44%,transparent 61%);background-size:185% 100%}
 #base #pauseFx{border-color:transparent;background:none}
 #pauseFx[hidden]{display:none!important}
@@ -280,6 +280,13 @@ window.addEventListener('keydown',e=>{
 let paused=false,px=0,py=0,fxFrame=0,tick=0,elapsed=0,lastPaint=-200;
 const pauseFx=by('pauseFx'),fx=[];
 function loop(n,el,frames,duration,delay=0,direction='alternate'){
+ if(frames[0].backgroundPosition){
+ const factor=n===0?3.8:n===1?(el.classList.contains('ray')?1.6:1.75):el.classList.contains('ray')?1.85:2.7;
+ const beam=document.createElement('div'),css=getComputedStyle(el);
+ Object.assign(beam.style,{position:'absolute',inset:'0',width:(factor*100)+'%',backgroundImage:css.backgroundImage});
+ el.style.backgroundImage='none';el.style.overflow='hidden';el.append(beam);
+ frames=frames.map(({backgroundPosition,...keys})=>({...keys,transform:'translateX('+(-parseFloat(backgroundPosition)*(factor-1)/factor)+'%)'}));el=beam;
+ }
  const anim=el.animate(frames,{duration,iterations:Infinity,easing:'ease-in-out',direction,delay,fill:'both'});
  anim.pause();fx.push({n,anim})
 }
@@ -327,7 +334,7 @@ function ripples(t){
  const y=b/214,z=7*(y+.53*x)+arc+.24*sin(y*9+x*3+t);
  const q=.5+.5*cos(3.1*z+t*.9+.68*sin(z+t)),v=q*q*q*q;
  const r=(b*320+a)*4;
- light.data[r]=110;light.data[r+1]=152;light.data[r+2]=230;light.data[r+3]=v*v*(52+32*sin(x*5+t))*Math.min(1,x*2)
+ light.data[r]=110;light.data[r+1]=152;light.data[r+2]=230;light.data[r+3]=v*v*(31+21*sin(x*5+t))*Math.min(1,x*2)
  }}
  brush.putImageData(light,0,0)
 }
