@@ -105,34 +105,27 @@ requestDialog.onclick=e=>{if(e.target===requestDialog)requestDialog.close()};
 if(location.hash==='#contact')contactOpen();
 addEventListener('hashchange',()=>{if(location.hash==='#contact')contactOpen()});
 const contactForm=document.getElementById('contactForm');
-if(contactForm){
-  contactForm.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const form=e.currentTarget;
-    if(!form.reportValidity()||form.querySelector('[type=submit]').disabled)return;
-    const button=form.querySelector('button[type="submit"]');
-    const note=document.getElementById('formNote');
-    if(button){button.disabled=true;button.style.opacity='.6'}
-    if(note){note.style.color='';note.textContent='Envoi de votre demande en cours…'}
-    const data=Object.fromEntries(new FormData(form));
-    const fallback=document.getElementById('emailFallback');
-    if(fallback)fallback.hidden=true;
-    try{
-      const response=await fetch(form.action,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(22000):undefined});
-      const result=await response.json();
-      if(!response.ok||result.success!==true)throw Error('Échec de transmission');
-      if(note){note.textContent='Votre demande a été transmise au service de messagerie. Merci !';note.style.color='#165b47'}
-      form.reset();
-    }catch{
-      if(note){note.textContent='Envoi non confirmé. Ouvrez le courriel prérempli ci-dessous puis appuyez sur Envoyer, ou écrivez à elosiastudio@gmail.com.';note.style.color='#8d2b24'}
-      if(fallback){const body=[['Nom',data.nom],['E-mail',data.email],['Téléphone',data.telephone],['Entreprise',data.etablissement],['Prestation',data.offre],['Projet',data.message]].filter(x=>x[1]).map(x=>x.join(' : ')).join('\n\n');fallback.href='mailto:elosiastudio@gmail.com?subject='+encodeURIComponent('Demande de devis Studio Elosia')+'&body='+encodeURIComponent(body);fallback.hidden=false}
-    }finally{
-      if(button){button.disabled=false;button.style.opacity=''}
-      if(requestDialog.open)(fallback&&!fallback.hidden?fallback:note)?.scrollIntoView({block:'nearest'});
-    }
+if (contactForm) {
+  const panel = document.getElementById('mailDraft');
+  const clearDraft = () => {
+    panel.hidden = true;
+    document.getElementById('draftText').value = '';
+    document.getElementById('emailFallback').href = 'mailto:elosiastudio@gmail.com';
+  };
+  contactForm.addEventListener('input', clearDraft);
+  requestDialog.addEventListener('close', clearDraft);
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    const offer = contactForm.elements.offre.value;
+    const body = 'Bonjour Studio Elosia,\r\n\r\n' + contactForm.elements.message.value.trim() + '\r\n\r\nPrestation : ' + offer;
+    document.getElementById('draftText').value = body;
+    document.getElementById('emailFallback').href = 'mailto:elosiastudio@gmail.com?subject=' +
+      encodeURIComponent('Demande de devis — ' + offer) + '&body=' + encodeURIComponent(body);
+    panel.hidden = false;
+    document.getElementById('draftReady').focus();
   });
 }
-
 
 if (location.pathname === '/' || location.pathname === '/index.html') {
   const followSectionLink = () => {
