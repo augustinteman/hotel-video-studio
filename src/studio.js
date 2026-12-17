@@ -1,3 +1,5 @@
+import './atelier.js';
+
 
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=window.matchMedia('(pointer: fine)').matches;
