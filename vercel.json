@@ -19,27 +19,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/univers",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/univers.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/methode",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/methode.html",
-      "destination": "/",
-      "permanent": true
-    }
   ]
 }

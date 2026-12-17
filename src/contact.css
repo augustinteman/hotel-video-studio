@@ -14,8 +14,3 @@ html:has(#requestDialog[open]){overflow:hidden}
 @media(max-width:560px){#requestDialog form{grid-template-columns:1fr}}
 #requestDialog .email-fallback:not([hidden]){display:block;text-align:center;padding:12px;background:#1a3148;color:white;border-radius:20px;font-weight:600}
 #requestDialog .form-note:not(:empty){font-size:14px;line-height:1.45}
-
-#requestDialog .contact-direct{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-#requestDialog .contact-direct a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-
-#requestDialog .dismiss{min-height:44px;min-width:44px}#requestDialog .micro{font-size:.8rem}#requestDialog .form-head h3{font-family:var(--serif)}
