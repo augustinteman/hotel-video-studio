@@ -1,6 +1,6 @@
 
 @import "@fontsource/inter/latin-400.css";
-@font-face { font-family: "Cal Sans"; src: url("https://fonts.gstatic.com/s/calsans/v2/fdN99sWUv3gWqXxqqSBevloE4LZx.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@import "@fontsource/cal-sans/latin-400.css";
 *{box-sizing:border-box}
 :root{--purple:#5f3985;--paper:#efefef;--cal:"Cal Sans",Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:32px}
 body{margin:0;background:#ddd;color:#131313;font:400 16px/1.45 Inter,Arial,sans-serif}
@@ -149,3 +149,26 @@ body:has(#viewer:not([hidden])) footer{display:none}
 .collection .gallery a:hover img{transform:translateY(-5px)}
 .collection .gallery a:hover strong{color:var(--purple)}
 @media(max-width:740px){.collection .gallery{grid-template-columns:1fr;gap:32px}}
+#opening{display:none;pointer-events:none}
+.opening #opening{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--paper);font:clamp(35px,5vw,82px)/1.14 var(--cal);letter-spacing:-.04em}
+#opening img{width:clamp(76px,8vw,118px);border-radius:50%}
+.debut .index .intro :is(.sub,.cta),.debut .index :is(.logos,.notch,header),.debut .line img{animation-delay:1.28s}
+.props{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.prop{position:absolute;filter:drop-shadow(0 10px 8px #2b133129);rotate:var(--angle);animation:fall .85s cubic-bezier(.33,1,.68,1) var(--lag) backwards}
+.prop svg{display:block;width:100%;animation:float 5.6s ease-in-out infinite alternate;animation-delay:var(--lag)}
+.camera{width:min(9vw,146px);left:6%;top:20%;--angle:-15deg;--lag:.2s}
+.computer{width:min(11vw,168px);right:7%;top:56%;--angle:12deg;--lag:.38s}
+.clap{width:min(7vw,107px);right:6%;top:18%;--angle:14deg;--lag:.56s}
+.cube{width:min(5.5vw,84px);left:12%;top:60%;--angle:-12deg;--lag:.74s}
+.debut .prop{animation-delay:calc(1.12s + var(--lag))}
+@keyframes fall{from{transform:translateY(-120vh) rotate(-17deg)}76%{transform:translateY(7px) rotate(4deg)}to{transform:none}}
+@keyframes float{to{transform:translateY(-9px) rotate(5deg)}}
+.cutText{position:relative;display:inline-block}
+.band{position:absolute;overflow:hidden;top:0;height:100%;pointer-events:none}
+.band>span{display:block;position:absolute;top:0;height:100%}
+@media(min-width:741px) and (max-height:810px){.camera,.clap{top:22%;width:6.4vw}.computer,.cube{top:64%}}
+@media(max-width:740px){
+ .camera{width:17vw;top:16%;left:7%}.clap{width:13vw;top:15%;right:8%}
+ .computer{width:19vw;top:auto;bottom:13%;right:7%}.cube{width:11vw;top:auto;bottom:14%;left:10%}
+ .index .hero{min-height:max(710px,96svh)}.index .intro{padding:104px 10px 115px}
+}
