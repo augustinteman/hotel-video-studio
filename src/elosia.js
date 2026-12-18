@@ -47,7 +47,7 @@ if(opening){
  const b=$('.brand img').getBoundingClientRect()
  const dx=b.left+b.width/2-innerWidth/2,dy=b.top+b.height/2-(innerHeight/2-(word.offsetHeight+18)/2)
  logo.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+b.width/logo.offsetWidth+')'}],{delay:820,duration:670,fill:'forwards',easing:'cubic-bezier(.65,0,.35,1)'})
- overlay.animate([{backgroundColor:'#efefef'},{backgroundColor:'transparent'}],{delay:980,duration:380,fill:'forwards'} )
+ overlay.animate([{backgroundColor:'#081425'},{backgroundColor:'transparent'}],{delay:980,duration:380,fill:'forwards'} )
  setTimeout(finish,1520)
  addEventListener('pointerdown',finish,{once:true})
  addEventListener('keydown',finish,{once:true})
@@ -85,7 +85,7 @@ if(!rm){
  function update(){
   pending=false
   if(big){const y=big.getBoundingClientRect().top,amount=(innerHeight*1.10-y)/(innerHeight*.36+big.offsetHeight*.45)
-  spans.forEach((s,i)=>s.style.color='rgba(12,12,12,'+Math.max(.19,Math.min(1,(amount-i/spans.length)*6))+')')
+  spans.forEach((s,i)=>s.style.color='rgba(241,244,249,'+Math.max(.19,Math.min(1,(amount-i/spans.length)*6))+')')
   }
   if(!$('.panel'))return
   const pos=$('.panel').getBoundingClientRect().top
