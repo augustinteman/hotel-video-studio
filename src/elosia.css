@@ -1,0 +1,89 @@
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-500.css";
+@import "@fontsource/newsreader/latin-400.css";
+@import "@fontsource/newsreader/latin-400-italic.css";
+:root{--accent:#ffb096;--filament-rgb:249,150,119;--spark-rgb:255,229,193;--serif:Newsreader,Georgia,serif;--line:#c6d9e33b}
+*{box-sizing:border-box}
+body{margin:0;color:#fff9ef;background:radial-gradient(ellipse at 74% 40%,#385c73 0,transparent 58%),linear-gradient(130deg,#142c40,#243e54);font:400 16px/1.55 'DM Sans',Arial,sans-serif;display:flex;flex-direction:column;min-height:100svh}
+button,a{font:inherit;color:inherit;text-decoration:none;background:none;border:none;padding:0;cursor:pointer}
+header,main,footer{width:min(88%,1500px);margin:auto}
+header,nav,.brand,footer,.actions,figcaption,.cta,#viewer div{display:flex;align-items:center}
+header,footer{font-size:15px;gap:26px}
+header{padding:24px 0;border-bottom:1px solid var(--line);justify-content:space-between;position:relative;z-index:3}
+.brand{font:30px/1 var(--serif);letter-spacing:-.05em;gap:11px;padding-top:5px}
+.brand img{width:44px;border-radius:50%;margin-top:-5px;transition:rotate .45s}
+.brand:hover img{rotate:-16deg}
+nav{gap:clamp(22px,3vw,60px)}
+nav a,footer a,address a,.actions a{transition:color .25s}
+nav a:hover,nav [aria-current],footer a:hover,address a:hover,.actions a:not(.cta):hover{color:var(--accent)}
+nav a:last-child{padding:9px 22px;border:1px solid #fff8;border-radius:32px}
+#menu{display:none}
+main{padding:clamp(44px,6vh,100px) 0}
+.index main,.services main,.faq main,.studio main,.contact main{display:grid;grid-template-columns:46% 50%;justify-content:space-between;align-items:center}
+.index main{grid-template-columns:52% 48%;padding:36px 0}
+h1,p,figure{margin:0}
+.label,figcaption{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.label{margin-bottom:28px;color:var(--accent)}
+.label:before{content:'';display:inline-block;width:38px;vertical-align:middle;border-bottom:1px solid;margin-right:14px}
+h1{font:400 clamp(50px,6.1vw,104px)/1 var(--serif);letter-spacing:-.055em}
+.index h1{font-size:min(7vw,119px);line-height:.98}
+em{color:var(--accent)}
+.intro{max-width:43ch;font-size:clamp(16px,1.22vw,21px);color:#e2ebf0;margin-top:20px;text-wrap:pretty}
+.actions{gap:26px;flex-wrap:wrap;margin-top:32px;font-size:15px}
+.cta{display:inline-flex;gap:24px;margin-top:32px;background:var(--accent);color:#132839;font:500 15px 'DM Sans',sans-serif;border-radius:40px;padding:15px 23px;transition:background .3s,transform .3s}
+.actions .cta{margin:0}.cta:hover{background:#ffcfb9;transform:translateY(-3px)}
+#tideStage{aspect-ratio:1.13;width:112%;margin-left:-7%;position:relative}
+canvas{width:100%;height:100%;position:absolute}
+figcaption{justify-content:center;gap:16px;font-size:10px}
+#motionToggle{border:1px solid #fff7;border-radius:50%;width:36px;height:36px}
+footer{margin-bottom:0;border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:#cfdee8}
+footer span{margin-right:auto}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:38px}
+.gallery a{font-size:15px;color:#e0eaf0}
+.gallery img,.portrait{display:block;width:100%;object-fit:cover;border-radius:12px}
+.gallery img{aspect-ratio:1.43;transition:transform .5s}
+.gallery strong{display:block;margin:24px 0 6px;font:400 clamp(32px,3vw,58px) var(--serif);letter-spacing:-.04em;color:#fff9ef}
+.gallery span{float:right;font:24px Arial;transition:transform .3s}
+.gallery a:hover img{transform:translateY(-6px)}.gallery a:hover span{transform:translateX(6px);color:var(--accent)}
+#viewer{position:fixed;inset:0;z-index:6;background:#142b40}
+#viewer div{height:56px;padding:0 4vw;font-size:14px;justify-content:space-between}
+iframe{display:block;width:100%;height:calc(100% - 56px);border:0;background:#eee}
+body:has(#viewer:not([hidden])){overflow:hidden}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:18px;align-items:center;cursor:pointer;list-style:none;padding:20px 0;font-size:clamp(17px,1.35vw,23px)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font:26px Arial;transition:rotate .3s}
+details[open] summary:after{rotate:45deg}
+details p{max-width:52ch;margin-bottom:22px;color:#d9e5ee}
+.services summary{font:400 clamp(28px,2.4vw,48px) var(--serif)}
+.portrait{aspect-ratio:1.15}
+address,form,label{display:grid;gap:12px;font-style:normal}
+address{margin-top:32px;font-size:19px}
+form{gap:20px}label,small{color:#e0eaf0}
+input,textarea{width:100%;font:inherit;background:#152b4045;color:white;border:1px solid #c6d9e35c;padding:12px;border-radius:8px;resize:vertical}
+form .actions{margin:0}small a,#copy{text-decoration:underline}
+@keyframes rise{from{opacity:0;filter:blur(9px);transform:translateY(14px)}}
+@media(prefers-reduced-motion:no-preference){
+main:not(:has(#viewer:not([hidden])))>div,figure,.portrait,form,.gallery a,details[open] p{animation:rise .65s backwards}
+.gallery a:nth-child(2){animation-delay:.12s}.gallery a:nth-child(3){animation-delay:.24s}
+}
+@media(max-width:950px){
+header,main,footer{width:91%}.actions{gap:16px;font-size:14px}.cta{font-size:14px;padding:14px 18px;gap:14px}
+}
+@media(max-width:800px){
+header,main,footer{width:88%}header{padding:17px 0}
+.brand{font-size:25px}.brand img{width:36px}
+#menu{display:block;padding:9px 0}
+nav{display:none}nav.open{display:grid;gap:0;position:absolute;top:100%;width:100%;background:#172e43;border-radius:10px;padding:12px 24px;box-shadow:0 14px 38px #0003}
+nav a,nav a:last-child{padding:14px 0;border:none}
+body main,body.index main,body.services main,body.studio main,body.contact main,body.faq main,.gallery{display:grid;grid-template-columns:100%;gap:36px}
+body.index main{gap:6px;padding:44px 0 28px}
+h1{font-size:min(13vw,78px)}.index h1{font-size:min(13vw,82px)}
+.label{font-size:10px;margin-bottom:22px}
+.intro{margin-top:15px}.actions{margin-top:24px;gap:15px;font-size:13px}.cta{font-size:13px;gap:10px;padding:14px}
+#tideStage{width:min(98%,430px);margin:auto;aspect-ratio:1.32}
+.gallery{margin-top:0}.gallery strong{margin:15px 0 4px}
+.creations main{gap:12px}.creations h1{margin-bottom:20px}
+footer{font-size:12px;gap:12px;flex-wrap:wrap}footer span{width:100%}
+#viewer div{font-size:12px}
+}
