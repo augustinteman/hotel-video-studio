@@ -50,7 +50,7 @@ const base=[
  {key:'description',label:'Décrivez votre idée et ce que vous souhaitez obtenir',required:true,placeholder:'Quel est votre besoin ? Qu’aimeriez-vous que le résultat change pour vous ?',max:2500,area:true,full:true}
 ];
 const constraints=[
- {key:'stage',label:'Où en êtes-vous ?',options:['Simple idée','Projet en préparation','Projet déjà lancé / amélioration','Cahier des charges disponible','À définir']},
+ {key:'stage',label:'Où en êtes-vous ?',options:['Idée à préciser','Projet en préparation','Projet déjà lancé / amélioration','Cahier des charges disponible','À définir']},
  {key:'assets',label:'Ce dont vous disposez déjà',options:['Logo / charte graphique','Textes, photos ou vidéos','Plans / fichiers 3D','Site ou application existants','Plusieurs éléments','Rien pour le moment']},
  {key:'budget',label:'Budget indicatif',options:['Moins de 500 €','500 – 1 500 €','1 500 – 3 000 €','3 000 – 6 000 €','Plus de 6 000 €','À définir avec le studio']},
  {key:'timeline',label:'Quand souhaitez-vous lancer le projet ?',options:['Dès que possible','Dans le mois','Dans 1 à 3 mois','Dans 3 mois ou plus','Échéance flexible / à définir']},
@@ -115,8 +115,8 @@ function render(focus=true){
  clearValidation();note.hidden=true;note.textContent='';fallback.hidden=true;fallback.removeAttribute('href');
  document.getElementById('copyFallback')?.remove();
  content.replaceChildren();actions.hidden=false;
- document.getElementById('stepName').textContent=names[step];
- document.getElementById('stepCount').textContent='Étape '+(step+1)+' sur '+names.length;
+ document.getElementById('stepName').textContent='';
+ document.getElementById('stepCount').textContent='';
  const progress=document.querySelector('.progress-track');progress.setAttribute('aria-valuenow',String(step+1));progress.firstElementChild.style.width=((step+1)/names.length*100)+'%';
  previous.hidden=step===0;next.hidden=step===names.length-1;send.hidden=step!==names.length-1;
  if(step===0){
@@ -127,10 +127,10 @@ function render(focus=true){
      const text=el('span');text.append(el('b','',t.name),el('small','',t.desc));label.append(input,text);choices.append(label)
    });content.append(choices);
  }else if(step===1){
-   heading('Parlez-nous de votre activité.','Pour créer quelque chose qui vous ressemble, commençons par comprendre votre entreprise, votre public et vos ambitions.');
+   heading('Parlez-nous de votre activité.','À qui vous adressez-vous et que souhaitez-vous permettre à ces personnes de faire ?');
    grid(base);
  }else if(step===2){
-   heading('Précisons votre idée.','Quelques questions adaptées à votre projet. Répondez à ce que vous savez déjà ; le reste se précisera ensemble.');
+   heading('Précisons votre idée.','Quelques questions adaptées à votre projet. Vous pouvez laisser de côté les points encore à définir.');
    for(const t of types.filter(t=>state.types.includes(t.id))){
      const section=el('section','detail-group');section.append(el('h3','',t.name));grid(details[t.id],section,true);content.append(section);
    }
@@ -138,7 +138,7 @@ function render(focus=true){
    heading('Pensons à la réalisation.','Ces informations nous aident à vous proposer des options réalistes. Vous pouvez les laisser ouvertes si vous n’avez pas encore décidé.');
    grid(constraints);
  }else{
-   heading('Faisons connaissance.','Laissez vos coordonnées et, si vous le souhaitez, une dernière précision. Nous préparerons votre message à envoyer directement au studio.');
+   heading('Comment peut-on vous joindre ?','Laissez vos coordonnées et, si vous le souhaitez, une dernière précision. Nous préparerons votre message à envoyer directement au studio.');
    grid(contacts);addSummary();
    const privacy=el('p','privacy');privacy.append('Le questionnaire prépare votre courriel pour Studio Elosia. Les réponses ne sont pas envoyées tant que vous n’avez pas envoyé le message depuis votre messagerie. Ne partagez pas de données sensibles. ',Object.assign(el('a','','Confidentialité'),{href:'/confidentialite.html',target:'_blank',rel:'noopener'}),'.');
    content.append(privacy);
