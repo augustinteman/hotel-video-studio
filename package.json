@@ -19,7 +19,9 @@
     "@fontsource/oswald": "^5.1.0",
     "@fontsource/montserrat": "^5.1.0",
     "three": "0.160.0",
-    "@fontsource/barlow-condensed": "^5.3.1"
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.1.0",
+    "@fontsource/jost": "^5.1.0"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
