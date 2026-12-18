@@ -115,8 +115,8 @@ function render(focus=true){
  clearValidation();note.hidden=true;note.textContent='';fallback.hidden=true;fallback.removeAttribute('href');
  document.getElementById('copyFallback')?.remove();
  content.replaceChildren();actions.hidden=false;
- document.getElementById('stepName').textContent='';
- document.getElementById('stepCount').textContent='';
+ document.getElementById('stepName').textContent=names[step];
+ document.getElementById('stepCount').textContent=(step+1)+' / '+names.length;
  const progress=document.querySelector('.progress-track');progress.setAttribute('aria-valuenow',String(step+1));progress.firstElementChild.style.width=((step+1)/names.length*100)+'%';
  previous.hidden=step===0;next.hidden=step===names.length-1;send.hidden=step!==names.length-1;
  if(step===0){
