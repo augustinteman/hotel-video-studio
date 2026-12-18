@@ -90,6 +90,10 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){#card{width: min(86vw,66svh);left:6vw;top:12svh}#info{bottom:5svh}}
 @media(max-height:510px) and (orientation:landscape){#card{width:47vw;top:23vh}#info{width:40vw}#track #info h2{font-size:32px}#intro{top:49%}#intro h1{font-size:11vh}#quote{font-size:14px}.links{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+#intro:before,.copy:before,#info:before,#list:before{inset:-72% -55%;background:radial-gradient(ellipse,#060505cd,transparent 71%)}
+#list:before{inset:-30% -120%;background:radial-gradient(ellipse,#060505e6,transparent 72%)}
+#bar{pointer-events:none}#bar a,#bar nav{pointer-events:auto}
+@media(max-width:370px){#bar nav{gap:9px;font-size:12px}#bar nav:before{display:none}#bar a{font-size:16px!important}}
 </style></head>
 <body id="top">
 <header id="bar"><a href="#top"><img src="/poire.png" alt="">Studio Elosia</a><nav><button id="index">Index</button><button id="audioToggle" aria-pressed="false">Activer le son</button></nav></header>
@@ -194,8 +198,8 @@ function artwork(){
 }
 let W,H,tall,pc,tc;
 const times=[0,.12,.22,.31,.375,.44,1];
-const wide=[[-10.6,3.5,5.6,-6.9,3.2,-7.4],[-8,5.7,-2.2,-1.8,2.7,-11.2],[-3.6,5.6,3.8,.4,.4,-4.4],[.25,13.2,6.2,.1,0,-.4],[.45,4.2,5.4,0,1,-3.2],[.4,1.95,1.5,-.35,1.45,-12],[.32,1.92,1.25,-.35,1.43,-12]];
-const narrow=[[-9.2,4.4,5.6,-6.8,3.6,-8],[-7.2,4,-1.6,-2.4,2.4,-11],[-3.2,6.4,5.4,.2,.6,-3.4],[.25,15.5,8.4,.1,0,-.2],[.45,4.6,6.2,.1,1,-3],[.35,1.9,2.6,.1,1.55,-12],[.32,1.86,2.35,.1,1.55,-12]];
+const wide=[[-10.6,3.5,5.6,-6.9,3.2,-7.4],[-8,5.7,-2.2,-1.8,2.7,-11.2],[-3.6,5.6,3.8,.4,.4,-4.4],[.25,19.5,6.2,.1,0,-.4],[.45,4.2,5.4,0,1,-3.2],[.4,1.95,1.5,-.35,1.45,-12],[.32,1.92,1.25,-.35,1.43,-12]];
+const narrow=[[-9.2,4.4,5.6,-6.8,3.6,-8],[-7.2,4,-1.6,-2.4,2.4,-11],[-3.2,6.4,5.4,.2,.6,-3.4],[.25,20,8.4,.1,0,-.2],[.45,4.6,6.2,.1,1,-3],[.35,1.9,2.6,.1,1.55,-12],[.32,1.86,2.35,.1,1.55,-12]];
 function resize(){
  W=innerWidth;H=$('stage').clientHeight;tall=W<H;
  const path=tall?narrow:wide;
@@ -237,7 +241,7 @@ function init(){
  }`});
  wall=new T.InstancedMesh(geo,mat,matrices.length);matrices.forEach((m,i)=>wall.setMatrixAt(i,m));wall.frustumCulled=false;scene.add(wall);
  ground=new T.Mesh(new T.CircleGeometry(12.3,96),new T.ShaderMaterial({uniforms:{dim:{value:1},spot:{value:0}},vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform float dim;uniform float spot;
- void main(){float r=length(v)/12.3;float l=.012+.48*pow(1.-smoothstep(0.,.95,r),1.6);
+ void main(){float r=length(v)/12.3;float l= .005+.35*pow(1.-smoothstep(0.,.85,r),1.6);
  vec2 p=v-vec2(.7,spot);l*=1.-.7*exp(-dot(p,p*vec2(2.,7.)));gl_FragColor=vec4(vec3(1.,.92,.8)*l*dim*(1.-smoothstep(.88,1.,r)),1.);
  #include <colorspace_fragment>
  }`}));
@@ -259,7 +263,7 @@ function room(p,now){
  const walk=sm(.33,.433,p);
  arrow.position.set(.32-3.15*walk,1.14+.7*walk,-.1-10.85*walk);
  arrow.rotation.set(-sm(.19,.31,p)*(1-sm(.31,.38,p))*1.22,.42*Math.sin(10*p),-.17+.3*walk);
- arrow.scale.setScalar(1-.55*walk);arrow.visible=p>.13&&p<.423;
+ arrow.scale.setScalar(1+.45*Math.sin(Math.PI*sm(.22,.38,p))-.55*walk);arrow.visible=p>.13&&p<.423;
  ground.material.uniforms.spot.value=walk*10;ground.material.uniforms.dim.value=1-.6*dark;
  wall.material.uniforms.fade.value=reduce.matches?1:sm(0,700,now-loadedAt);wall.material.uniforms.dim.value=1-dark*.54;
  renderer.render(scene,camera)
@@ -295,7 +299,7 @@ function wipe(now){
 }
 function show(){
  const [name,cat,,desc,...items]=works[current];$('sheetTitle').textContent=name;
- sheet.querySelector('small').textContent=cat+' · Concept '+num(current);sheet.querySelector('p').textContent=desc;
+ sheet.querySelector('.micro').textContent=cat+' · Concept '+num(current);sheet.querySelector('p').textContent=desc;
  sheet.querySelector('ul').innerHTML=items.map(s=>'<li>'+s.replace('|','<span>')+'</span></li>').join('');
  const img=design(surface(1440,900),current,layouts[current]);sheet.querySelector('figure').replaceChildren(img);sheet.showModal();sheet.scrollTop=0;
  if(!reduce.matches){sheet.animate([{opacity:0},{opacity:1}],450);img.animate([{scale:1.06},{scale:1}],1400)}
