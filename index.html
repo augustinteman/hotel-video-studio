@@ -1,71 +1,57 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-elosia-theme="riviera" style="background-color:#26384C">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Elosia — Création de sites web, films et 3D dans les Ardennes</title>
-<meta name="description" content="Studio Elosia crée des sites sur mesure, des films publicitaires et des expériences 3D à Nouzonville. Essayez nos créations et parlez-nous de votre projet.">
-<meta name="theme-color" content="#081729">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26384C">
+  <meta name="description" content="Studio Elosia crée vos sites web, expériences numériques, modèles 3D et films sur mesure. Imaginez votre projet et parlons-en.">
+  <title>Studio Elosia — L’art de donner vie à votre imaginaire.</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/poire.png">
+  <link rel="apple-touch-icon" href="/poire.png">
+  <link rel="stylesheet" href="/src/fonts-main.css">
+  <link rel="stylesheet" href="/src/landing.css">
 <link rel="canonical" href="https://www.elosiastudio.com/">
-<link rel="icon" href="/poire.png"><link rel="apple-touch-icon" href="/poire.png">
-<link rel="preload" href="/poire-encre.svg" as="image">
-<link rel="stylesheet" href="/src/atelier.css">
+  <style>
+    .brand{display:inline-flex;align-items:center}
+    .brand img{border-radius:50%;margin-right:10px}
+    #erase{margin-top:16px;text-decoration:underline}
+    @media(max-width:440px){.brand{font-size:12px;letter-spacing:.06em}.brand img{width:28px;height:28px;margin-right:6px}.header-contact{gap:6px;padding:8px 10px}}
+    @media(max-width:360px){.masthead{padding-inline:12px;gap:6px}.header-contact span{display:none}}
+  </style>
 </head>
 <body id="top">
-<div class="cover">
-<header class="mast wrap">
-<a class="brand" href="#top"><img src="/poire.png" alt="">Studio Elosia</a>
-<nav id="links"><a href="#creation">Créations</a><a href="#metiers">Services</a><a href="#studio">Le studio</a><a class="mobile" href="#contact">Devis</a></nav>
-<a href="#contact" class="outline">Demander un devis <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
-<button id="menu" aria-controls="links" aria-expanded="false">Menu</button>
-</header>
-<main class="hero wrap">
-<div class="copy">
-<p class="label">Studio de création digitale</p>
-<h1>L’art de donner<br>vie à votre<br><em>imaginaire.</em></h1>
-<p class="intro">Sites web sur mesure, films publicitaires et animations 3D pour présenter votre savoir-faire et vos produits.</p>
-<div class="actions"><a class="cta" href="#contact">Parler de mon projet <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a><a href="#creation">Voir nos créations <span>↓</span></a></div>
-</div>
-<div class="art">
-<svg viewBox="0 0 600 600" aria-hidden="true">
-<defs><path id="star" d="M0 -21 Q1 -1 15 0 Q1 1 0 21 Q-1 1 -15 0 Q-1 -1 0 -21"/></defs>
-<g fill="none" stroke="currentColor" stroke-width=".8">
-<circle cx="300" cy="300" r="248" opacity=".34"/>
-<circle cx="300" cy="300" r="261" stroke-dasharray="1 7" opacity=".55"/>
-<ellipse cx="300" cy="300" rx="320" ry="104" transform="rotate(-32 300 300)" opacity=".55"/>
-</g>
-<g fill="currentColor"><use href="#star" x="125" y="125"/><use href="#star" x="487" y="463"/><use href="#star" transform="translate(464 478) scale(.5)"/><circle cx="52" cy="300" r="4"/><circle cx="548" cy="300" r="4"/></g>
-</svg>
-<img src="/poire-encre.svg" alt="La poire gravée, emblème de Studio Elosia" fetchpriority="high">
-</div>
-</main>
-<div class="base wrap"><span>Nouzonville · Ardennes, France</span>
-<div class="inks" role="group" aria-label="Changer les couleurs du site"><span id="tone" aria-live="polite">Bleu nuit</span>
-<button aria-label="Bleu nuit" aria-pressed="true"></button><button aria-label="Porcelaine" aria-pressed="false"></button><button aria-label="Terre cuite" aria-pressed="false"></button></div></div>
-</div>
-<section class="wrap block" id="creation">
-<p class="label">Créations interactives</p>
-<div class="lead"><h2>À vous de <em>jouer.</em></h2><p>Ouvrez une des trois maquettes du studio. Faites défiler, touchez, explorez chaque univers à votre rythme.</p></div>
-<div class="gallery">
-<a href="/experiences/mineral.html"><figure><img loading="lazy" src="/mineral.webp" alt="Bouteilles de limonade Bulle sur fond pêche"></figure><h3>Minéral <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></h3>Présentation de produit en 3D</a>
-<a href="/experiences/solaire.html"><figure><img loading="lazy" src="/solaire.webp" alt="Collage de peinture classique et de nuages"></figure><h3>Solaire <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></h3>Récit animé au défilement</a>
-<a href="/experiences/nocturne.html"><figure><img loading="lazy" src="/nocturne.webp" alt="Page d’accueil de Tidewell"></figure><h3>Nocturne <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></h3>Site vitrine en mouvement</a>
-</div></section>
-<section class="wrap block split" id="metiers"><div><p class="label">Nos services</p><h2>Que souhaitez-vous<br><em>créer ?</em></h2></div>
-<div>
-<details open><summary>Un site web</summary><p>Un hôtel veut recevoir plus de réservations directes. Un artisan veut montrer ses chantiers. On part de ce que vos visiteurs doivent pouvoir faire, puis on dessine et développe chaque écran, du mobile à l’ordinateur.</p><p>Sites vitrines, boutiques en ligne, refontes et maintenance.</p></details>
-<details><summary>Un film publicitaire</summary><p>Un geste en atelier, l’ambiance d’une salle avant le service, un produit en action. Nous préparons le scénario, le tournage et le montage, puis adaptons le film à votre site et aux formats des réseaux sociaux.</p></details>
-<details><summary>Une expérience 3D</summary><p>Vos clients peuvent faire tourner un produit, changer sa finition ou tester un mécanisme depuis leur navigateur. Nous modélisons l’objet à partir de vos références et intégrons la démonstration à votre site.</p></details>
-<details><summary>Une identité visuelle</summary><p>Logo, couleurs, typographies, photographies. Nous composons une identité que vous pourrez reprendre sur votre site, vos publications et vos supports imprimés.</p></details>
-<details><summary>Une application sur mesure</summary><p>Gérer des réservations, suivre des commandes ou partager des documents avec vos clients. Nous construisons un prototype autour de vos usages quotidiens avant de développer l’outil.</p></details>
-</div></section>
-<section class="wrap block split" id="studio"><div><p class="label">Le studio</p><h2>Depuis les<br><em>Ardennes.</em></h2></div>
-<div><p>Studio Elosia est un studio indépendant installé à Nouzonville. Vous échangez directement avec les personnes qui conçoivent votre projet.</p><p>Lors du premier échange, on regarde ensemble ce que vos clients cherchent et ce que vous avez déjà. Vous recevez ensuite un devis qui précise les livrables et le calendrier. Pour un site, vous pourrez tester la maquette sur votre téléphone avant le développement.</p></div></section>
-<footer><div class="wrap"><p class="label">Contact</p><div class="lead"><h2>Parlons de <em>votre projet.</em></h2><a href="#contact" class="cta">Demander un devis <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></div>
-<address><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><a href="tel:+33782745768">07 82 74 57 68</a></address>
-<div class="end"><a href="#top">Studio Elosia ↑</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité et cookies</a></div></div></footer>
-<dialog id="viewer"><div><strong></strong><button>Fermer ×</button></div><iframe title="Maquette interactive"></iframe></dialog>
-<dialog id="requestDialog" aria-labelledby="requestTitle">
+  <main class="landing">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Studio Elosia, accueil"><img src="/poire.png" alt="" width="34" height="34">STUDIO ELOSIA<span>.</span></a>
+      <a class="header-contact" href="#contact" aria-haspopup="dialog" aria-controls="requestDialog">Nous contacter <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+    </header>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Studio de création numérique</p>
+        <h1 id="headline">L’art de donner vie<br><em>à votre imaginaire.</em></h1>
+        <p class="lead">Du site web à la 3D, de l’image au film. Nous transformons vos idées en créations numériques sur mesure, pensées pour votre entreprise.</p>
+        <a class="primary" href="#contact" aria-haspopup="dialog" aria-controls="requestDialog">Imaginer mon projet <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <p class="hero-note">Quelques questions pour comprendre votre projet. Une proposition personnalisée, sans engagement.</p>
+      </div>
+      <figure class="hero-art" id="tideStage">
+        <div class="tide-aura" aria-hidden="true"></div>
+        <canvas id="tideCanvas" aria-hidden="true"></canvas>
+        <figcaption>La matière en mouvement<span aria-hidden="true"></span></figcaption>
+        <button id="motionToggle" class="motion-control" type="button" aria-label="Mettre l’animation en pause" aria-pressed="false" title="Mettre l’animation en pause">Ⅱ</button>
+      </figure>
+    </section>
+    <div class="hero-bottom">
+      <p>Votre idée. <em>À notre portée.</em></p>
+      <div class="disciplines" aria-label="Domaines de création">Web <span></span> Applications <span></span> 3D <span></span> Film &amp; vidéo <span></span> Design</div>
+    </div>
+  </main>
+  <footer class="footer">
+    <span>© 2026 Studio Elosia</span>
+    <a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a>
+    <div><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></div>
+  </footer>
+
+  <dialog id="requestDialog" aria-labelledby="requestTitle">
     <div class="dialog-shell">
       <header class="dialog-header">
         <span class="dialog-brand">Studio Elosia</span>
@@ -87,4 +73,7 @@
         <noscript><p>Le questionnaire nécessite JavaScript. <a href="mailto:elosiastudio@gmail.com">Écrivez-nous directement</a>.</p></noscript>
       <button id="erase" type="button">Effacer mes réponses</button></form>
     </div>
-</dialog><script type="module" src="/src/atelier.js"></script></body></html>
+</dialog>
+  <script type="module" src="/src/main.tsx"></script>
+  <script type="module" src="/src/project.js"></script>
+</body></html>
