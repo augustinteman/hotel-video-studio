@@ -1,0 +1,50 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ambre — Verre soufflé</title>
+<style>
+@import "@fontsource/newsreader/latin-400.css";
+@import "@fontsource/newsreader/latin-400-italic.css";
+*{box-sizing:border-box}body{margin:0;color:#522404;background:#edd1a8;font:15px/1.5 Arial,sans-serif}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 5vw;isolation:isolate;overflow:hidden}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2}
+main:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f7dfbfc9,transparent 58%);z-index:-1}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.16em}
+h1{font:400 12vw/.95 Newsreader,serif;letter-spacing:-.07em;margin:0}
+section{width:37%;padding:5vh 0}p{max-width:32ch;margin:1.3em 0 2em}
+button{color:inherit;background:#fbe7c875;border:1px solid;border-radius:100px;padding:13px 22px;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#522404;color:#fff4e3}
+#glass{position:absolute;left:71%;top:48%;translate:-50% -50%;width:clamp(170px,22vw,350px);aspect-ratio:1;border:2px solid #fff9;border-radius:50%;box-shadow:0 12px 45px #55230155,inset 0 0 25px #fff5;background:url(/maison/cover.svg) no-repeat;pointer-events:none}
+.active{touch-action:none;cursor:crosshair}
+@media(max-width:740px) and (orientation:portrait){
+main{padding:4vh 6vw;justify-content:flex-end;gap:5vh}img{height:61%;object-position:83% center}
+main:before{background:linear-gradient(transparent 39%,#edd1a8 61%)}header{position:absolute;top:24px;left:6vw;right:6vw;color:white;text-shadow:0 1px 5px #421900}
+section{width:100%;padding:0;margin-top:45svh}h1{font-size:21vw}p{margin:8px 0 16px}footer{font-size:9px}
+}
+</style></head><body><main>
+<img src="/maison/cover.svg" alt="Sculpture de poire en verre ambré, éclairée par le soleil">
+<header><span>Atelier Ambre</span><span>Collection 01</span></header>
+<section><h1>La <i>Poire</i></h1><p>Une feuille d’or, une tige fine et un cœur de verre. Suivez la lumière dans les courbes du fruit.</p><button aria-pressed="false">Activer la loupe ＋</button></section>
+<footer><span>Verre soufflé</span><span>Étude de lumière · 01</span></footer>
+<div id="glass" hidden></div></main>
+<script>
+const main=document.querySelector('main'),photo=document.querySelector('img'),lens=document.querySelector('#glass'),button=document.querySelector('button')
+function move(x,y){
+ const w=photo.clientWidth,h=photo.clientHeight,scale=Math.max(w/1536,h/1024)
+ const left=(w-1536*scale)*parseFloat(getComputedStyle(photo).objectPosition)/100,top=(h-1024*scale)/2
+ const r=lens.offsetWidth/2
+ lens.style.left=x+'px';lens.style.top=y+'px'
+ lens.style.backgroundSize=3072*scale+'px '+2048*scale+'px'
+ lens.style.backgroundPosition=(r-2*(x-left))+'px '+(r-2*(y-top))+'px'
+}
+function center(){move(photo.clientWidth*.68,photo.clientHeight*.46)}
+button.onclick=()=>{
+ lens.hidden=!lens.hidden;main.classList.toggle('active',!lens.hidden)
+ button.setAttribute('aria-pressed',!lens.hidden)
+ button.textContent=lens.hidden?'Activer la loupe ＋':'Fermer la loupe −'
+ if(!lens.hidden)center()
+}
+main.onpointermove=e=>{
+ if(lens.hidden||e.target===button)return
+ const b=photo.getBoundingClientRect()
+ if(e.clientY<=b.bottom)move(e.clientX-b.left,e.clientY-b.top)
+}
+addEventListener('resize',center)
+</script></body></html>

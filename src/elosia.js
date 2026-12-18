@@ -59,7 +59,7 @@ if(service)$('#service a').onclick=()=>service.close()
 if(location.pathname==='/'&&location.hash==='#contact')location.replace('/contact.html')
 const frame=$('iframe')
 const demo=new URLSearchParams(location.search).get('demo')
-if(frame&&['mineral','altitude','nocturne'].includes(demo)){
+if(frame&&['ambre','ligne','altitude','nocturne'].includes(demo)){
  $('#viewer').hidden=false
  $('header').inert=true
  $('.gallery').inert=true

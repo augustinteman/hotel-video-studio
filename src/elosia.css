@@ -144,3 +144,8 @@ body:has(#viewer:not([hidden])) footer{display:none}
 @media(max-width:740px){.line img{display:inline-block;width:1em;height:.8em;margin:0 .12em;vertical-align:middle}.line .purple,.line .grey{display:inline}.line{display:block}.line:first-child .purple{display:inline}.line:last-child{margin-top:4px}h1:has(.line){font-size:min(10.3vw,60px)}.line:first-child img{margin-left:0}.line:last-child>span:last-child{display:block}#viewer div{font-size:12px}.collection{padding:42px 6vw}.gallery{margin-top:32px}}
 @media(max-width:740px){h1:has(.line){font-size:min(9.7vw,60px)}.line .grey{white-space:nowrap}.line:last-child img{margin-left:.22em}.line:first-child img{margin-right:.22em}}
 @media(max-width:360px){header .brand{font-size:15px}header .brand img{width:29px}header .pill{padding:9px 10px}}
+.collection .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 30px;max-width:1060px}
+.collection .gallery img{display:block;aspect-ratio:1.75;max-height:none}
+.collection .gallery a:hover img{transform:translateY(-5px)}
+.collection .gallery a:hover strong{color:var(--purple)}
+@media(max-width:740px){.collection .gallery{grid-template-columns:1fr;gap:32px}}

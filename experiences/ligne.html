@@ -1,0 +1,45 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ligne — Atelier d’architecture</title><style>
+@import "@fontsource/dm-sans/latin-400.css";
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#23271f;font:16px/1.4 'DM Sans',Arial,sans-serif}
+main{margin:0 auto;width:91%;padding:4vh 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{padding-bottom:18px;border-bottom:1px solid}
+b{font:700 clamp(38px,5vw,84px)/1 Arial;letter-spacing:-.085em}
+button{background:none;color:inherit;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:9px 0;font:inherit}
+button[aria-pressed=true]{border-bottom-color:currentColor}
+article{display:grid;grid-template-columns:31% 65%;justify-content:space-between;margin:4vh 0}
+section{display:flex;flex-direction:column;justify-content:space-between}
+h1{font:400 5vw/1 'DM Sans';letter-spacing:-.065em;margin:24px 0}
+p{max-width:32ch}
+figure{margin:0;position:relative;overflow:hidden;min-height:56vh;touch-action:pan-y}
+img{width:100%;height:100%;position:absolute;object-fit:cover;opacity:0;transform:scale(1.09);transition:opacity .65s,transform 1.1s}
+.active{opacity:1;transform:none}
+footer{border-top:1px solid;padding-top:12px}
+footer button{font-size:20px}
+@media(max-width:760px){header{flex-wrap:wrap;gap:14px}nav{width:100%;font-size:14px;gap:9px}article{display:flex;flex-direction:column;gap:12px;margin:20px 0}figure{order:-1;min-height:36svh}h1{font-size:10vw;margin:14px 0}p{margin:10px 0}main{padding:18px 0}footer button{font-size:16px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style></head><body><main>
+<header><b>ligne.</b><nav><button>Cour d’été</button><button>Maison sous les pins</button></nav></header>
+<article><section aria-live="polite"><small>ATELIER D’ARCHITECTURE</small><h1></h1><div><small id="material"></small><p></p></div></section>
+<figure><img src="/maison/object.svg" alt="Arche et escalier en terre cuite"><img src="/maison-sous-les-pins.svg" alt="Maison de bois au milieu des pins"></figure></article>
+<footer><span id="counter"></span><button>Projet suivant →</button></footer></main>
+<script>
+const titles=document.querySelectorAll('nav button'),photos=document.querySelectorAll('img')
+let current=0
+function show(i){
+ current=i
+ titles.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);photos[j].classList.toggle('active',i===j)})
+ document.querySelector('h1').textContent=titles[i].textContent
+ document.querySelector('#material').textContent=i?'BOIS / VERRE':'TERRE / CHAUX'
+ document.querySelector('p').textContent=i?'Les pièces s’ouvrent sur la forêt. Le toit se prolonge au-dessus de la terrasse pour abriter les repas dehors.':'Un escalier traverse la cour. À mesure que le soleil tourne, les arches dessinent de nouvelles ombres sur les murs.'
+ document.querySelector('#counter').textContent='0'+(i+1)+' / 02'
+}
+titles.forEach((b,i)=>b.onclick=()=>show(i))
+const next=()=>show(1-current)
+document.querySelector('footer button').onclick=next
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))next()})
+let x
+document.querySelector('figure').ontouchstart=e=>x=e.touches[0].clientX
+document.querySelector('figure').ontouchend=e=>{if(Math.abs(e.changedTouches[0].clientX-x)>45)next()}
+show(0)
+</script></body></html>
