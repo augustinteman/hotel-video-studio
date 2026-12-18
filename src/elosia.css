@@ -172,3 +172,78 @@ body:has(#viewer:not([hidden])) footer{display:none}
  .computer{width:19vw;top:auto;bottom:13%;right:7%}.cube{width:11vw;top:auto;bottom:14%;left:10%}
  .index .hero{min-height:max(710px,96svh)}.index .intro{padding:104px 10px 115px}
 }
+.index{background:#e5e3e7}
+.index .hero{min-height:clamp(670px,89svh,950px)}
+.index .intro .sub{line-height:1.55;margin-bottom:32px}
+.chapter{width:min(88%,1340px);margin:auto;padding:clamp(64px,7vw,118px) 0}
+#selection{scroll-margin:0}
+.chapterHead,.chapters,.arrows,.watch,.plateLabel{display:flex;align-items:center;justify-content:space-between}
+.chapterHead{margin-bottom:36px;align-items:end;gap:22px}
+.eyeline,.reel,.plateLabel{font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.eyeline{color:#65467c;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.eyeline:before{content:'';height:7px;width:7px;background:#916bb6;border-radius:100%}
+.chapter h2,.invitation h2{font-size:clamp(44px,5.25vw,84px);line-height:1.03;letter-spacing:-.04em;text-wrap:balance}
+.more{display:inline-block;font-size:15px;border-bottom:1px solid;padding-bottom:3px;margin-bottom:5px}
+.more:hover,.needs a:hover{color:var(--purple)}
+.cinema{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;height:clamp(470px,64vh,760px);color:white;background:#242039;touch-action:pan-y}
+.slides,.slides img,.print img,.cinema:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slides{z-index:-2}
+.slides img,.print img{opacity:0;transform:scale(1.09);transition:opacity .65s,transform 1.4s cubic-bezier(.2,.7,.25,1)}
+.slides .shown,.print .shown{opacity:1;transform:none}
+.cinema:after{content:'';z-index:-1;background:linear-gradient(90deg,#0a081969,transparent 70%),linear-gradient(transparent 10%,#080518ac)}
+.filmInfo,.arrows{position:absolute;bottom:clamp(30px,4vw,70px)}
+.filmInfo{left:5%;width:70%}
+.filmInfo h3{font-size:clamp(62px,8vw,135px);line-height:1;margin:18px 0 12px;letter-spacing:-.05em}
+.filmInfo p{max-width:380px;line-height:1.55;text-wrap:pretty}
+.watch{width:fit-content;gap:22px;background:#fff;color:#161519;padding:13px 22px;border-radius:40px;margin-top:26px;font-size:14px}
+.watch span{transition:translate .3s}.watch:hover span{translate:5px}
+.arrows{right:5%;gap:10px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1px solid #fff9;font-size:22px;background:#17132940;backdrop-filter:blur(8px)}
+.arrows button:hover{background:#fff;color:#222}
+.chapters{gap:20px;margin-top:24px}
+.chapters button{position:relative;flex:1;text-align:left;border-top:1px solid #bcb8c0;padding:16px 0;font:clamp(18px,1.7vw,28px) var(--cal);color:#696470}
+.chapters small{font:12px Inter;margin-right:10px}
+.chapters button:before{position:absolute;content:'';top:-2px;height:3px;left:0;right:0;background:#6c4195;scale:0 1;transform-origin:left;transition:scale .45s}
+.chapters button[aria-pressed=true]:before{scale:1}
+.chapters button[aria-pressed=true]{color:#522f76}
+.atelier,.offers{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;border-top:1px solid #16122130}
+.workcopy{order:2}.workcopy>p:not(.eyeline){margin:22px 0 28px;color:#514e55;line-height:1.6;max-width:43ch}
+.print{position:relative;background:#faf9f7;aspect-ratio:4/5;border-radius:24px;overflow:hidden;isolation:isolate}
+.print img:first-child{object-fit:contain;padding:13%;mix-blend-mode:multiply}
+.plateLabel{position:absolute;bottom:5%;left:6%;right:6%;font-size:10px;mix-blend-mode:difference;color:#fff}
+.studies{margin-bottom:28px}
+.studies button{width:100%;text-align:left;border-top:1px solid #1515152e;padding:15px 0}
+.studies b{font:24px var(--cal);display:block}
+.studies b:after{content:'+';float:right}
+.studies button[aria-pressed=true] b:after{content:'−'}
+.studies button[aria-pressed=true]{color:var(--purple)}
+.studies span{display:none;margin-top:8px;max-width:40ch}
+.studies button[aria-pressed=true] span{display:block;animation:appear .38s}
+.offers{align-items:start}.offers .more{margin-top:32px}
+.needs details{border-top:1px solid #1c182235;padding:20px 0}
+.needs summary{cursor:pointer;list-style:none;font:clamp(22px,2vw,34px) var(--cal);letter-spacing:-.02em}
+.needs summary::-webkit-details-marker{display:none}
+.needs summary:after{content:'+';float:right;color:var(--purple)}
+.needs details[open] summary:after{content:'−'}
+.needs p{margin:18px 0;max-width:48ch;line-height:1.65;color:#504c56}
+.needs a{color:var(--purple)}
+.invitation{text-align:center;background:radial-gradient(ellipse at 50% 110%,#c9addf,transparent 72%),#f5f2f7;border-radius:30px;margin:8px;padding:clamp(55px,7vw,110px) 15px}
+.invitation img{width:74px;border-radius:50%;display:block;margin:0 auto 22px}
+.invitation p{font-size:14px;color:#58535c}
+.invitation h2{margin:20px 0 40px}
+.invitation a+a{display:block;margin:20px auto 0;width:fit-content;font-size:15px}
+@media(max-width:800px){
+ .index .hero{min-height:max(710px,96svh)}
+ .chapterHead{display:block;margin-bottom:24px}.chapterHead .more{margin:16px 0 0}
+ .cinema{height:490px;border-radius:18px}.filmInfo{width:86%;left:7%;bottom:28px}.filmInfo p{font-size:15px}.arrows{top:22px;right:6%;bottom:auto}.arrows button{width:42px;height:42px}
+ .chapters{gap:8px;margin-top:15px}.chapters small{display:none}.chapters button{font-size:clamp(14px,4vw,19px);text-align:center}
+ .atelier,.offers{grid-template-columns:100%;gap:26px}.workcopy{display:contents}.workcopy .eyeline{margin:0}.workcopy>p:not(.eyeline){margin:0}
+ .print{grid-row:4;aspect-ratio:1.22}.studies{margin:0}.workcopy .more{width:fit-content}
+ .plateLabel{font-size:8px}.needs summary{font-size:clamp(17px,5vw,25px)}
+}
+.print{touch-action:pan-y}
+.index .hero{min-height:clamp(670px,89svh,950px)}
+@media(max-width:740px){.index .hero{min-height:max(710px,96svh)}}
+@media(min-width:741px) and (max-height:810px){.index .camera{left:4%}.index .clap{right:4%}}
+footer{background-color:#0d0a11}
+@media(prefers-reduced-motion:no-preference){.print img.shown{animation:focusObject .72s ease-out}@keyframes focusObject{from{filter:blur(7px)}to{filter:blur(0)}}}

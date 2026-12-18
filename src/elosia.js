@@ -136,3 +136,65 @@ if(form){
   location.href='mailto:elosiastudio@gmail.com?subject=Projet%20Studio%20Elosia&body='+encodeURIComponent(msg)
  }
 }
+
+if($('#selection')){
+ const demos=[
+ ['Altitude','Hôtellerie','Du salon à la terrasse, visitez un chalet dans les Alpes à l’heure bleue.','Visiter le chalet'],
+ ['Ambre','Objet d’art','Approchez la loupe pour suivre les reflets dans une poire en verre soufflé.','Observer le verre'],
+ ['Ligne','Architecture','Deux maisons, deux matières. Passez de la terre cuite au bois, du soleil aux sous-bois.','Explorer les projets'],
+ ['Nocturne','Site immersif','Faites défiler les scènes de Tidewell et suivez le mouvement des marées.','Suivre les marées']
+ ]
+ const slides=all('.slides img'),tabs=all('.chapters button')
+ let selected=0
+ function select(i){
+  selected=(i+demos.length)%demos.length
+  const [name,sector,desc,action]=demos[selected]
+  tabs.forEach((b,j)=>{
+   b.setAttribute('aria-pressed',j===selected)
+   slides[j].classList.toggle('shown',j===selected)
+  })
+  $('.reel').textContent='0'+(selected+1)+' / 04 · '+sector
+  $('.filmInfo h3').textContent=name
+  $('.filmInfo p').textContent=desc
+  $('.watch').href='/creations.html?demo='+name.toLowerCase()
+  $('.watch').firstChild.textContent=action+' '
+  if(!rm)$('.filmInfo').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>select(i))
+ all('.arrows button').forEach((b,i)=>b.onclick=()=>select(selected+(i?1:-1)))
+ $('#selection').onkeydown=e=>{
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();select(selected+(e.key==='ArrowRight'?1:-1))
+   if(tabs.includes(e.target))tabs[selected].focus()
+  }
+ }
+ function swipe(el,move){
+  let x,y
+  el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
+  el.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y
+   if(Math.abs(dx)>Math.max(45,Math.abs(dy)))move(dx<0?1:-1)
+  },{passive:true})
+ }
+ swipe($('.cinema'),d=>select(selected+d))
+ const studies=all('.studies button'),images=all('.print img')
+ let study=0
+ function change(i){
+  study=(i+3)%3
+  studies.forEach((b,j)=>{
+   b.setAttribute('aria-pressed',j===study)
+   images[j].classList.toggle('shown',j===study)
+   images[j].setAttribute('aria-hidden',j!==study)
+  })
+  $('.plateLabel span').textContent='Étude 0'+(study+1)+' / 03'
+ }
+ change(0)
+ studies.forEach((b,i)=>b.onclick=()=>change(i))
+ swipe($('.print'),d=>change(study+d))
+ all('.needs details').forEach(d=>d.name='offres')
+}
+if(form){
+ const topics={site:'Je souhaite créer ou refaire mon site web.',film:'Je souhaite réaliser un film.', '3d':'Je souhaite présenter un produit en 3D.'}
+ const topic=new URLSearchParams(location.search).get('projet')
+ if(Object.hasOwn(topics,topic)&&!form.elements.projet.value)form.elements.projet.value=topics[topic]+'\n'
+}
