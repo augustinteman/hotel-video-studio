@@ -1,346 +1,221 @@
 <!doctype html>
-<html lang="fr" data-elosia-theme="riviera" style="background-color:#070606">
+<html lang="fr" data-elosia-theme="riviera" style="background-color:#ffffff">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070606">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Studio de création web en France. Conception et développement de sites vitrines, boutiques en ligne et applications sur mesure. Identité visuelle, 3D et vidéo.">
   <title>Studio Elosia — Création de sites web et applications sur mesure</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/poire.png">
   <link rel="apple-touch-icon" href="/poire.png">
   <link rel="stylesheet" href="/src/fonts-main.css">
-  <link rel="stylesheet" href="/src/landing.css">
-<link rel="canonical" href="https://www.elosiastudio.com/"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Studio Elosia — Studio de création web"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://www.elosiastudio.com/"><meta property="og:type" content="website"><style>
-body#top{--pad:clamp(20px,3.3vw,48px);background:#070606;color:#f2eee7;font:400 15px/1.45 Jost,sans-serif;margin:0}
-#top :is(header#bar,main#track,footer#foot,dialog#sheet) :is(button,a){color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:none}
-#top :focus-visible{outline:2px solid #c19f7c;outline-offset:5px}
-#bar,#bar nav,#bar a,#ruler,.links,#columns,#bottom{display:flex;align-items:center;justify-content:space-between;gap:24px}
-#bar{position:fixed;top:0;width:100%;padding:28px var(--pad) 24px;z-index:10;background:linear-gradient(#060505dc,transparent);text-shadow:0 2px 6px #000}
-#bar a{gap:10px;font:400 22px 'Bodoni Moda',Georgia!important;letter-spacing:-.04em}
-#bar img{border-radius:100%;width:30px}
-#bar nav:before{content:'';width:54px;height:1px;background:#fff9;order:1}
-#bar #audioToggle{order:2}
-#track{height:1500vh}
-#stage{position:sticky;top:0;overflow:hidden;height:100svh;background:#070606}
-#room,#fallback,#vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#vignette{background:radial-gradient(ellipse 52% 62% at 100% 100%,#060505e0,transparent),radial-gradient(ellipse 45% 80% at 100% 0%,#060505d9,transparent);opacity:0}
-#intro,.copy,#info,#list{position:absolute;right:calc(var(--pad) + 12px);text-align:right;text-shadow:0 1px 14px #000b;isolation:isolate}
-#intro:before,.copy:before,#info:before,#list:before{content:'';position:absolute;inset:-38% -36%;background:radial-gradient(ellipse,#060505e8 0%,#06050591 41%,transparent 72%);z-index:-1;pointer-events:none}
-#intro{top:48%;transform:translateY(-42%);max-width:60vw}
-#intro h1,#track h2,#foot h2,#sheet h2{font:400 clamp(50px,7vw,118px)/1.02 'Bodoni Moda',Georgia,serif;letter-spacing:-.055em;margin:16px 0 24px;color:inherit}
-#intro h1 em{font-weight:400}
-.micro,#scroll,#bottom{font:500 12px/1.5 Jost,sans-serif;text-transform:uppercase;letter-spacing:.14em}
-#top .link{border-bottom:1px solid currentColor!important;padding-bottom:5px!important;display:inline-block}
-#scroll{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.24em;text-shadow:0 1px 6px black}
-#scroll:after{content:'';display:block;margin:10px auto 0;width:1px;height:50px;background:linear-gradient(#fff0,#fff,#fff0);background-size:100% 220%;animation:rain 2s linear infinite}
-@keyframes rain{to{background-position:0 -220%}}
-.copy{top:62%;opacity:0;pointer-events:none}
-.copy.high{top:16%}
-#track .copy h2{font-size:clamp(30px,3vw,48px);margin:15px 0 10px}
-#card{position:absolute;left:5.9vw;top:14vh;width:min(52vw,100vh);aspect-ratio:1.55;border-radius:7px;overflow:hidden;background:#e9e3d9;box-shadow:0 0 0 1px #ffecd659,0 0 32px #ffdcad2e,0 30px 60px #0008;opacity:0;transform-origin:center}
-#card canvas,#card button{position:absolute;inset:0;width:100%;height:100%}
-#card button{z-index:3;cursor:zoom-in!important}
-#card .bar{position:absolute;top:0;height:100%;background:#fffcf6bf;mix-blend-mode:screen;box-shadow:0 0 14px #fffaef;pointer-events:none}
-#list{top:11.4svh;display:grid;justify-items:end;font-size:13px;line-height:1.65}
-#list button{display:flex;gap:10px;align-items:center;opacity:.72}
-#list button:before,#ruler:after{content:'';height:1px;width:13px;background:currentColor;transition:width .35s}
-#list button:is(:hover,[aria-current=true]){opacity:1}
-#list button:is(:hover,[aria-current=true]):before{width:42px}
-#info{bottom:7.4svh;width:min(520px,40vw)}
-#ruler{justify-content:end;gap:14px}
-#ruler:after{width:72px}
-#track #info h2,#sheet h2{font-size:clamp(42px,min(5.1vw,8svh),78px);margin:10px 0 14px}
-#quote{font:italic 400 clamp(17px,1.55vw,24px)/1.35 'Bodoni Moda',Georgia;margin:12px 0 23px}
-.links{justify-content:flex-end;flex-wrap:wrap;gap:14px 25px}
-#large{font-size:13px!important;color:#ddd!important}
-#foot{position:relative;padding:14vh var(--pad) 5vh;background:#070606}
-#foot h2{font-size:clamp(56px,11vw,190px);margin-bottom:10vh}
-#columns{align-items:flex-start;justify-content:flex-start;gap:11vw;line-height:1.9}
-#columns small{display:block;color:#fffb;margin-bottom:12px}
-#bottom{border-top:1px solid #fff4;margin-top:12vh;padding-top:26px;flex-wrap:wrap;font-size:10px}
-#foot a:hover,#bar button:hover{opacity:.74}
-#sheet{inset:0;width:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:0;margin:0;color:#201d18;background:#e9e3d9}
-#sheet[open]{display:grid;grid-template-columns:1.45fr 1fr}
-#sheet figure{background:#161514;display:grid;place-items:center;overflow:hidden;min-width:0}
-#sheet canvas{width:96%;height:auto;border-radius:5px}
-#sheet section{padding:10vh 5vw 6vh;align-self:center}
-#sheet ul{margin:5vh 0;padding:0;list-style:none}
-#sheet li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #201d1833;padding:14px 0}
-#sheet li span{color:#655e54;text-align:right}
-#sheet #close{position:absolute;top:22px;right:30px;font-size:30px!important}
-#sheet #back{display:block;margin-top:22px!important}
-body:has(dialog[open]){overflow:hidden}
-#erase{border:0;background:none;text-decoration:underline;color:#39465c;padding:12px 0}
+  <link rel="preload" href="/poire-encre.svg" as="image">
+<link rel="canonical" href="https://www.elosiastudio.com/"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Studio Elosia — Studio de création web"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://www.elosiastudio.com/"><meta property="og:type" content="website"><style>*{box-sizing:border-box}
+:root{--ink:#111216;--blue:#1938d1;--margin:clamp(22px,5.25vw,112px);--type:Manrope,Arial,sans-serif;--copy:'DM Sans',Arial,sans-serif;scroll-padding-top:20px}
+body#top{margin:0;color:var(--ink);background:white;font:400 clamp(16px,1.22vw,22px)/1.52 var(--copy);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul{margin:0}
+a,button{color:inherit;font:inherit}
+a{text-decoration:none}
+button{border:0;cursor:pointer;background:none;padding:0}
+:focus-visible{outline:2px solid #4168fd;outline-offset:6px}
 [hidden]{display:none!important}
-#fallback{perspective:650px;overflow:hidden;display:grid;place-items:center}
-#fallback canvas{position:absolute;width:135%;height:auto;transform:rotateY(30deg) translateX(-8%);opacity:.73}
-@media(max-height:710px) and (orientation:landscape){#list{font-size:12px;line-height:1.4;top:14svh}#info{bottom:4svh}#quote{margin:6px 0 10px}#track #info h2{font-size:38px}}
-@media(max-aspect-ratio:1/1),(max-height:510px){
-#bar{padding:20px var(--pad)}#bar nav{gap:13px;font-size:14px}#bar nav:before{width:20px}#bar a{font-size:18px!important;gap:6px}#bar img{width:23px}
-#intro,.copy,#info{right:var(--pad);width:calc(100% - 2 * var(--pad));max-width:none}
-#intro{top:58%}#intro h1{font-size:clamp(44px,11.6vw,82px)}
-#card{top:16svh;width:90vw;left:5vw}
-#info{bottom:10svh}#track #info h2{font-size:min(12vw,6.6svh)}
-#list{top:70px;right:var(--pad);background:#11100ff5;border:1px solid #fff3;padding:16px 23px;z-index:5;line-height:2.5;max-height:70svh;overflow:auto}
-#list:before{display:none}
-#columns{display:grid;gap:32px}
-#sheet[open]{display:block}#sheet figure{height:44svh}#sheet section{padding:36px 6vw}
-#sheet #close{background:black!important;color:white!important;border-radius:50%!important;width:44px;height:44px;line-height:1!important}
+::selection{background:var(--blue);color:white}
+.wrap{margin-inline:var(--margin)}
+.row,.mast,.mast nav,.word,.formats,.end{display:flex;align-items:center;justify-content:space-between}
+.mast{padding:clamp(22px,2.4vw,48px) 0}
+.word{font:800 clamp(24px,2.2vw,45px)/1 var(--type);letter-spacing:-.065em;word-spacing:.04em;gap:.32em}
+.word svg{width:1.04em;height:1.12em;fill:var(--blue)}
+.mast nav{gap:clamp(22px,3vw,75px);font-size:clamp(15px,1.15vw,22px)}
+.mast nav a:hover,.text:hover,.formats button:hover{color:var(--blue)}
+.mast nav a:last-child,.text{border-bottom:1px solid;padding-block:4px}
+#toggle{display:none}
+.intro{display:grid;grid-template-columns:59fr 41fr;align-items:center;padding:clamp(42px,5vw,110px) 0 clamp(58px,6.7vw,138px)}
+h1,h2,h3{font-family:var(--type);font-weight:600;letter-spacing:-.058em;word-spacing:.035em}
+h1{color:#111216;font-size:clamp(56px,6.85vw,160px);line-height:1.008;letter-spacing:-.065em;word-spacing:.04em;margin-left:-.055em}
+.studio-copy p{max-width:41ch;font-size:clamp(18px,1.44vw,32px);line-height:1.44;letter-spacing:-.025em;margin:clamp(25px,2.4vw,55px) 0}
+.solid,.next-button{display:inline-block;font:600 clamp(15px,1.13vw,22px)/1.4 var(--copy);background:var(--blue);color:white;padding:1.05em 1.65em;transition:background .22s}
+.solid:hover,.next-button:hover{background:#121319}
+.pear{position:relative;display:grid;place-items:center;aspect-ratio:1;align-self:center;touch-action:pan-y}
+.pear img{display:block;width:100%;height:auto;transform:rotate(var(--lean,0deg));transition:transform 1.1s cubic-bezier(.16,.76,.26,1);mix-blend-mode:multiply}
+#creation{background:#eef1f7;padding:clamp(44px,6vw,120px) var(--margin)}
+h2{font-size:clamp(40px,4.75vw,110px);line-height:1.08}
+.work-title{display:grid;grid-template-columns:55fr 45fr;gap:6vw;align-items:end;margin-bottom:clamp(36px,4vw,92px)}
+.work-title p{max-width:44ch;justify-self:end}
+.formats{gap:25px;justify-content:flex-start;font-size:clamp(15px,1.1vw,22px);margin-bottom:20px}
+.formats button{border-bottom:1px solid transparent;padding:4px 0;color:#525764}
+.formats button[aria-pressed=true]{color:var(--ink);border-color:currentColor}
+.workbench{position:relative;display:grid;place-items:center;background:#dce1ec;min-height:clamp(550px,47vw,1100px)}
+.website{isolation:isolate;overflow:hidden;position:relative;width:100%;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:3.2vw;min-height:inherit;background:#162119;font:400 clamp(14px,1.03vw,23px)/1.35 var(--copy)}
+.website img,.website:before{content:'';position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:55% 56%}
+.website:before{z-index:-1;background:linear-gradient(180deg,#0c160e65,transparent 35%,#040c0780)}
+.website b{font:500 clamp(20px,1.7vw,38px)/1 var(--type);letter-spacing:-.06em}
+.website .row span{word-spacing:2em}
+.website .project{font:400 clamp(58px,7.45vw,158px)/.93 Newsreader,Georgia,serif;letter-spacing:-.06em}
+.website .project p{font:400 clamp(14px,1.1vw,25px)/1.5 var(--copy);letter-spacing:0;margin-top:1.2em}
+.mobile .website{max-width:366px;padding:24px 19px;font-size:13px;min-height:562px}
+.mobile{padding:30px}
+.mobile .website img{object-position:60% 50%}
+.mobile .website .row span{display:none}
+.mobile .website .row:after{content:"Menu"}
+.mobile .website b{font-size:18px}
+.mobile .website .project{font-size:56px}
+.mobile .website .project p{font-size:14px}
+#metiers{padding-block:clamp(68px,8.5vw,170px);display:grid;grid-template-columns:36% 61%;justify-content:space-between}
+#metiers h2{max-width:8.7em}
+details{border-top:1px solid #b7bac2}
+details:last-child{border-bottom:1px solid #b7bac2}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:1.5rem 0;font:500 clamp(23px,2.35vw,52px)/1.12 var(--type);letter-spacing:-.052em}
+summary::-webkit-details-marker{display:none}
+#metiers summary:after{content:"+";font:400 1em var(--copy)}
+#metiers details[open] summary:after{content:"−"}
+#metiers details[open] summary,#metiers summary:hover{color:var(--blue)}
+details p{max-width:54ch;padding-bottom:1.65em;color:#373a42}
+#studio{border-top:1px solid #b7bac2;padding-block:clamp(58px,7vw,140px);display:grid;grid-template-columns:36% 61%;justify-content:space-between}
+#studio p{font:400 clamp(22px,2vw,40px)/1.38 var(--copy);letter-spacing:-.035em;max-width:40ch}
+#studio p+p{margin-top:1em}
+footer{padding:clamp(56px,6vw,132px) var(--margin) 28px;background:#1027b6;color:white}
+footer h2{font-size:clamp(45px,6.2vw,135px);max-width:18ch}
+footer .solid{color:var(--ink);background:white;margin-top:2rem}
+footer .solid:hover{color:white;background:#121319}
+footer address{font:400 clamp(18px,1.7vw,37px)/1.8 var(--copy);letter-spacing:-.025em}
+footer address a{display:block}
+footer address a:hover,.end a:hover{text-decoration:underline;text-underline-offset:.25em}
+.end{margin-top:7vw;border-top:1px solid #ffffff69;padding-top:24px;gap:24px;font-size:14px}
+.end a:first-child{margin-right:auto}
+#requestDialog{margin:auto;padding:0;border:0;width:min(760px,95vw);max-height:92dvh;background:white;color:var(--ink);overscroll-behavior:contain;font-size:16px}
+body:has(dialog[open]){overflow:hidden}
+#requestDialog::backdrop{background:#070e25a8}
+.dialog-shell{padding:clamp(18px,3vw,44px)}
+.dialog-header,.form-actions{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dialog-brand{font:800 21px var(--type);letter-spacing:-.06em}
+.dismiss{font:400 30px/1 Arial;width:40px;height:40px}
+.progress-track{margin:20px 0;height:3px;background:#dddfea}
+.progress-track span{height:100%;background:var(--blue);display:block}
+#requestTitle{font-size:clamp(28px,3.2vw,46px);margin-bottom:10px;outline:none}
+.step-intro{margin-bottom:20px}
+.privacy,.step-intro,.field small,.choice-card small{color:#4b505b;font-size:14px;line-height:1.45}
+.privacy a,.email-fallback,#erase,.secondary-button{text-decoration:underline;text-underline-offset:3px}
+.choice-card{border-top:1px solid #d1d5e0;cursor:pointer;padding:12px 0;display:flex;gap:12px;align-items:flex-start}
+.choice-card input{width:19px;height:19px;margin:3px 0;accent-color:var(--blue)}
+.choice-card:has(:checked) b{color:var(--blue)}
+.choice-card small{display:block}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.field input,.field select,.field textarea{font:400 16px var(--copy);color:inherit;width:100%;background:white;border:1px solid #979da8;padding:11px 9px;border-radius:0}
+.field textarea{resize:vertical;min-height:108px}
+.full{grid-column:1/-1}
+.detail-group{padding:0;margin:20px 0;border:none}
+.detail-group h3{margin-bottom:14px;letter-spacing:-.03em}
+.form-actions{margin-top:22px}
+.next-button{margin-left:auto}
+#erase{margin-top:20px;font-size:14px}
+.summary{margin:20px 0;overflow-wrap:anywhere}
+.summary summary{font-size:19px}
+.summary dt{font-weight:700}
+.summary dd{margin:0 0 16px}
+.validation{color:#a41625;margin-top:1em}
+.form-note,.email-fallback,#copyFallback{display:block;margin:16px 0}
+@media(min-width:761px) and (max-width:1050px){
+h1{font-size:6.9vw}.studio-copy p{font-size:17px}.intro{gap:3vw}.mast nav{gap:20px}.workbench{min-height:430px}}
+@media(max-width:760px){
+:root{--margin:5.7vw}
+.mast{position:relative;z-index:5;padding:20px 0}
+#toggle{display:block;padding:6px 0}
+.mast nav{position:absolute;top:100%;left:0;right:0;background:white;box-shadow:0 12px 20px -20px #0005;border-top:1px solid #aaa;display:none}
+.mast nav.open{display:grid;gap:0;justify-content:stretch}
+.mast nav a,.mast nav a:last-child{padding:14px 0;border-bottom:1px solid #ccc}
+.intro{grid-template-columns:100%;padding:14px 0 50px;gap:30px}
+.pear{grid-row:1;width:min(62vw,33svh);justify-self:center}
+h1{font-size:11.7vw;line-height:1.01}
+.studio-copy p{font-size:17px;margin:22px 0}
+#metiers,#studio,.work-title{grid-template-columns:100%;gap:26px}
+.work-title p{justify-self:start}
+#creation{padding-block:48px}
+.formats{gap:18px}
+.workbench{min-height:auto}
+.website{min-height:60vw;padding:4vw}
+.website b{font-size:3.6vw}
+.website .row span{font-size:2.6vw;word-spacing:1em}
+.website .project{font-size:9.5vw}
+.website .project p{font-size:2.8vw}
+.mobile{padding:12px}
+.mobile .website{min-height:min(130vw,550px)}
+.mobile .website .project{font-size:12vw}
+footer .row,.end{align-items:flex-start;flex-direction:column;gap:32px}
+.end{gap:11px;margin-top:44px}
+.field-grid{grid-template-columns:1fr}
+.next-button{padding:12px;font-size:14px}
+.choice-card input{flex-shrink:0}
 }
-@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){#card{width: min(86vw,66svh);left:6vw;top:12svh}#info{bottom:5svh}}
-@media(max-height:510px) and (orientation:landscape){#card{width:47vw;top:23vh}#info{width:40vw}#track #info h2{font-size:32px}#intro{top:49%}#intro h1{font-size:11vh}#quote{font-size:14px}.links{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-#intro:before,.copy:before,#info:before,#list:before{inset:-72% -55%;background:radial-gradient(ellipse,#060505cd,transparent 71%)}
-#list:before{inset:-30% -120%;background:radial-gradient(ellipse,#060505e6,transparent 72%)}
-#bar{pointer-events:none}#bar a,#bar nav{pointer-events:auto}
-@media(max-width:370px){#bar nav{gap:9px;font-size:12px}#bar nav:before{display:none}#bar a{font-size:16px!important}}
-</style></head>
-<body id="top">
-<header id="bar"><a href="#top"><img src="/poire.png" alt="">Studio Elosia</a><nav><button id="index">Index</button><button id="audioToggle" aria-pressed="false">Activer le son</button></nav></header>
-<main id="track"><div id="stage">
-<div id="fallback" hidden></div><canvas id="room" aria-hidden="true"></canvas><div id="vignette"></div>
-<div id="intro"><span class="micro">Studio de création web</span><h1>Sites web<br><em>sur mesure.</em></h1><div class="links"><button class="link" id="skip">Voir les concepts ↓</button><a class="link" href="#contact">Parler de mon projet ↗</a></div></div>
-<div class="copy"><span class="micro">—— 01 / 03</span><h2>Un mur de sites.</h2>Neuf pistes de création, du site vitrine<br>à la boutique en ligne.</div>
-<div class="copy high"><span class="micro">02 / 03 ——</span><h2>Au cœur du studio.</h2>Design, développement, 3D et film.<br>Chaque interface réunit plusieurs métiers.</div>
-<div class="copy"><span class="micro">—— 03 / 03</span><h2>Entrez dans le détail.</h2>Le curseur choisit une page.<br>Faites défiler pour découvrir les suivantes.</div>
-<div id="scroll">Défiler</div>
-<article id="card" inert><button aria-label="Explorer la maquette"></button></article>
-<section id="info" hidden><span id="ruler"></span><h2 id="name"></h2><p id="category"></p><p id="quote"></p><div class="links"><button id="inside" class="link">Explorer le concept →</button><a id="large" target="_blank" rel="noopener">Agrandir ↗</a></div></section>
-<nav id="list" aria-label="Les neuf concepts" hidden></nav>
-</div></main>
-<footer id="foot"><h2>Studio Elosia</h2><div id="columns"><div><small>Studio</small>Conception de sites web<br>Applications et e-commerce<br>Identité, 3D et film</div><div><small>Contact</small><a class="link" href="#contact">Décrire mon projet ↗</a><br><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a></div><div><small>Informations</small><a href="/mentions-legales.html">Mentions légales</a><br><a href="/confidentialite.html">Confidentialité</a></div></div><div id="bottom"><a href="#top">Retour au mur ↑</a><span>© Studio Elosia 2026</span></div></footer>
-<dialog id="sheet" aria-labelledby="sheetTitle"><figure></figure><section><button id="close" aria-label="Fermer">×</button><span class="micro"></span><h2 id="sheetTitle"></h2><p></p><ul></ul><a href="#contact" class="link">Créer mon site avec Elosia →</a><button id="back">Retour au mur</button></section></dialog><dialog id="requestDialog" aria-labelledby="requestTitle">
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}body#top .studio-copy{color:#111216}footer h2{max-width:none}footer .row{gap:4vw}footer h2{font-size:min(6.2vw,130px)}@media(max-width:760px){footer h2{font-size:10vw}}</style></head><body id="top">
+<header class="wrap mast">
+<a class="word" href="#top" aria-label="Studio Elosia, accueil"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M17 11C8 11 11 19 5 26C-4 38 7 46 17 44C30 46 37 36 29 26C23 19 26 11 17 11ZM16 12Q15 4 22 0L24 2Q17 6 18 12ZM19 6Q36 1 40 22Q27 21 19 6Z"/></svg>Studio Elosia</a>
+<button id="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Navigation principale"><a href="#creation">Maquette</a><a href="#metiers">Services</a><a href="#studio">Le studio</a><a href="#contact" aria-haspopup="dialog">Parler de mon projet</a></nav>
+</header>
+<main>
+<section class="intro wrap" aria-labelledby="titre">
+<div class="studio-copy">
+<h1 id="titre">L’art de donner<br>vie à votre<br>imaginaire.</h1>
+<p>Studio Elosia conçoit et développe des sites web sur mesure. Nous réalisons aussi votre identité visuelle, vos films et vos modèles 3D.</p>
+<a class="solid" href="#contact" aria-haspopup="dialog">Imaginer mon projet</a>
+</div>
+<div class="pear"><img src="/poire-encre.svg" width="1100" height="1100" fetchpriority="high" alt="La poire de Studio Elosia gravée à l’encre bleue"></div>
+</section>
+<section id="creation" aria-labelledby="work">
+<div class="work-title"><h2 id="work">Un site pour un atelier d’architecture</h2>
+<p>Pour cette maquette imaginée au studio, nous avons laissé toute la largeur de l’écran à la maison. Sur téléphone, le cadrage se resserre autour de la façade. Comparez les deux versions.</p></div>
+<div class="formats" role="group" aria-label="Format de la maquette"><button type="button" aria-pressed="true" aria-controls="demo">Ordinateur</button><button type="button" aria-pressed="false" aria-controls="demo">Téléphone</button></div>
+<figure id="demo" class="workbench" aria-label="Maquette du site de l’atelier fictif Sylve">
+<div class="website"><img src="/maison-sous-les-pins.svg" width="1536" height="1024" loading="lazy" alt="Maison contemporaine en béton et en bois entre les pins"><div class="row"><b>Sylve Architectes</b><span>Projets Atelier Contact</span></div><div class="project">La maison<br>sous les pins<p>Habitat individuel dans les Landes</p></div></div></figure>
+</section>
+<section id="metiers" class="wrap" aria-labelledby="services">
+<h2 id="services">Ce que nous créons</h2>
+<div>
+<details open><summary>Sites web et boutiques en ligne</summary><p>Que doit pouvoir faire votre visiteur en arrivant sur le site ? Prendre rendez-vous, choisir un produit ou consulter vos réalisations ? Nous dessinons ce parcours, puis nous développons les pages et les outils qui vous permettront de les mettre à jour.</p></details>
+<details><summary>Applications et outils métier</summary><p>Nous partons d’une tâche que vous répétez au quotidien. Pour suivre des commandes, par exemple, nous pouvons réunir les demandes, les devis et les échéances dans un même espace.</p></details>
+<details><summary>Modélisation et animation 3D</summary><p>À partir de vos plans, croquis ou photos, nous construisons un modèle de votre produit. Vos clients peuvent le faire pivoter sur votre site, comparer plusieurs finitions ou voir son mécanisme en action.</p></details>
+<details><summary>Films et publicité</summary><p>Du scénario au montage, nous travaillons avec vous sur ce qu’il faut montrer du produit ou du geste. Nous adaptons ensuite le film à la page d’accueil, à une campagne publicitaire ou aux formats des réseaux sociaux.</p></details>
+<details><summary>Identité visuelle et graphisme</summary><p>Nous dessinons votre logo, choisissons les caractères et les couleurs, puis nous les mettons à l’épreuve sur vos supports, de l’icône du navigateur à la carte de visite.</p></details>
+</div></section>
+<section id="studio" class="wrap"><h2>Le studio</h2><div><p>Notre studio est installé à Nouzonville, dans les Ardennes. Nous dessinons les écrans et développons le site au même endroit, avec vous à chaque étape.</p><p>Lors du premier échange, montrez-nous ce que vous faites. Un croquis, une photo de votre atelier ou votre site actuel nous aideront à définir ce que le prochain site devra montrer.</p></div></section>
+</main>
+<footer><div class="row"><div><h2>Que voulez-vous<br>créer ?</h2><a href="#contact" class="solid" aria-haspopup="dialog">Décrire mon projet</a></div>
+<address><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><a href="tel:+33782745768">07 82 74 57 68</a>Nouzonville, France</address></div>
+<div class="end"><a href="#top">Studio Elosia</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité et cookies</a></div></footer>
+<dialog id="requestDialog" aria-labelledby="requestTitle">
     <div class="dialog-shell">
       <header class="dialog-header">
-        <span class="dialog-brand">STUDIO ELOSIA<span>.</span></span>
+        <span class="dialog-brand">Studio Elosia</span>
         <button class="dismiss" type="button" aria-label="Fermer le questionnaire">×</button>
       </header>
       <div class="progress-label"><span id="stepName"></span><span id="stepCount"></span></div>
       <div class="progress-track" role="progressbar" aria-label="Progression du questionnaire" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span></span></div>
-      <form id="contactForm" autocomplete="off" novalidate><p class="privacy" style="margin:0 0 16px">Ce questionnaire prépare un courriel destiné à Augustin Téman, Studio Elosia, pour étudier votre demande. Les réponses restent dans cette page jusqu’à leur copie ou l’ouverture de votre messagerie. Vous décidez de l’envoi. <a href="/confidentialite.html" target="_blank" rel="noopener noreferrer">Utilisation de vos données et droits</a></p>
+      <form id="contactForm" autocomplete="off" novalidate><p class="privacy" style="margin:0 0 22px">Ce questionnaire prépare un courriel destiné à Augustin Téman, Studio Elosia, pour étudier votre demande. Vous pourrez relire vos réponses avant de les envoyer depuis votre messagerie. <a href="/confidentialite.html" target="_blank" rel="noopener noreferrer">Utilisation de vos données et droits</a></p>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
         <div id="stepContent"></div>
         <p id="validation" class="validation" role="alert" hidden></p>
         <div id="formActions" class="form-actions">
-          <button type="button" id="previous" class="secondary-button">← Précédent</button>
-          <button type="button" id="next" class="next-button">Continuer <span aria-hidden="true">→</span></button>
-          <button type="submit" id="send" class="next-button" hidden>Préparer mon message <span aria-hidden="true">↗</span></button>
+          <button type="button" id="previous" class="secondary-button">Précédent</button>
+          <button type="button" id="next" class="next-button">Continuer</button>
+          <button type="submit" id="send" class="next-button" hidden>Préparer mon message</button>
         </div>
         <p id="formNote" class="form-note" role="status" aria-live="polite" hidden></p>
-        <a id="emailFallback" class="email-fallback" href="mailto:elosiastudio@gmail.com" hidden>Ouvrir mon courriel prérempli ↗</a>
+        <a id="emailFallback" class="email-fallback" href="mailto:elosiastudio@gmail.com" hidden>Ouvrir mon courriel prérempli</a>
         <noscript><p>Le questionnaire nécessite JavaScript. <a href="mailto:elosiastudio@gmail.com">Écrivez-nous directement</a>.</p></noscript>
       <button id="erase" type="button">Effacer mes réponses</button></form>
     </div>
-  </dialog><script type="module">import * as T from 'three';
-import '@fontsource/bodoni-moda/latin-400.css';
-import '@fontsource/bodoni-moda/latin-400-italic.css';
-import '@fontsource/jost/latin-400.css';
-import '@fontsource/jost/latin-500.css';
-const $=id=>document.getElementById(id),cl=x=>Math.min(1,Math.max(0,x)),sm=(a,b,x)=>{const u=cl((x-a)/(b-a));return u*u*(3-2*u)},num=i=>String(i+1).padStart(2,'0'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-aspect-ratio:1/1),(max-height:510px)');
-const works=[
-['Forma','Architecture','Habiter la lumière','Parcourir les réalisations par lieu et par matière.','Portfolio|Grille filtrable','Projet|Galerie plein écran','Contact|Demande de rendez-vous'],
-['Objet 04','Boutique de mobilier','Design utile','Comparer les finitions avant de choisir son fauteuil.','Catalogue|Filtres et coloris','Produit|Vue en 3D','Commande|Panier et paiement'],
-['Altitude','Voyage','Hors des sentiers','Choisir un itinéraire à partir du paysage.','Carte|Parcours interactifs','Séjours|Dates et niveaux','Réservation|Disponibilités'],
-['Kobalt','Portfolio créatif','En mouvement','Passer du portrait au film en un seul geste.','Identité|Direction artistique','Portfolio|Photographies et films','Contact|Demande de production'],
-['Sillon','Restaurant','À la table','Consulter le menu du jour et réserver en quelques gestes.','Carte|Menu de saison','Lieu|Visite en images','Réservation|Choix du créneau'],
-['Métalab','Expérience 3D','Forme libre','Tourner autour d’une pièce et observer ses reflets.','Modèle|Création 3D','Matières|Variantes interactives','Web|Intégration temps réel'],
-['Lisière','Hôtellerie','Dormir en forêt','Explorer une cabane avant de sélectionner ses dates.','Hébergement|Visite immersive','Séjour|Calendrier','Réservation|Paiement en ligne'],
-['Onde','Film et création','Le geste','Regarder une bande démo puis explorer chaque production.','Film|Montage et étalonnage','Collection|Lecteur vidéo','Web|Diffusion adaptative'],
-['Empreinte','Identité visuelle','Papier et encre','Décliner un signe du papier à l’écran.','Marque|Création du logo','Édition|Papeterie','Interface|Charte numérique']];
-let seed=121;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-function surface(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
-const images=['object','atelier','fabric','paper'].map(name=>{const img=new Image();img.src='/maison/'+name+'.svg';return img});
-const ready=Promise.allSettled([...images.map(a=>a.decode()),document.fonts.load('400 40px "Bodoni Moda"'),document.fonts.load('500 16px Jost')]);
-function design(c,id,layout){
- const k=c.getContext('2d'),[title,cat,headline]=works[id],ink='#191917',paper=['#eeeae1','#f5edde','#e4e9ec','#e8eaff','#f0eadc','#efece5','#f5eee4','#f2eee7','#f2ede7'][id];
- k.save();k.scale(c.width/960,c.height/600);
- function box(x,y,w,h,color){k.fillStyle=color;k.fillRect(x,y,w,h)}
- function txt(str,x,y,size,color,align='left',face='Jost',weight=400){
- k.fillStyle=color;k.textAlign=align;k.font=weight+' '+size+'px "'+face+'", sans-serif';k.fillText(str,x,y)
- }
- function photo(x,y,w,h,j=id){
- const img=images[j===0?0:j===7?2:j===8?3:1];if(!img.naturalWidth)return;
- const tile=j>=1&&j<=6,W=tile?500:1536,H=tile?500:1024,X=tile?6+512*((j-1)%3):0,Y=tile?6+512*Math.floor((j-1)/3):0;
- const ratio=Math.max(w/W,h/H),sw=w/ratio,sh=h/ratio;
- k.drawImage(img,X+(W-sw)*.5,Y+(H-sh)*.5,sw,sh,x,y,w,h)
- }
- function button(x,y,color){k.strokeStyle=color;k.lineWidth=1.5;k.strokeRect(x,y,156,43);txt(['Les projets','La collection','Les séjours','Les films','Réserver','Explorer','Les cabanes','Voir le film','Découvrir'][id]+'    ↗',x+78,y+28,16,color,'center')}
- const face=[1,3,5,7].includes(id)?'Jost':'Bodoni Moda',bold=face==='Jost'?500:400;
- function word(x,y,size,color,align='left'){txt(title,x,y,size,color,align,face,bold)}
- box(0,0,960,600,paper);
- if(layout===0){
- photo(0,0,960,600);let g=k.createLinearGradient(0,0,940,0);g.addColorStop(0,'#0009');g.addColorStop(1,'#0001');box(0,0,960,600,g);
- word(44,55,28,'white');txt('Projets          Studio          Contact  ↗',914,51,16,'white','right');box(44,83,872,1,'#ffffff88');
- let a=headline.split(' ');txt(a.shift(),45,301,88,'white','left',face,bold);txt(a.join(' '),45,392,82,'white','left',face,bold);button(48,457,'white')
- }else if(layout===1||layout===2){
- const r=layout===2,x=r?561:42;photo(r?0:439,0,521,600);txt('Accueil       Journal       Contact',x,54,16,ink);word(x,270,id===8?66:76,ink);txt(headline,x,322,24,ink);button(x,402,ink);txt('01   —   04',x,555,14,ink)
- }else if(layout===3){
- txt('Menu    +',38,48,16,ink);word(480,70,50,ink,'center');txt('Contact   ↗',920,48,16,ink,'right');for(let i=0;i<4;i++)photo(28+229*i,108,218,360,(id+i)%9);txt(headline,480,544,38,ink,'center',face)
- }else if(layout===4){
- photo(0,0,960,600);box(40,310,425,247,paper);txt(cat.toUpperCase(),70,354,15,ink);word(70,444,id===8?61:75,ink);button(70,478,ink)
- }else{
- photo(448,34,472,532);txt('MENU  +',40,56,16,ink);txt(cat,41,300,18,ink);word(38,396,id===8?69:80,ink);button(43,461,ink)
- }
- k.restore();return c
-}
-const layouts=[0,1,0,2,4,0,1,0,5];
-let atlas,texture,loadedAt=Infinity,wall,ground,camera,renderer,scene,arrow,selected,projection,dirty=true;
-const small=innerWidth<760,cell=small?256:512;
-function artwork(){
- atlas=surface(8*cell,5*cell);const k=atlas.getContext('2d');
- for(let i=0;i<64;i++){
- let id=i<9?i:(i*5+Math.floor(i/9))%9;
- let thumb=design(surface(cell,cell*.625),id,i<9?layouts[id]:i%6);
- k.drawImage(thumb,i%8*cell,Math.floor(i/8)*cell*.625)
- }
- texture=new T.CanvasTexture(atlas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;
- loadedAt=performance.now();dirty=true
-}
-let W,H,tall,pc,tc;
-const times=[0,.12,.22,.31,.375,.44,1];
-const wide=[[-10.6,3.5,5.6,-6.9,3.2,-7.4],[-8,5.7,-2.2,-1.8,2.7,-11.2],[-3.6,5.6,3.8,.4,.4,-4.4],[.25,19.5,6.2,.1,0,-.4],[.45,4.2,5.4,0,1,-3.2],[.4,1.95,1.5,-.35,1.45,-12],[.32,1.92,1.25,-.35,1.43,-12]];
-const narrow=[[-9.2,4.4,5.6,-6.8,3.6,-8],[-7.2,4,-1.6,-2.4,2.4,-11],[-3.2,6.4,5.4,.2,.6,-3.4],[.25,20,8.4,.1,0,-.2],[.45,4.6,6.2,.1,1,-3],[.35,1.9,2.6,.1,1.55,-12],[.32,1.86,2.35,.1,1.55,-12]];
-function resize(){
- W=innerWidth;H=$('stage').clientHeight;tall=W<H;
- const path=tall?narrow:wide;
- pc=new T.CatmullRomCurve3(path.map(q=>new T.Vector3(...q.slice(0,3))));
- tc=new T.CatmullRomCurve3(path.map(q=>new T.Vector3(...q.slice(3))));
- if(renderer){renderer.setSize(W,H,false);renderer.setPixelRatio(Math.min(devicePixelRatio,tall?2:1.75));camera.fov=tall?70:50;camera.aspect=W/H;camera.updateProjectionMatrix()}
- dirty=true
-}
-function init(){
- scene=new T.Scene();camera=new T.PerspectiveCamera(50,1,.05,120);
- renderer=new T.WebGLRenderer({canvas:$('room'),antialias:true});renderer.setClearColor(0x060505);renderer.outputColorSpace=T.SRGBColorSpace;
- const cells=[],seeds=[],matrices=[],obj=new T.Object3D();let closest=99;
- for(let row=0;row<6;row++){
- const y=.72+row*1.14,r=12+.045*y*y,n=Math.floor(2*Math.PI*r/1.74),s=Math.atan(.09*y);
- for(let i=0;i<n;i++){
- let a=(i+.5*(row%2))*Math.PI*2/n,x=Math.cos(a),z=Math.sin(a);
- obj.position.set(r*x,y,r*z);obj.lookAt(obj.position.clone().add(new T.Vector3(-x*Math.cos(s),Math.sin(s),-z*Math.cos(s))));obj.updateMatrix();
- let dist=obj.position.distanceTo(new T.Vector3(-3.4,1.9,-11.2));
- if(dist<closest){closest=dist;selected=matrices.length;projection=obj.position.clone()}
- matrices.push(obj.matrix.clone());let id=Math.floor(rand()*64);cells.push((id%8)/8,(7-Math.floor(id/8))/8);seeds.push(rand())
- }}
- cells[selected*2]=0;cells[selected*2+1]=.875;
- const geo=new T.PlaneGeometry(1.6,1);
- geo.setAttribute('aCell',new T.InstancedBufferAttribute(new Float32Array(cells),2));geo.setAttribute('aSeed',new T.InstancedBufferAttribute(new Float32Array(seeds),1));
- const mat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{tiles:{value:texture},fade:{value:0},dim:{value:1}},vertexShader:`
- attribute vec2 aCell;attribute float aSeed;varying vec2 v;varying vec2 tile;varying float light;
- void main(){v=uv;tile=aCell;vec4 eye=modelViewMatrix*instanceMatrix*vec4(position,1.);
- vec3 n=normalize(mat3(modelViewMatrix*instanceMatrix)*normal);
- light=(.78+.22*abs(dot(n,normalize(-eye.xyz))))*(1.-.82*smoothstep(10.,34.,-eye.z))*(.97+.06*aSeed);
- gl_Position=projectionMatrix*eye;}`,fragmentShader:`
- varying vec2 v;varying vec2 tile;varying float light;uniform sampler2D tiles;uniform float fade;uniform float dim;
- void main(){
- vec2 d=abs(v-.5)*vec2(1.6,1.)-vec2(.755,.455);
- float sd=length(max(d,0.))+min(max(d.x,d.y),0.)-.045;
- if(sd>0.)discard;
- vec3 c=texture2D(tiles,tile+mix(vec2(.006,.009),vec2(.994,.991),v)*.125).rgb;
- gl_FragColor=vec4(mix(vec3(.82,.79,.74),c,fade)*light*dim*(.67+.33*smoothstep(0.,.03,-sd)),1.);
- #include <colorspace_fragment>
- }`});
- wall=new T.InstancedMesh(geo,mat,matrices.length);matrices.forEach((m,i)=>wall.setMatrixAt(i,m));wall.frustumCulled=false;scene.add(wall);
- ground=new T.Mesh(new T.CircleGeometry(12.3,96),new T.ShaderMaterial({uniforms:{dim:{value:1},spot:{value:0}},vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform float dim;uniform float spot;
- void main(){float r=length(v)/12.3;float l= .005+.35*pow(1.-smoothstep(0.,.85,r),1.6);
- vec2 p=v-vec2(.7,spot);l*=1.-.7*exp(-dot(p,p*vec2(2.,7.)));gl_FragColor=vec4(vec3(1.,.92,.8)*l*dim*(1.-smoothstep(.88,1.,r)),1.);
- #include <colorspace_fragment>
- }`}));
- ground.rotation.x=-Math.PI/2;scene.add(ground);
- const shape=new T.Shape();[[0,0],[.47,-1.44],[.68,-.97],[1.11,-.79]].forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();
- const cursor=new T.ExtrudeGeometry(shape,{depth:.13,bevelSegments:4,bevelThickness:.045,bevelSize:.036});cursor.center();
- arrow=new T.Mesh(cursor,new T.MeshStandardMaterial({color:0xffffff,metalness:.45,roughness:.27}));scene.add(arrow);
- const sun=new T.DirectionalLight(0xffefd7,3);sun.position.set(3,5,6);scene.add(sun,new T.HemisphereLight(0xfff8ec,0x443329,1.7));resize()
-}
-function fallback(){
- renderer=null;$('room').hidden=true;$('fallback').hidden=false;$('fallback').replaceChildren(atlas);resize()
-}
-function room(p,now){
- const dark=sm(.385,.445,p);
- if(!renderer){atlas.style.transform='perspective(900px) rotateY('+(29-33*sm(0,.44,p))+'deg) translate('+(-7+6*p)+'%,'+(18-42*p)+'%)';atlas.style.opacity=.82-dark*.55;return}
- let i=0;while(i<5&&p>times[i+1])i++;
- const u=(i+sm(times[i],times[i+1],p))/6;
- camera.position.copy(pc.getPoint(u));camera.position.x+=mx*.22*sm(.39,.43,p);camera.position.y+=my*.1*sm(.39,.43,p);camera.lookAt(tc.getPoint(u));camera.updateMatrixWorld();
- const walk=sm(.33,.433,p);
- arrow.position.set(.32-3.15*walk,1.14+.7*walk,-.1-10.85*walk);
- arrow.rotation.set(-sm(.19,.31,p)*(1-sm(.31,.38,p))*1.22,.42*Math.sin(10*p),-.17+.3*walk);
- arrow.scale.setScalar(1+.45*Math.sin(Math.PI*sm(.22,.38,p))-.55*walk);arrow.visible=p>.13&&p<.423;
- ground.material.uniforms.spot.value=walk*10;ground.material.uniforms.dim.value=1-.6*dark;
- wall.material.uniforms.fade.value=reduce.matches?1:sm(0,700,now-loadedAt);wall.material.uniforms.dim.value=1-dark*.54;
- renderer.render(scene,camera)
-}let p=0,mx=0,my=0,px=0,py=0,last=0,frame=0,current=-1,face,swap=null,url,listing=false,openList=false;
-const card=$('card'),list=$('list'),sheet=$('sheet'),info=$('info'),copies=[...document.querySelectorAll('.copy')],ranges=[[.015,.045,.11,.14],[.13,.16,.21,.24],[.24,.27,.35,.385]];
-const extent=()=>$('track').offsetHeight-innerHeight;
-function jump(i){openList=false;window.scrollTo(0,extent()*(.45+(i+.5)*.55/9));dirty=true;wake()}
-const buttons=works.map(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>jump(i);list.append(b);return b});
-$('index').onclick=()=>{if(mobile.matches){openList=!openList;dirty=true;wake()}else jump(0)};
-$('skip').onclick=()=>jump(0);
-function change(i,now){
- const prev=current;current=i;
- if(swap){swap.old.remove();swap.bars.forEach(b=>b.remove());swap=null;face.style.clipPath='none'}
- const old=face;face=design(surface(1440,900),i,layouts[i]);card.append(face);
- if(old&&!reduce.matches&&listing){
- const bars=Array.from({length:7},()=>{const el=document.createElement('i');el.className='bar';card.append(el);return el});
- swap={old,bars,start:now,offset:bars.map(()=>rand()*.35),centers:bars.map(()=>.15+.7*rand())};
- }else old?.remove();
- buttons.forEach((b,j)=>b.setAttribute('aria-current',i===j));
- const [name,cat,,desc]=works[i];$('name').textContent=name;$('category').textContent=cat+' · Concept '+num(i);$('quote').textContent='« '+desc+' »';$('ruler').textContent=num(i)+' / 09';
- if(!reduce.matches&&prev!==-1)$('name').animate([{opacity:0,translate:'0 '+(prev<i?65:-65)+'%'},{opacity:1,translate:'0 0'}],{duration:720,delay:90,fill:'backwards',easing:'cubic-bezier(.16,.76,.2,1)'});
- face.toBlob(blob=>{if(blob&&i===current){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('large').href=url}},'image/jpeg',.93)
-}
-function wipe(now){
- const f=(now-swap.start)/820,rect=[];
- swap.bars.forEach((el,i)=>{
- const v=sm(swap.offset[i],swap.offset[i]+.65,f),c=swap.centers[i],x=(i+c*(1-v))*100/7,y=(i+c+(1-c)*v)*100/7;
- rect.push(x+'% 100%,'+x+'% 0%,'+(y+.06)+'% 0%,'+(y+.06)+'% 100%');
- el.style.left=y+'%';el.style.width=(2+8*Math.sin(v*Math.PI))+'px';el.style.opacity=Math.sin(v*Math.PI)
- });
- face.style.clipPath='polygon('+rect.join(',')+')';
- if(f>=1){swap.old.remove();swap.bars.forEach(el=>el.remove());face.style.clipPath='none';swap=null}
-}
-function show(){
- const [name,cat,,desc,...items]=works[current];$('sheetTitle').textContent=name;
- sheet.querySelector('.micro').textContent=cat+' · Concept '+num(current);sheet.querySelector('p').textContent=desc;
- sheet.querySelector('ul').innerHTML=items.map(s=>'<li>'+s.replace('|','<span>')+'</span></li>').join('');
- const img=design(surface(1440,900),current,layouts[current]);sheet.querySelector('figure').replaceChildren(img);sheet.showModal();sheet.scrollTop=0;
- if(!reduce.matches){sheet.animate([{opacity:0},{opacity:1}],450);img.animate([{scale:1.06},{scale:1}],1400)}
-}
-$('inside').onclick=card.querySelector('button').onclick=show;
-$('close').onclick=$('back').onclick=()=>sheet.close();
-sheet.querySelector('a').addEventListener('click',()=>sheet.close(),true);
-function draw(now){
- frame=0;const dt=Math.min(.09,(now-last)/1000);last=now;
- const target=cl(scrollY/extent()),s=reduce.matches?1:1-Math.exp(-5.5*dt);
- p+=(target-p)*s;if(Math.abs(target-p)<.00004)p=target;
- mx+=(px-mx)*s;my+=(py-my)*s;
- room(p,now);dirty=false;
- $('intro').style.opacity=1-sm(.004,.045,p);$('intro').inert=p>.025;$('scroll').hidden=p>.008;
- copies.forEach((el,i)=>{const [a,b,c,d]=ranges[i],v=sm(a,b,p)*(1-sm(c,d,p));el.style.opacity=v;el.style.translate='0 '+18*(1-v)+'px'});
- $('vignette').style.opacity=sm(.38,.45,p);
- const active=p>=.43;
- if(p>=.39){
- const i=Math.min(8,Math.max(0,Math.floor((p-.45)*9/.55)));if(i!==current)change(i,now);
- const f=sm(.395,.445,p),q=renderer?projection.clone().project(camera):{x:-.25,y:0};
- const dx=(q.x+1)*W/2-card.offsetLeft-card.offsetWidth/2,dy=(1-q.y)*H/2-card.offsetTop-card.offsetHeight/2;
- card.style.transform='translate('+dx*(1-f)+'px,'+dy*(1-f)+'px) perspective(1500px) rotateY('+(tall?0:22-15*f+mx*3)+'deg) rotateX('+(tall?0:-my*3)+'deg) scale('+(.14+.86*f)+')';
- card.style.opacity=sm(.395,.409,p)
- }else card.style.opacity=0;
- card.inert=!active;listing=active;info.hidden=!active;list.hidden=mobile.matches?!openList:!active;
- $('index').setAttribute('aria-expanded',!list.hidden);
- if(swap)wipe(now);
- if(p!==target||Math.abs(px-mx)+Math.abs(py-my)>.001||swap||now-loadedAt<710)wake()
-}
-function wake(){if(!frame&&atlas)frame=requestAnimationFrame(draw)}
-addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{resize();wake()});
-addEventListener('pointermove',e=>{if(reduce.matches||p<.39)return;px=e.clientX/W*2-1;py=e.clientY/H*2-1;wake()});
-addEventListener('keydown',e=>{
- if(document.querySelector('dialog[open]'))return;
- if(e.key==='Escape'){openList=false;wake()}
- if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const n=(listing?current:-1)+(e.key==='ArrowRight'?1:-1);if(n<0)scrollTo(0,0);else jump(Math.min(n,8))}
+  </dialog><script type="module">const toggle=document.getElementById('toggle'),nav=document.getElementById('nav');
+function menu(open){toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);toggle.textContent=open?'Fermer':'Menu'}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
+const choices=[...document.querySelectorAll('.formats button')];
+choices.forEach((b,i)=>b.onclick=()=>{
+ choices.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.getElementById('demo').classList.toggle('mobile',i===1)
 });
-let ac,on=false;
-$('audioToggle').onclick=async()=>{
- if(!ac){ac=new AudioContext();const gain=ac.createGain();gain.gain.value=.018;gain.connect(ac.destination);
- [110,164.8,220.4,329.6].forEach((freq,i)=>{const tone=ac.createOscillator(),v=ac.createGain(),lfo=ac.createOscillator(),amp=ac.createGain();tone.frequency.value=freq;tone.type=i===1?'triangle':'sine';tone.detune.value=i-1;v.gain.value=.36;lfo.frequency.value=.064+i*.019;amp.gain.value=.18;lfo.connect(amp).connect(v.gain);tone.connect(v).connect(gain);tone.start();lfo.start()})}
- if(on)await ac.suspend();else await ac.resume();on=!on;$('audioToggle').textContent=on?'Couper le son':'Activer le son';$('audioToggle').setAttribute('aria-pressed',on)
-};
-ready.then(()=>{artwork();try{init()}catch(e){console.warn(e);fallback()}$('room').addEventListener('webglcontextlost',()=>{fallback();wake()});last=performance.now();wake()});</script><script type="module" src="/src/project.js"></script></body></html>
+const pear=document.querySelector('.pear');
+pear.onpointermove=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const r=pear.getBoundingClientRect();pear.style.setProperty('--lean',((e.clientX-r.left)/r.width-.5)*12+'deg')};
+pear.onpointerleave=()=>pear.style.setProperty('--lean','0deg');</script><script type="module" src="/src/project.js"></script></body></html>
