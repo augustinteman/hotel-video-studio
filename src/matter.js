@@ -1,28 +1,30 @@
 // Three targets share a particle pool. Coordinates use CSS pixels, with depth toward the viewer.
 const canvas=document.querySelector('#matter')
-const controls=[...document.querySelectorAll('.selector button')]
+const verses=[...document.querySelectorAll('.verse')]
 const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
 const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,depth:false})
 const tau=2*Math.PI, rand=Math.random
 const count=innerWidth<740?59000:156000
-let W,H,dpr,time=0,scene=0,next=0,transition=0,hold=0,queued=null
-const pointer={x:-500,y:-500,force:0,target:0}
-function change(n){
- if(transition){queued=n;return}
- hold=0
- if(n===scene)return
- next=n;transition=.001
- controls.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+let W,H,dpr,time=0,scene=0,next=0,transition=0
+const sequence=document.querySelector('.sequence'),hero=sequence.firstElementChild,down=document.querySelector('.down')
+let active=-1,position=0
+function sync(){
+ const unit=(sequence.offsetHeight-hero.offsetHeight)/2
+ const progress=Math.min(2,Math.max(0,-sequence.getBoundingClientRect().top/unit))
+ const index=Math.round(progress)
+ if(index!==active){
+  active=index
+  verses.forEach((v,i)=>{v.inert=i!==index;v.classList.toggle('visible',i===index)})
+  down.innerHTML=index===2?'Retour <span>↑</span>':'Défiler <span>↓</span>'
+  down.ariaLabel=index===2?'Retour en haut':'Découvrir la suite'
+ }
+
+ return unit
 }
-controls.forEach((b,i)=>b.onclick=()=>change(i))
-function point(e){
- const r=canvas.getBoundingClientRect()
- pointer.x=e.clientX-r.left;pointer.y=r.height-e.clientY+r.top
- pointer.target=1
-}
-canvas.addEventListener('pointermove',point)
-canvas.addEventListener('pointerdown',point)
-for(const name of ['pointerleave','pointercancel','pointerup'])canvas.addEventListener(name,()=>pointer.target=0)
+down.onclick=()=>{const unit=sync();window.scrollTo({top:active===2?0:(active+1)*unit,behavior:quiet?'instant':'smooth'})}
+sync()
+addEventListener('scroll',sync,{passive:true})
+addEventListener('resize',sync)
 async function raster(url,w,h){
  const img=new Image()
  img.src=url;await img.decode()
@@ -71,7 +73,7 @@ const vertex=`
 precision highp float;
 attribute vec4 hands,saturn,pear,seed;
 uniform vec2 size;
-uniform vec3 mouse;
+
 uniform float time,dpr,stepMix,density,quiet;
 uniform int current,destination;
 varying vec3 tint;
@@ -82,10 +84,10 @@ vec3 shape(int id,out vec3 color,out float brightness){
  float w=size.x,h=size.y;
  vec3 p;
  if(id==0){
-  float scale=min(w*1.04,h*3.1);
+  float scale=min(w*1.04,h*3.0);
   p=hands.xyz*scale;
   float side=sign(p.x);
-  float gap=pow(.5+.5*cos(time*1.3+2.),3.)*scale*.019;
+  float gap=0.;
   p.x+=side*gap;
   p.y+=sin(time*1.05+hands.x*6.)*scale*.004;
   float hot=exp(-abs(p.x)*42./scale)*exp(-gap*.36);
@@ -99,7 +101,7 @@ vec3 shape(int id,out vec3 color,out float brightness){
    brightness=.34*exp(-gap*.42)*(1.-seed.z)*mix(.4,1.,smoothstep(370.,1030.,w));
   }
  }else if(id==1){
-  float radius=min(w*.188,h*.285);
+  float radius=min(w*.188,h*.34);
   p=saturn.xyz;
   if(saturn.w<0.){
    float a=saturn.x+time*.32/pow(saturn.y,1.5);
@@ -138,10 +140,6 @@ void main(){
  p.xy+=dir*s*(.002+pow(seed.y,18.)*.047)*(.55+.45*sin(time*2.+seed.w*22.));
  p.y+=s*.009*sin(time*.93);
  p.xy+=size*vec2(.5,.474);
- vec2 delta=p.xy-mouse.xy;
- float range=clamp(s*.22,65.,165.);
- float influence=mouse.z*(1.-smoothstep(.0,range,length(delta)));
- p.xy+=influence*(delta/(length(delta)+1.)*.76+dir*(.2+seed.x*.65))*range;
  float star=step(.992,seed.w);
  float sat=mix(current==1?1.:0.,destination==1?1.:0.,t);
  float twinkle=.74+.26*sin(seed.z*90.+time*(1.4+seed.y*3.));
@@ -154,7 +152,7 @@ void main(){
    tint=vec3(.8,.88,1.);
    dotSize=(.75+pow(seed.y,6.)*3.)*(.65+.65*sat);
  }
- opacity=lum*twinkle*(.65+seed.x*.62)*(.95-.32*burst+influence*.46);
+ opacity=lum*twinkle*(.65+seed.x*.62)*(.95-.32*burst);
  gl_PointSize=dotSize*dpr*(.7+seed.z*.65);
  gl_Position=vec4(p.xy/size*2.-1.,0.,1.);
 }`
@@ -185,10 +183,10 @@ function renderer(data){
   gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,4,gl.FLOAT,false,0,0)
  }
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)
- const u=Object.fromEntries(['size','mouse','time','dpr','stepMix','density','current','destination'].map(n=>[n,gl.getUniformLocation(program,n)]))
+ const u=Object.fromEntries(['size','time','dpr','stepMix','density','current','destination'].map(n=>[n,gl.getUniformLocation(program,n)]))
  return ()=>{
   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT)
-  gl.uniform2f(u.size,W,H);gl.uniform3f(u.mouse,pointer.x,pointer.y,pointer.force)
+  gl.uniform2f(u.size,W,H)
   gl.uniform1f(u.dpr,dpr);gl.uniform1f(u.time,time);gl.uniform1f(u.stepMix,transition)
   gl.uniform1f(u.density,Math.sqrt(156000/count)*.0031)
   gl.uniform1i(u.current,scene);gl.uniform1i(u.destination,next)
@@ -220,8 +218,6 @@ function cpu({hands,saturn,pear,seed}){
    const [x,y,a]=pos(scene,j),[X,Y,A]=transition?pos(next,j):[x,y,a]
    const v=seed[j]*tau+time,amp=Math.sin(Math.PI*t)*H*.42*seed[j+1]+seed[j+2]*2
    let px=W*.5+x+(X-x)*t+amp*Math.cos(v),py=H*.526+y+(Y-y)*t+amp*Math.sin(v)+4*Math.sin(time)
-   const f=Math.max(0,1-Math.hypot(px-pointer.x,py-H+pointer.y)/90)*pointer.force
-   px+=80*f*Math.cos(v);py+=80*f*Math.sin(v)
    if(j<900){px=seed[j]*W;py=seed[j+1]*H}
    ctx.globalAlpha=Math.min(1,(a+(A-a)*t)*(.6+.2*Math.sin(time+seed[j+3]*9)))
    ctx.fillRect(px,py,W<700?1.1:2,W<700?1.1:2)
@@ -240,14 +236,11 @@ async function run(){
  function loop(now){
   const dt=Math.min(.09,(now-last)/1000);last=now
   if(!quiet)time+=dt
-  pointer.force+=(pointer.target-pointer.force)*(1-Math.exp(-dt*9))
-  if(transition){
-   transition+=quiet?1:dt/2.5
-   if(transition>=1){
-    scene=next;transition=0;hold=0
-    if(queued!==null){const n=queued;queued=null;change(n)}
-   }
-  }else if(!quiet&&(hold+=dt)>6.3)change((scene+1)%3)
+  position=quiet?active:position+(active-position)*(1-Math.exp(-dt*2.7))
+  if(Math.abs(active-position)<.002)position=active
+  scene=Math.floor(position)
+  next=Math.min(2,scene+1)
+  transition=position-scene
   if(canvas.getBoundingClientRect().bottom>=0)draw()
   requestAnimationFrame(loop)
  }

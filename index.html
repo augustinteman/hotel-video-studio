@@ -2,13 +2,13 @@
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Sites web, films et création 3D — Studio Elosia</title>
 <meta content="Sites web, films et création 3D · Studio Elosia, studio indépendant de création de sites web, films et animations 3D à Nouzonville, dans les Ardennes." name="description"/>
-<meta content="#efefef" name="theme-color"/>
+<meta content="#060e1a" name="theme-color"/>
 <link href="https://www.elosiastudio.com/" rel="canonical"/>
 <link href="/poire.png" rel="icon"/><link href="/poire.png" rel="apple-touch-icon"/>
-<link rel="preload" href="/contact-mains.webp" as="image"><link href="/src/elosia.css" rel="stylesheet"/></head><body class="index"><main id="top"><section class="hero">
+<link rel="preload" href="/contact-mains.webp" as="image"><link href="/src/elosia.css" rel="stylesheet"/></head><body class="index"><main id="top"><section class="sequence"><div class="hero">
 <script>
 try{
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('elosia-opening') && !location.hash){
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash){
  document.documentElement.classList.add('opening','debut')
  setTimeout(()=>document.documentElement.classList.remove('opening'),3700)
  }
@@ -18,70 +18,15 @@ try{
 <header><a class="brand" href="/"><img alt="" src="/poire.png"/>Studio Elosia</a>
 <nav id="nav"><a href="/creations.html">Créations</a><a href="/services.html">Services</a><a href="/studio.html">Le studio</a><a href="/faq.html">FAQ</a></nav>
 <button aria-controls="nav" aria-expanded="false" id="menu">Menu</button><a class="pill" href="/contact.html">Contact</a></header>
-<div class="sky">
-<h1>Studio Elosia</h1>
-<canvas id="matter" aria-label="Des mains se touchent, se dispersent en Saturne et ses anneaux, puis deviennent la poire du studio."></canvas>
-<div class="selector" role="group" aria-label="Choisir la sculpture">
-<button aria-pressed="true">Le contact</button><button aria-pressed="false">Saturne</button><button aria-pressed="false">La poire</button>
-</div></div>
-<div class="origin"><div><p data-type>L’art de donner vie à votre imaginaire.</p><small>Sites web sur mesure · Films · Création 3D</small></div>
-<a class="pill" href="#selection">Voir nos créations ↓</a></div>
+<div class="sky" aria-hidden="true"><canvas id="matter"></canvas></div>
+<div class="verses">
+<div class="verse"><h1><a href="/contact.html">Parlons de <em>votre projet.</em><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><path d="M5 27 27 5M6 5H27V26" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a></h1></div>
+<div class="verse" inert><h2>L’art de donner vie<br>à votre <em>imaginaire.</em></h2></div>
+<div class="verse" inert><h2><a href="/creations.html">Découvrir <em>nos créations.</em><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><path d="M5 27 27 5M6 5H27V26" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a></h2></div>
+</div>
+<p class="disciplines">Sites web sur mesure <i></i> Films <i></i> Création 3D</p>
+<button class="down" aria-label="Découvrir la suite">Défiler <span>↓</span></button>
+</div></section>
 <script type="module" src="/src/matter.js"></script>
-</section><section id="selection" class="chapter">
-<div class="chapterHead"><div><p class="eyeline">Les univers du studio</p><h2 data-type>Entrez dans le décor.</h2></div><a class="more" href="/creations.html">Toutes les créations <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-<div class="cinema" aria-label="Sélection de maquettes interactives">
-<div class="slides" aria-hidden="true">
-<img src="/deepfrost/lounge.webp" alt="" class="shown">
-<img src="/maison/cover.svg" alt="" loading="lazy">
-<img src="/maison/object.svg" alt="" loading="lazy">
-<img src="/nocturne.webp" alt="" loading="lazy">
-</div>
-<div class="filmInfo" aria-live="polite">
-<span class="reel">01 / 04 · Hôtellerie</span>
-<h3>Altitude</h3><p>Du salon à la terrasse, visitez un chalet dans les Alpes à l’heure bleue.</p>
-<a class="watch" href="/creations.html?demo=altitude">Visiter le chalet <span>→</span></a>
-</div>
-<div class="arrows"><button aria-label="Création précédente">←</button><button aria-label="Création suivante">→</button></div>
-</div>
-<div class="chapters" role="group" aria-label="Choisir une création">
-<button aria-pressed="true"><small>01</small> Altitude</button>
-<button aria-pressed="false"><small>02</small> Ambre</button>
-<button aria-pressed="false"><small>03</small> Ligne</button>
-<button aria-pressed="false"><small>04</small> Nocturne</button>
-</div>
-</section>
-<section class="atelier chapter">
-<div class="workcopy">
-<p class="eyeline">Dans l’atelier · Studio Elosia</p>
-<h2 data-type>Une poire, trois regards.</h2>
-<p>Notre emblème tient dans un onglet de navigateur. Que se passe-t-il quand on lui donne toute la place ?</p>
-<div class="studies">
-<button aria-pressed="true"><b>Le dessin</b><span>Un trait fin pour suivre la courbe du fruit et les nervures de la feuille.</span></button>
-<button aria-pressed="false"><b>Le relief</b><span>Sur le papier, une ombre suffit pour faire ressortir la silhouette.</span></button>
-<button aria-pressed="false"><b>La lumière</b><span>Le verre ambré laisse passer le soleil. La poire devient un objet à explorer.</span></button>
-</div>
-<a class="more" href="/creations.html?demo=ambre">Essayer la loupe d’Ambre <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-</div>
-<div class="print">
-<img class="shown" src="/poire-encre.svg" loading="lazy" alt="Dessin à l’encre bleue de la poire Elosia">
-<img src="/maison/paper.svg" loading="lazy" alt="Poire en relief sur papier ivoire">
-<img src="/maison/cover.svg" loading="lazy" alt="Poire en verre ambré">
-<div class="plateLabel">Studio Elosia <span>Étude 01 / 03</span></div>
-</div>
-</section>
-<section class="offers chapter">
-<div><p class="eyeline">Nos métiers</p><h2 data-type>Que voulez-vous créer ?</h2>
-<a class="more" href="/services.html">Tous nos services <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-<div class="needs">
-<details open><summary>Créer ou refaire mon site</summary><p>Sur mobile comme sur ordinateur, nous dessinons le parcours de vos visiteurs autour de leur prochaine action. Réserver une table, choisir un produit ou demander un devis.</p><a href="/contact.html?projet=site">Parler de mon site →</a></details>
-<details><summary>Tourner un film</summary><p>Un geste dans votre atelier, les préparatifs avant un service, une journée dans votre établissement. Nous préparons le tournage et déclinons le montage pour votre site et vos réseaux sociaux.</p><a href="/contact.html?projet=film">Parler de mon film →</a></details>
-<details><summary>Présenter un produit en 3D</summary><p>À partir de vos photos et de vos plans, nous modélisons le produit. Vos clients peuvent le faire pivoter, comparer ses finitions ou comprendre un mécanisme.</p><a href="/contact.html?projet=3d">Parler de mon produit →</a></details>
-</div>
-</section>
-<section class="invitation"><img src="/poire.png" alt="" loading="lazy"><p>Studio indépendant à Nouzonville · Ardennes</p><h2 data-type>Parlons de votre idée.</h2><a href="/contact.html" class="pill">Parler de mon projet →</a><a href="tel:+33782745768">07 82 74 57 68</a></section>
-<footer><div class="links"><div><p>Navigation</p><a href="/studio.html">Le studio</a><a href="/creations.html">Créations</a><a href="/services.html">Services</a><a href="/faq.html">FAQ</a></div>
-<div><p>Contact</p><a href="/contact.html">Parler du projet</a><a href="tel:+33782745768">07 82 74 57 68</a></div>
-<div><p>Informations</p><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></div></div>
-<div class="bottom"><span>© 2026 Studio Elosia</span><button data-type="" onclick="window.scrollTo(0,0)">Retour en haut ↑</button></div>
-<svg aria-label="Studio Elosia" class="signature" viewbox="0 0 1400 185"><defs><lineargradient id="light"><stop stop-color="#fff" stop-opacity="0"></stop><stop offset=".76" stop-color="#fff" stop-opacity=".04"></stop><stop offset="1" stop-color="white"></stop></lineargradient></defs><text fill="url(#light)" lengthadjust="spacingAndGlyphs" stroke="white" stroke-width="2" textlength="1390" x="3" y="156">STUDIO ELOSIA</text></svg>
-</footer></main><script type="module" src="/src/elosia.js"></script></body></html>
+<footer class="quietFoot"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><a href="tel:+33782745768">07 82 74 57 68</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></footer>
+</main><script type="module" src="/src/elosia.js"></script></body></html>
