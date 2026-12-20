@@ -28,6 +28,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     const highlight = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle('lit',entry.isIntersecting))
     }, {rootMargin:'-30% 0px -30% 0px'})
-    document.querySelectorAll('.cmp .card, .promises .card').forEach(card => highlight.observe(card))
+    document.querySelectorAll('.prob .card, .paths .gl, .cmp .card, .promises .card').forEach(card => highlight.observe(card))
   }
 }

@@ -1079,7 +1079,7 @@ nav,footer{font-size:14px}
 p{line-height:1.6;color:#505058;margin:0}
 .btn-row{gap:12px}
 .block{padding:80px 0;background:#fafafa}
-#offres{margin-top:-82px;padding-top:144px}
+#image-marque{margin-top:-82px;padding-top:144px;background:#eeeef0}
 #process,#faq{background:#eeeef0}
 .heading{text-align:center;margin:0 auto 46px;max-width:760px;text-wrap:balance}
 .cmp .card{padding:34px 28px;align-items:flex-start;gap:18px}
@@ -1200,4 +1200,133 @@ button{border:none;cursor:pointer;font-family:inherit}
   .promises svg { width:26px; height:26px; margin:0 }
   .promises .h3 { font-size:19px }
   .promises p { grid-column:2; margin:0 }
+}
+
+/* Première impression et perception du prix */
+.impact-intro { margin-bottom:46px }
+.impact-intro .h2 { max-width:14.5em; margin:20px 0; text-wrap:pretty }
+.impact-intro .word { color:inherit; transition-delay:calc(var(--i) * 85ms) }
+.rv-on .impact-intro:not(.in) .word { color:#aaaab1 }
+.impact-intro p { font-size:clamp(16px,1.4vw,18px); max-width:760px }
+.prob .card,.paths .card { display:flex; flex-direction:column; padding:24px; min-width:0 }
+.prob .stat .big { display:block; margin-bottom:16px }
+.prob .stat .h3 { font-size:20px; text-wrap:balance }
+.prob .stat p,.prob .p-cta p { font-size:14px; line-height:1.45; margin:8px 0 12px }
+.prob .src {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-top:auto;
+  align-self:flex-start;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-decoration-color:currentColor;
+  text-underline-offset:3px;
+  padding-block:4px;
+}
+.prob .src svg { flex:none; width:14px }
+.prob .src:hover { text-decoration-thickness:2px }
+.prob .src:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.prob .wg-chip { margin:0; align-self:flex-start; font-size:12px; height:28px }
+#image-marque .gl:not(:hover):not(.lit) .wg-chip { color:#44444b!important }
+.prob .vlist { margin:24px 0 auto; gap:18px }
+.prob .vlist li { font-size:clamp(18px,1.60vw,20.5px); gap:9px }
+.prob .effect { margin-top:28px }
+.prob .effect p { margin-top:8px; font-size:15px; line-height:1.5 }
+@media (min-width:1101px) {
+  .prob .vlist { flex:1; justify-content:space-evenly; gap:8px; margin-top:12px }
+  .prob .vlist li { min-height:2.3em }
+  .prob .effect p { min-height:4.5em }
+}
+.prob .p-cta { justify-content:space-between; gap:10px }
+.prob .p-cta .h3 { font-size:26px; letter-spacing:-.045em; text-wrap:balance }
+.prob .btn,.paths .btn { align-self:flex-start; height:46px; font-size:14px; padding:0 7px 0 18px }
+.prob .btn-ico,.paths .btn-ico { width:32px; height:32px }
+
+/* Trois façons de mener le projet */
+#chemins { padding-bottom:32px }
+#titre-chemins span { display:inline-block }
+.paths { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:16px }
+.paths .card { padding:32px 28px }
+.paths .path-name {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:32px;
+  font-size:13px;
+  font-weight:600;
+  color:#52525b;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.paths .gl-k .path-name { color:#e4e4e7 }
+.path-name img { border-radius:50% }
+.paths h3 { margin:10px 0 24px; font-size:clamp(24px,2.1vw,28px); letter-spacing:-.04em; text-wrap:balance }
+.paths .feat { gap:16px; color:#3f3f46 }
+.paths .gl-k .feat { color:inherit; margin-bottom:26px }
+.paths .btn { margin-top:auto }
+
+/* Couleurs au survol et au défilement tactile */
+:is(.prob,.paths) .card.gl {
+  transition:opacity .8s ease, transform .9s cubic-bezier(.16,1,.3,1), background-color .9s ease, color .5s ease, box-shadow .9s ease!important;
+}
+:is(.prob,.paths) .card.gl::after {
+  background:linear-gradient(160deg,#110d2a55,#10102d94 75%);
+  transition:opacity .5s ease!important;
+}
+:is(.prob,.paths) .card.gl :is(.big,.h3,p,.src,.path-name) { transition:color .5s ease!important }
+.prob .card.gl:is(:hover,:focus-within,.lit) .src { color:white!important }
+
+@media (min-width:701px) and (max-width:1100px) {
+  .prob { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .prob .stat { grid-column:span 2 }
+  .prob .impression { grid-column:span 3; grid-row:auto }
+  .prob .p-cta { grid-column:1/-1; display:grid; grid-template-columns:1fr auto; column-gap:24px }
+  .prob .p-cta p { margin:0 }
+  .prob .p-cta .btn { grid-column:2; grid-row:1/3; align-self:center }
+  .prob .stat .big { font-size:clamp(40px,5vw,52px) }
+  .prob .stat .h3 { font-size:18px }
+}
+@media (min-width:961px) {
+  .paths h3 { min-height:2.5em }
+}
+@media (max-width:960px) {
+  .paths { grid-template-columns:1fr }
+  .paths .card { padding:26px }
+  .paths .feat { gap:12px }
+  .paths h3 { margin:6px 0 18px }
+}
+@media (max-width:700px) {
+  #image-marque { padding-top:116px }
+  .impact-intro { margin-bottom:28px }
+  .impact-intro .h2 { text-wrap:balance }
+  .prob { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .prob .stat,.prob .p-cta { grid-column:1/-1 }
+  .prob .stat .big { font-size:42px; margin-bottom:10px }
+  .prob .stat p { margin-bottom:6px }
+  .prob .impression { padding:20px 15px; border-radius:22px }
+  .prob .impression .wg-chip { font-size:11px; height:24px; padding:0 8px }
+  .prob .vlist { margin:16px 0 0; gap:6px }
+  .prob .vlist li { gap:6px; min-height:34px; font-size:clamp(14px,3.8vw,19px) }
+  .prob .vx { width:18px; height:18px }
+  .prob .vx svg { width:13px; height:13px }
+  .prob .effect { margin-top:16px }
+  .prob .effect .h3 { display:none }
+  .prob .effect p { margin:0; font-size:13px; line-height:1.5 }
+  .prob .p-cta { gap:4px }
+  .prob .p-cta .h3 { font-size:23px }
+  #chemins { padding-bottom:12px }
+}
+@media (max-width:369px) {
+  .prob { grid-template-columns:1fr }
+  .prob .impression { padding:22px }
+  .prob .vlist { gap:9px }
+  .prob .vlist li { min-height:24px; font-size:18px; gap:10px }
+  .prob .effect p { font-size:14px }
+  .paths .card { padding:22px }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(#image-marque,#chemins) .card.gl,
+  :is(#image-marque,#chemins) .card.gl *,
+  :is(#image-marque,#chemins) .card.gl::after { transition:none!important }
 }
