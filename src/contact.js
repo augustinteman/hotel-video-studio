@@ -7,8 +7,10 @@ export function setupContact(form) {
   let sending = false
   let sent = false
   function notify(message, state) {
+    delete status.dataset.reason
     status.dataset.state = state
     status.textContent = message
+    if (message) status.scrollIntoView({block:'nearest',behavior:'instant'})
   }
   function edit() {
     if (sending) return
@@ -47,7 +49,10 @@ export function setupContact(form) {
     label.textContent = 'Envoi en cours…'
     notify('', '')
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 22000)
+    const timer = setTimeout(() => controller.abort(), 45000)
+    const slow = setTimeout(() => {
+      label.textContent = 'En attente de confirmation…'
+    }, 8500)
     let diagnostic = 'réseau'
     try {
       const response = await fetch('/api/contact', {
@@ -87,8 +92,17 @@ export function setupContact(form) {
         notify('Merci, votre demande a été envoyée au studio. Nous vous répondrons par e-mail.', 'success')
       }
     } catch {
-      notify('Envoi non confirmé. Votre texte est conservé ici. Réessayez ou écrivez-nous à elosiastudio@gmail.com. (Réf. ' + diagnostic + ')', 'error')
+      // Ne pas relancer automatiquement un envoi qui pourrait être parvenu au studio.
+      notify('Envoi non confirmé. Votre texte reste disponible ici. Contactez-nous directement au ', 'error')
+      const phone = document.createElement('a')
+      phone.href = 'tel:+33782745768'
+      phone.textContent = '07 82 74 57 68'
+      phone.style.textDecoration = 'underline'
+      status.append(phone, ' ou à elosiastudio@gmail.com.')
+      status.dataset.reason = diagnostic
+      status.scrollIntoView({block:'nearest',behavior:'instant'})
     } finally {
+      clearTimeout(slow)
       clearTimeout(timer)
       form.removeAttribute('aria-busy')
       fields.forEach(field => { field.readOnly = false })
