@@ -3,13 +3,7 @@
 <title>Studio Elosia — Sites web, films et création 3D dans les Ardennes</title>
 <meta name="description" content="Studio Elosia à Nouzonville accompagne les entreprises dans la création de sites web sur mesure, de films et de visuels 3D.">
 <link rel="icon" href="/poire.png"><link rel="stylesheet" href="/src/accueil.css"><script type="module" src="/src/accueil.js"></script>
-<script>
-  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-    document.documentElement.classList.add('arriving')
-    setTimeout(() => document.documentElement.classList.remove('arriving'), 2000)
-  }
-</script>
+<script src="/entree.js"></script>
 </head>
 <body>
 <div class="arrival" aria-hidden="true"></div>
@@ -200,7 +194,14 @@
 <details class="rv" name="faq" style="--qc:var(--q-sun)"><summary>Peut-on garder mon logo ou mon site actuel ?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>Oui. Envoyez-nous le lien du site et vos fichiers disponibles. On regarde ce qui fonctionne déjà et ce qui mérite d’être retravaillé.</p></details></div></section>
 <section class="block" id="contact"><div class="wrap"><div class="heading"><h2 class="h2">Parlons de <span>votre projet.</span></h2></div>
 <div class="reach"><div><h3 class="h3">Studio Elosia</h3><p>Nouzonville, Ardennes</p><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><br><a href="tel:+33782745768">07 82 74 57 68</a></div>
-<form><label>Votre nom<input name="nom" autocomplete="name" required maxlength="120"></label><label>Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Décrivez-nous votre projet<textarea name="projet" required rows="4" maxlength="1600"></textarea></label>
-<button class="btn cta" type="submit" disabled>Préparer mon e-mail<span class="btn-ico" style="width: 32px; height: 32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
-<small>Votre messagerie s’ouvrira pour relire et envoyer votre demande.</small></form></div></div></section></main>
+<form action="/api/contact" method="post">
+<label>Votre nom<input name="nom" autocomplete="name" required maxlength="120"></label>
+<label>Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Décrivez-nous votre projet<textarea name="projet" required rows="4" maxlength="1600"></textarea></label>
+<input name="_honey" type="text" aria-hidden="true" tabindex="-1" hidden autocomplete="off">
+<button class="btn cta" type="submit" disabled><span data-label>Envoyer ma demande</span><span class="btn-ico" style="width: 32px; height: 32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+<div role="status" aria-live="polite" aria-atomic="true"></div>
+<small>Ces trois champs sont nécessaires pour vous répondre. <a href="/confidentialite.html">Vos données et vos droits</a></small>
+<noscript>Pour envoyer votre demande sans JavaScript, écrivez à elosiastudio@gmail.com.</noscript>
+</form></div></div></section></main>
 <footer class="wrap"><a class="brand" href="#top"><img width="42" height="42" src="/poire-trait.svg" alt="">Studio Elosia</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></footer></body></html>

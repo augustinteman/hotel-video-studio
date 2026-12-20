@@ -1,3 +1,4 @@
+import { setupContact } from './contact.js'
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],rm=matchMedia('(prefers-reduced-motion:reduce)').matches
 for(const track of all('.track')){
@@ -106,7 +107,7 @@ const service=$('#service')
 all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}})
 all('.pills button').forEach(b=>b.onclick=()=>{$('#service h2').textContent=b.textContent;$('#service p').textContent=b.dataset.text;service.showModal()})
 if(service)$('#service a').onclick=()=>service.close()
-if(location.pathname==='/'&&location.hash==='#contact')location.replace('/contact.html')
+document.querySelector('[data-back-top]')?.addEventListener('click',()=>window.scrollTo(0,0))
 const frame=$('iframe')
 const demo=new URLSearchParams(location.search).get('demo')
 if(frame&&['ambre','ligne','altitude','nocturne'].includes(demo)){
@@ -125,19 +126,7 @@ if(frame&&['ambre','ligne','altitude','nocturne'].includes(demo)){
 }
 const form=$('form')
 if(form){
- form.onreset=()=>$('#fallback').hidden=true
- form.onsubmit=e=>{
-  e.preventDefault()
-  const data=new FormData(form)
-  const msg=data.get('projet')+'\n\n'+data.get('nom')+'\n'+data.get('email')
-  $('#fallback').hidden=false
-  $('#copy').textContent='copiez le message'
-  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('#copy').textContent='Message copié'}catch{$('textarea').select()}}
-  location.href='mailto:elosiastudio@gmail.com?subject=Projet%20Studio%20Elosia&body='+encodeURIComponent(msg)
- }
-}
-
-if(form){
+ setupContact(form)
  const topics={site:'Je souhaite créer ou refaire mon site web.',film:'Je souhaite réaliser un film.', '3d':'Je souhaite présenter un produit en 3D.'}
  const topic=new URLSearchParams(location.search).get('projet')
  if(Object.hasOwn(topics,topic)&&!form.elements.projet.value)form.elements.projet.value=topics[topic]+'\n'

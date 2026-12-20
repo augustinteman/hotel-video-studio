@@ -1431,3 +1431,52 @@ button{border:none;cursor:pointer;font-family:inherit}
   @keyframes pear-leaf { from { transform:rotate(-30deg) scale(0) } to { transform:none } }
 }
 @media print { .arrival { display:none!important } }
+
+/* Sur écran tactile, le texte et son fond contrasté basculent ensemble.
+   Seuls les dégradés, les ombres et le mouvement de la carte s'animent. */
+@media (hover:none) and (pointer:coarse) {
+  main .block .card.gl {
+    transition:transform .4s ease-out,box-shadow .3s ease-out!important;
+  }
+  main .block .card.gl :is(h3,.h3,.big,span,div,li,small,p,ul,svg):not(.gb,.btn-ico,.btn *) {
+    transition:none!important;
+  }
+  main .block .card.gl::after {
+    transition:none!important;
+    background:linear-gradient(155deg,#090a2087,#08081a97);
+    box-shadow:none;
+  }
+  main .block .card.gl > .gb { transition:none!important }
+  main .block .card.gl:is(.lit,:hover,:focus-within) {
+    transition:background-color .2s ease-out,transform .4s ease-out,box-shadow .3s ease-out!important;
+    color:white!important;
+  }
+  main .block .card.gl:is(.lit,:hover,:focus-within) > .gb {
+    transition:opacity .32s ease-out, scale .55s cubic-bezier(.16,1,.3,1)!important;
+  }
+  main .block .card.gl:is(.lit,:hover,:focus-within) :is(h3,.h3,.big,p,li,small,.path-name,.vx) {
+    color:white!important;
+  }
+  #image-marque .impression:is(.lit,:hover,:focus-within) :is(.wg-chip,.vx) {
+    background:rgba(0,0,0,.18)!important;
+    box-shadow:inset 0 0 0 1px #ffffff50!important;
+  }
+  .reach :is(input,textarea) { font-size:16px }
+}
+@media (prefers-reduced-motion:reduce) {
+  main .block .card.gl:is(.lit,:hover,:focus-within),
+  main .block .card.gl:is(.lit,:hover,:focus-within) > .gb,
+  main .block .card.gl { transition:none!important }
+}
+
+form input[hidden], form [role="status"]:empty { display:none!important }
+form button:disabled { cursor:default }
+form[aria-busy="true"] button { cursor:wait; opacity:.8 }
+form [role="status"] { font-size:15px; line-height:1.55; font-weight:600 }
+form small { line-height:1.5 }
+form small a { text-decoration:underline; text-underline-offset:3px }
+
+.reach form [data-state="success"] { color:#096039 }
+.reach form [data-state="error"] { color:#982425; overflow-wrap:anywhere }
+.reach form small { font-size:13px; color:#52525b }
+.reach form { min-width:0 }

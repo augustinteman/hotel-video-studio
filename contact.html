@@ -9,14 +9,19 @@
 <nav id="nav"><a href="/creations.html">Créations</a><a href="/services.html">Services</a><a href="/studio.html">Le studio</a><a href="/faq.html">FAQ</a></nav>
 <button aria-controls="nav" aria-expanded="false" id="menu">Menu</button><a class="pill" aria-current="page" href="/contact.html">Contact</a></header></div><section id="contact"><h2 data-type="">Parlons ensemble</h2>
 <div class="panel"><div class="columns"><div><h2 data-type="">Un projet en tête ?</h2><p>Parlez-nous de votre activité et de votre idée.</p></div>
-<form><label>Votre nom<input autocomplete="name" maxlength="120" name="nom" placeholder="Prénom et nom" required=""/></label>
-<label>Votre adresse e-mail<input autocomplete="email" maxlength="254" name="email" placeholder="vous@entreprise.fr" required="" type="email"/></label>
-<label>Décrivez-nous votre projet<textarea maxlength="1600" name="projet" placeholder="Ce que vous aimeriez créer…" required="" rows="4"></textarea></label>
-<button>Préparer mon e-mail</button><small>Votre messagerie s’ouvrira pour relire et envoyer votre demande. <a href="/confidentialite.html">Confidentialité</a></small>
-<div hidden="" id="fallback" role="status">Si votre messagerie ne s’ouvre pas, vous pouvez <button id="copy" type="button">copier le message</button> et écrire à elosiastudio@gmail.com.</div></form></div>
-<div class="roll mail"><div class="track"><div class="set"><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><img alt="" src="https://framerusercontent.com/images/bPFUMYGmKDGU6pubiY2MFnjtBAk.svg?width=16&amp;height=16"/></span><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><img alt="" src="https://framerusercontent.com/images/bPFUMYGmKDGU6pubiY2MFnjtBAk.svg?width=16&amp;height=16"/></span><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><img alt="" src="https://framerusercontent.com/images/bPFUMYGmKDGU6pubiY2MFnjtBAk.svg?width=16&amp;height=16"/></span><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><img alt="" src="https://framerusercontent.com/images/bPFUMYGmKDGU6pubiY2MFnjtBAk.svg?width=16&amp;height=16"/></span></div></div></div></div></section><footer><div class="links"><div><p>Navigation</p><a href="/studio.html">Le studio</a><a href="/creations.html">Créations</a><a href="/services.html">Services</a><a href="/faq.html">FAQ</a></div>
+<form action="/api/contact" method="post">
+<label>Votre nom<input name="nom" autocomplete="name" required maxlength="120"></label>
+<label>Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Décrivez-nous votre projet<textarea name="projet" required rows="4" maxlength="1600"></textarea></label>
+<input name="_honey" type="text" aria-hidden="true" tabindex="-1" hidden autocomplete="off">
+<button type="submit" disabled><span data-label>Envoyer ma demande</span></button>
+<div role="status" aria-live="polite" aria-atomic="true"></div>
+<small>Ces trois champs sont nécessaires pour vous répondre. <a href="/confidentialite.html">Vos données et vos droits</a></small>
+<noscript>Pour envoyer votre demande sans JavaScript, écrivez à elosiastudio@gmail.com.</noscript>
+</form></div>
+<div class="roll mail"><div class="track"><div class="set"><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><span class="spark" aria-hidden="true"></span></span><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><span class="spark" aria-hidden="true"></span></span><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><span class="spark" aria-hidden="true"></span></span><span class="stream"><a href="mailto:elosiastudio@gmail.com">elosiastudio@gmail.com</a><span class="spark" aria-hidden="true"></span></span></div></div></div></div></section><footer><div class="links"><div><p>Navigation</p><a href="/studio.html">Le studio</a><a href="/creations.html">Créations</a><a href="/services.html">Services</a><a href="/faq.html">FAQ</a></div>
 <div><p>Contact</p><a aria-current="page" href="/contact.html">Parler du projet</a><a href="tel:+33782745768">07 82 74 57 68</a></div>
 <div><p>Informations</p><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></div></div>
-<div class="bottom"><span>© 2026 Studio Elosia</span><button data-type="" onclick="window.scrollTo(0,0)">Retour en haut ↑</button></div>
+<div class="bottom"><span>© 2026 Studio Elosia</span><button data-type="" data-back-top>Retour en haut ↑</button></div>
 <svg aria-label="Studio Elosia" class="signature" viewbox="0 0 1400 185"><defs><lineargradient id="light"><stop stop-color="#fff" stop-opacity="0"></stop><stop offset=".76" stop-color="#fff" stop-opacity=".04"></stop><stop offset="1" stop-color="white"></stop></lineargradient></defs><text fill="url(#light)" lengthadjust="spacingAndGlyphs" stroke="white" stroke-width="2" textlength="1390" x="3" y="156">STUDIO ELOSIA</text></svg>
 </footer></main><script type="module" src="/src/elosia.js"></script></body></html>

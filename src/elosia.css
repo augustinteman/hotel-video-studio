@@ -58,7 +58,7 @@ h1{font-size:clamp(38px,5.15vw,80px)}
 .strip+.strip{background:linear-gradient(110deg,#5b3184,#8464a2,#4a226e);rotate:5deg}
 .strip+.strip .track{animation-direction:reverse}
 .stream{white-space:nowrap;font-size:clamp(22px,2.4vw,48px);display:flex;align-items:center;gap:1em;padding:.55em 1em .55em 0}
-.stream img{width:.65em;animation:spin 7s linear infinite;filter:brightness(0) invert(1)}
+.stream .spark{width:.65em;aspect-ratio:1;display:block;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spin 7s linear infinite;filter:brightness(0) invert(1)}
 @keyframes spin{to{rotate:360deg}}
 h2{font-size:clamp(39px,4.6vw,76px)}
 .faq .sub{margin-top:14px}
@@ -74,7 +74,7 @@ h2{font-size:clamp(39px,4.6vw,76px)}
 #contact>h2{text-align:center;font-size:clamp(49px,7vw,130px);color:var(--purple);mask-image:linear-gradient(black,transparent 95%);margin-bottom:-.32em}
 .panel,footer{margin:8px;border-radius:32px;overflow:hidden;padding:clamp(28px,4vw,82px);position:relative;color:white;background:#101012}
 .panel{isolation:isolate;padding:4vw 2.3vw}
-.panel:before{content:'';position:absolute;inset:-22px;background:linear-gradient(#0b09116b,#08060c8c),url("https://framerusercontent.com/images/v3QMmrWwfCyNLhyrb4BAFCni1I.png?width=2848&height=1604") center/cover;filter:blur(10px);z-index:-1;transform:scale(1.13) translateY(var(--shift,0px))}
+.panel:before{content:'';position:absolute;inset:-22px;background:linear-gradient(#0b1427aa,#070918ad),url("/atelier/sculpture.webp") center/cover;filter:blur(10px);z-index:-1;transform:scale(1.13) translateY(var(--shift,0px))}
 .columns,.links{display:grid;grid-template-columns:1fr 1fr;gap:7vw}
 .columns h2{max-width:10ch;margin-bottom:20px}
 form{display:grid;gap:22px;max-width:470px}
@@ -84,7 +84,7 @@ form button{padding:12px;background:white;color:#131313;border-radius:44px;trans
 form button:hover{background:#e8d7ff}
 form small{line-height:1.55}small a,#prepared{text-decoration:underline}
 .mail{margin-top:9vw}.mail .stream{font-size:clamp(24px,2.5vw,52px)}
-footer{background:#080709 url("https://framerusercontent.com/images/I1x6KxUNQLxWHUygCRunz0F5Hc.png?width=2848&height=1604") center/cover;padding:38px 2.4vw 12px}
+footer{background:#080709;padding:38px 2.4vw 12px}
 .links{grid-template-columns:repeat(3,1fr);max-width:880px;gap:28px}
 .links a{display:block;font:clamp(18px,1.7vw,32px)/1.55 var(--cal)}
 .links p,.bottom{font-size:14px;color:#bbb;margin-bottom:14px}
@@ -342,3 +342,11 @@ header .pill{background:transparent;color:#fff;border:1px solid #ffffff70}
  .down{left:92%;bottom:0}
  .disciplines{font-size:11px;top:86%}
 }
+
+form input[hidden], form [role="status"]:empty { display:none!important }
+form button:disabled { cursor:default }
+form[aria-busy="true"] button { cursor:wait; opacity:.8 }
+form [role="status"] { font-size:15px; line-height:1.55; font-weight:600 }
+form small { line-height:1.5 }
+form small a { text-decoration:underline; text-underline-offset:3px }
+form {min-width:0} form :is(input,textarea){min-width:0} form [role="status"]{overflow-wrap:anywhere}

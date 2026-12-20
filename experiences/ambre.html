@@ -24,7 +24,7 @@ section{width:100%;padding:0;margin-top:45svh}h1{font-size:21vw}p{margin:8px 0 1
 <section><h1>La <i>Poire</i></h1><p>Une feuille d’or, une tige fine et un cœur de verre. Suivez la lumière dans les courbes du fruit.</p><button aria-pressed="false">Activer la loupe ＋</button></section>
 <footer><span>Verre soufflé</span><span>Étude de lumière · 01</span></footer>
 <div id="glass" hidden></div></main>
-<script>
+<script type="module">
 const main=document.querySelector('main'),photo=document.querySelector('img'),lens=document.querySelector('#glass'),button=document.querySelector('button')
 function move(x,y){
  const w=photo.clientWidth,h=photo.clientHeight,scale=Math.max(w/1536,h/1024)
