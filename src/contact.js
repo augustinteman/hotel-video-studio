@@ -55,17 +55,32 @@ export function setupContact(form) {
         body:JSON.stringify(data), signal:controller.signal, redirect:'error',
         referrer:location.origin+'/', referrerPolicy:'same-origin'
       })
-      const confirmation = await response.json().catch(() => null)
-      diagnostic = String(response.status)
-      if (/^(activation|filter|rejected|timeout|connection|service_\d{3})$/.test(confirmation?.code)) {
-        diagnostic += ' / ' + confirmation.code
-      }
+      diagnostic = 'validation ' + response.status
       if (response.status === 429) {
         notify('Plusieurs demandes ont déjà été envoyées. Réessayez dans quelques minutes ou contactez-nous directement par e-mail.', 'error')
       } else if (response.status === 400) {
         notify('Vérifiez votre nom, votre adresse e-mail et la description de votre projet.', 'error')
       } else {
-        if (!response.ok || confirmation?.success !== true) throw new Error('Unconfirmed')
+        if (!response.ok || (await response.json()).validated !== true) throw new Error('Validation')
+        // Mode AJAX documenté par FormSubmit. Seuls les trois champs affichés et
+        // les options fixes du studio sont envoyés, sans cookie ni URL de navigation.
+        diagnostic = 'connexion'
+        const receipt = await fetch('https://formsubmit.co/ajax/elosiastudio@gmail.com', {
+          method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
+          signal:controller.signal, headers:{Accept:'application/json'},
+          body:new URLSearchParams({
+            nom:data.nom.trim(), email:data.email.trim(), message:data.projet.trim(),
+            _subject:'Studio Elosia — Nouvelle demande de projet', _template:'table',
+            _url:'https://www.elosiastudio.com/'
+          })
+        })
+        diagnostic = 'transmission ' + receipt.status
+        const result = await receipt.json().catch(() => null)
+        const detail = String(result?.message ?? '')
+        if (/activat|confirm your|verify your/i.test(detail)) diagnostic = 'activation'
+        else if (/captcha|spam/i.test(detail)) diagnostic = 'filtrage'
+        if (!receipt.ok || ![true,'true'].includes(result?.success) ||
+            diagnostic === 'activation' || diagnostic === 'filtrage') throw new Error('Unconfirmed')
         sent = true
         form.reset()
         delete project.dataset.suggestion

@@ -1,7 +1,6 @@
 import { createHmac, randomBytes } from 'node:crypto'
 
 const origin = 'https://www.elosiastudio.com'
-const endpoint = 'https://formsubmit.co/ajax/elosiastudio@gmail.com'
 const limits = { nom:120, email:254, projet:1600 }
 const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i
 
@@ -55,31 +54,10 @@ export default async function handler(req, res) {
     if (typeof value !== 'string' || value.length > max || !value.trim() ||
         /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value)) return fail(400)
   }
-  const nom = data.nom.trim()
   const email = data.email.trim()
-  const projet = data.projet.trim()
   if (/[\r\n<>]/.test(data.nom) || /[\r\n]/.test(data.email) || !emailPattern.test(email)) return fail(400)
   if (!allowRequest(req, res)) return fail(429)
 
-  // Le serveur fixe le destinataire, l'objet et les champs transmis au prestataire.
-  try {
-    const result = await fetch(endpoint, {
-      method:'POST', redirect:'error', signal:AbortSignal.timeout(16000),
-      headers:{'Content-Type':'application/json', Accept:'application/json', Referer:origin+'/', Origin:origin},
-      body:JSON.stringify({
-        nom, email, message:projet,
-        _subject:'Studio Elosia — Nouvelle demande de projet',
-        _template:'table', _replyto:email
-      })
-    })
-    const reply = await result.json().catch(() => null)
-    if (!result.ok || !reply) return fail(502, 'service_' + result.status)
-    const message = String(reply.message ?? '')
-    if (/activat|confirm your|verify your/i.test(message)) return fail(502, 'activation')
-    if (/captcha|spam/i.test(message)) return fail(502, 'filter')
-    if (![true,'true'].includes(reply.success)) return fail(502, 'rejected')
-    return res.status(200).json({success:true})
-  } catch (error) {
-    return fail(502, error.name === 'TimeoutError' ? 'timeout' : 'connection')
-  }
+  // Ce contrôle ne déclenche aucun envoi. Seul FormSubmit peut confirmer la transmission.
+  return res.status(200).json({validated:true})
 }
