@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict'
 import {createHash,randomUUID} from 'node:crypto'
-import {get} from '@vercel/blob'
+import {get,list} from '@vercel/blob'
 import handler from './api/contact.js'
 if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'fix/contact-durable-paris') {
+ const prior = await list({prefix:'tests/23bfc7d989',limit:1})
+ if(prior.blobs.length) {
+   const saved = await get(prior.blobs[0].pathname,{access:'private', useCache:false})
+   const data = await new Response(saved.stream).json()
+   console.log('CONTACT_PRIOR', data.status, data.attempts, data.lastHttpStatus)
+ }
+ console.log('CONTACT_SCOPE',Boolean(process.env.VERCEL_DEPLOYMENT_ID))
  const fields={nom:'Studio Elosia — Test interne',email:'elosiastudio@gmail.com',projet:'Vérification de la file d’attente et de la réception. Aucune réponse nécessaire.'}
  const submissionId=randomUUID()
  const id=createHash('sha256').update(JSON.stringify([submissionId,fields])).digest('hex')

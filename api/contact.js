@@ -99,7 +99,7 @@ export default async function handler(req, res) {
   try {
     // La file ne transporte qu'un identifiant, jamais de coordonnées.
     await send('demandes-studio-v2', { id }, {
-      region:'cdg1', idempotencyKey:id, retentionSeconds:604800
+      region:'cdg1', idempotencyKey:id, retentionSeconds:1800, delaySeconds:25
     })
   } catch { return fail(503,'queue') }
   return res.status(202).json({saved:true, reference})
