@@ -51,9 +51,8 @@ export function setupContact(form) {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 125000)
     const slow = setTimeout(() => {
-      label.textContent = 'Transmission en cours'
-      status.textContent = 'Vous pouvez continuer à parcourir le site pendant l’envoi.'
-    }, 8500)
+      status.textContent = 'Vérification en cours. Merci de garder cette page ouverte.'
+    }, 5000)
     let diagnostic = 'réseau'
     try {
       const response = await fetch('/api/contact', {
@@ -80,9 +79,12 @@ export function setupContact(form) {
             _url:'https://www.elosiastudio.com/'
           })
         })
-        label.textContent = 'Transmission en cours'
+        clearTimeout(slow)
+        label.textContent = 'Envoi lancé'
         status.dataset.state = 'pending'
-        status.textContent = 'Votre demande est en cours de transmission. Vous pouvez poursuivre votre visite.'
+        status.textContent = 'keepalive' in Request.prototype
+          ? 'Vous pouvez fermer cet onglet. L’envoi se poursuit en arrière-plan. Pour voir la confirmation, restez sur cette page.'
+          : 'Envoi en cours. Gardez cette page ouverte jusqu’à la confirmation.'
         const receipt = await pending
         diagnostic = 'transmission ' + receipt.status
         const result = await receipt.json().catch(() => null)
@@ -94,7 +96,7 @@ export function setupContact(form) {
         sent = true
         form.reset()
         delete project.dataset.suggestion
-        notify('Merci, votre demande a été envoyée au studio. Nous vous répondrons par e-mail.', 'success')
+        notify('Votre demande a été envoyée au studio. Vous pouvez fermer cette page. Nous vous répondrons par e-mail.', 'success')
       }
     } catch {
       // Ne pas relancer automatiquement un envoi qui pourrait être parvenu au studio.
