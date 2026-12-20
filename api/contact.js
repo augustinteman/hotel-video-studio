@@ -1,4 +1,3 @@
-import { send } from '@vercel/queue'
 import { createHmac, randomBytes } from 'node:crypto'
 
 const origin = 'https://www.elosiastudio.com'
@@ -67,15 +66,7 @@ export default async function handler(req, res) {
   if (/[\r\n<>]/.test(data.nom) || /[\r\n]/.test(data.email) || !emailPattern.test(email)) return fail(400)
   if (!allowRequest(req, res)) return fail(429)
 
-  // Les onglets ouverts avant la mise à jour transmettent encore eux-mêmes le message.
-  const id = req.headers['x-project-id']
-  if (id === undefined) return res.status(200).json({validated:true})
-  if (!/^[a-f0-9-]{36}$/.test(id)) return fail(400)
-  try {
-    await send('projets-elosia', {nom:data.nom.trim(), email, projet:data.projet.trim()},
-      {idempotencyKey:id, retentionSeconds:86400})
-    return res.status(202).json({queued:true})
-  } catch {
-    return fail(503, 'queue')
-  }
+  if (req.headers['x-project-id']) return fail(503, 'refresh')
+  // Ce contrôle ne déclenche aucun envoi. Seul FormSubmit peut confirmer la transmission.
+  return res.status(200).json({validated:true})
 }
