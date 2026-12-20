@@ -42,5 +42,16 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/dispatch.js": {
+      "maxDuration": 180,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "projets-elosia"
+        }
+      ]
+    }
+  }
 }
