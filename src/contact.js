@@ -49,9 +49,10 @@ export function setupContact(form) {
     label.textContent = 'Envoi en cours…'
     notify('', '')
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 45000)
+    const timer = setTimeout(() => controller.abort(), 125000)
     const slow = setTimeout(() => {
       label.textContent = 'En attente de confirmation…'
+      status.textContent = 'L’envoi peut prendre jusqu’à deux minutes. Gardez cette page ouverte, sans renvoyer votre demande.'
     }, 8500)
     let diagnostic = 'réseau'
     try {
@@ -93,7 +94,7 @@ export function setupContact(form) {
       }
     } catch {
       // Ne pas relancer automatiquement un envoi qui pourrait être parvenu au studio.
-      notify('Envoi non confirmé. Votre texte reste disponible ici. Contactez-nous directement au ', 'error')
+      notify('Nous n’avons pas reçu de confirmation. Votre demande peut déjà être arrivée. Pour éviter un doublon, contactez-nous au ', 'error')
       const phone = document.createElement('a')
       phone.href = 'tel:+33782745768'
       phone.textContent = '07 82 74 57 68'
