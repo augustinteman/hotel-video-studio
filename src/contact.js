@@ -4,6 +4,7 @@ export function setupContact(form) {
   const label = button.querySelector('[data-label]')
   const status = form.querySelector('[role="status"]')
   const fields = ['nom','email','projet'].map(name => form.elements[name])
+  let requestId
   let sending = false
   let sent = false
   function notify(message, state) {
@@ -15,6 +16,7 @@ export function setupContact(form) {
   function edit() {
     if (sending) return
     sent = false
+    requestId = undefined
     button.disabled = false
     label.textContent = 'Envoyer ma demande'
     notify('', '')
@@ -42,6 +44,7 @@ export function setupContact(form) {
     }
     if (!form.reportValidity()) return
     const data = Object.fromEntries(new FormData(form))
+    requestId ||= crypto.randomUUID()
     sending = true
     form.setAttribute('aria-busy','true')
     button.disabled = true
@@ -49,15 +52,15 @@ export function setupContact(form) {
     label.textContent = 'Envoi en cours…'
     notify('', '')
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 125000)
+    const timer = setTimeout(() => controller.abort(), 15000)
     const slow = setTimeout(() => {
       label.textContent = 'En attente de confirmation…'
-      status.textContent = 'L’envoi peut prendre jusqu’à deux minutes. Gardez cette page ouverte, sans renvoyer votre demande.'
+      status.textContent = 'La connexion prend un peu de temps. Merci de patienter.'
     }, 8500)
     let diagnostic = 'réseau'
     try {
       const response = await fetch('/api/contact', {
-        method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+        method:'POST', headers:{'X-Project-Id':requestId,'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify(data), signal:controller.signal, redirect:'error',
         referrer:location.origin+'/', referrerPolicy:'same-origin'
       })
@@ -67,30 +70,11 @@ export function setupContact(form) {
       } else if (response.status === 400) {
         notify('Vérifiez votre nom, votre adresse e-mail et la description de votre projet.', 'error')
       } else {
-        if (!response.ok || (await response.json()).validated !== true) throw new Error('Validation')
-        // Mode AJAX documenté par FormSubmit. Seuls les trois champs affichés et
-        // les options fixes du studio sont envoyés, sans cookie ni URL de navigation.
-        diagnostic = 'connexion'
-        const receipt = await fetch('https://formsubmit.co/ajax/elosiastudio@gmail.com', {
-          method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
-          signal:controller.signal, headers:{Accept:'application/json'},
-          body:new URLSearchParams({
-            nom:data.nom.trim(), email:data.email.trim(), message:data.projet.trim(),
-            _subject:'Studio Elosia — Nouvelle demande de projet', _template:'table',
-            _url:'https://www.elosiastudio.com/'
-          })
-        })
-        diagnostic = 'transmission ' + receipt.status
-        const result = await receipt.json().catch(() => null)
-        const detail = String(result?.message ?? '')
-        if (/activat|confirm your|verify your/i.test(detail)) diagnostic = 'activation'
-        else if (/captcha|spam/i.test(detail)) diagnostic = 'filtrage'
-        if (!receipt.ok || ![true,'true'].includes(result?.success) ||
-            diagnostic === 'activation' || diagnostic === 'filtrage') throw new Error('Unconfirmed')
+        if (response.status !== 202 || (await response.json()).queued !== true) throw new Error('Queue')
         sent = true
         form.reset()
         delete project.dataset.suggestion
-        notify('Merci, votre demande a été envoyée au studio. Nous vous répondrons par e-mail.', 'success')
+        notify('Merci, le studio a bien enregistré votre demande. Nous vous répondrons par e-mail.', 'success')
       }
     } catch {
       // Ne pas relancer automatiquement un envoi qui pourrait être parvenu au studio.
@@ -109,7 +93,7 @@ export function setupContact(form) {
       fields.forEach(field => { field.readOnly = false })
       sending = false
       button.disabled = sent
-      label.textContent = sent ? 'Demande envoyée' : 'Envoyer ma demande'
+      label.textContent = sent ? 'Demande enregistrée' : 'Envoyer ma demande'
     }
   })
   edit()
