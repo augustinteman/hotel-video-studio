@@ -29,7 +29,11 @@ function allowRequest(req, res) {
 }
 
 export default async function handler(req, res) {
-  const fail = status => res.status(status).json({success:false})
+  // Les journaux n'incluent ni la saisie du client, ni la réponse brute du prestataire.
+  function fail(status, code = 'request') {
+    if (req.method === 'POST') console.warn('Contact', status, code)
+    return res.status(status).json({success:false, code})
+  }
   res.setHeader('Cache-Control', 'no-store')
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
@@ -63,15 +67,19 @@ export default async function handler(req, res) {
       method:'POST', redirect:'error', signal:AbortSignal.timeout(16000),
       headers:{'Content-Type':'application/json', Accept:'application/json', Referer:origin+'/', Origin:origin},
       body:JSON.stringify({
-        Nom:nom, email, Projet:projet,
+        nom, email, message:projet,
         _subject:'Studio Elosia — Nouvelle demande de projet',
-        _template:'table', _replyto:email, _url:origin+'/'
+        _template:'table', _replyto:email
       })
     })
-    if (!result.ok) return fail(502)
-    const reply = await result.json()
-    if (![true,'true'].includes(reply?.success) ||
-        /activat|confirm your|verify your|captcha|spam/i.test(String(reply?.message ?? ''))) return fail(502)
+    const reply = await result.json().catch(() => null)
+    if (!result.ok || !reply) return fail(502, 'service_' + result.status)
+    const message = String(reply.message ?? '')
+    if (/activat|confirm your|verify your/i.test(message)) return fail(502, 'activation')
+    if (/captcha|spam/i.test(message)) return fail(502, 'filter')
+    if (![true,'true'].includes(reply.success)) return fail(502, 'rejected')
     return res.status(200).json({success:true})
-  } catch { return fail(502) }
+  } catch (error) {
+    return fail(502, error.name === 'TimeoutError' ? 'timeout' : 'connection')
+  }
 }

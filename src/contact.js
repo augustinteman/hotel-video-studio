@@ -48,25 +48,31 @@ export function setupContact(form) {
     notify('', '')
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 22000)
+    let diagnostic = 'réseau'
     try {
       const response = await fetch('/api/contact', {
         method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify(data), signal:controller.signal, redirect:'error',
         referrer:location.origin+'/', referrerPolicy:'same-origin'
       })
+      const confirmation = await response.json().catch(() => null)
+      diagnostic = String(response.status)
+      if (/^(activation|filter|rejected|timeout|connection|service_\d{3})$/.test(confirmation?.code)) {
+        diagnostic += ' / ' + confirmation.code
+      }
       if (response.status === 429) {
         notify('Plusieurs demandes ont déjà été envoyées. Réessayez dans quelques minutes ou contactez-nous directement par e-mail.', 'error')
       } else if (response.status === 400) {
         notify('Vérifiez votre nom, votre adresse e-mail et la description de votre projet.', 'error')
       } else {
-        if (!response.ok || (await response.json()).success !== true) throw new Error('Unconfirmed')
+        if (!response.ok || confirmation?.success !== true) throw new Error('Unconfirmed')
         sent = true
         form.reset()
         delete project.dataset.suggestion
         notify('Merci, votre demande a été envoyée au studio. Nous vous répondrons par e-mail.', 'success')
       }
     } catch {
-      notify('Envoi non confirmé. Votre texte est conservé ici. Réessayez ou écrivez-nous à elosiastudio@gmail.com.', 'error')
+      notify('Envoi non confirmé. Votre texte est conservé ici. Réessayez ou écrivez-nous à elosiastudio@gmail.com. (Réf. ' + diagnostic + ')', 'error')
     } finally {
       clearTimeout(timer)
       form.removeAttribute('aria-busy')
