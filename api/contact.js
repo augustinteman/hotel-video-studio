@@ -38,8 +38,16 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST')
     return fail(405)
   }
-  if (![origin,'https://elosiastudio.com'].includes(req.headers.origin) ||
-      (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin')) return fail(403)
+  const allowed = [origin, 'https://elosiastudio.com']
+  const site = req.headers['sec-fetch-site']
+  if (site && site !== 'same-origin') return fail(403)
+  // Les requêtes JSON du formulaire peuvent arriver sans en-tête Origin.
+  // Exiger alors la provenance locale et le référent exact du site.
+  if (req.headers.origin !== undefined) {
+    if (!allowed.includes(req.headers.origin)) return fail(403)
+  } else {
+    if (site !== 'same-origin' || !allowed.some(url => req.headers.referer === url + '/')) return fail(403)
+  }
   if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') return fail(415)
   if (Number(req.headers['content-length']) > 16384) return fail(413)
   let data
