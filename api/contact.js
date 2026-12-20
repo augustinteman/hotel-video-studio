@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { send } from '@vercel/queue'
+import { put, head } from '@vercel/blob'
 import { createHmac, randomBytes } from 'node:crypto'
 
 const origin = 'https://www.elosiastudio.com'
@@ -39,6 +42,9 @@ export default async function handler(req, res) {
     return fail(405)
   }
   const allowed = [origin, 'https://elosiastudio.com']
+  if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL) {
+    allowed.push('https://' + process.env.VERCEL_URL)
+  }
   const site = req.headers['sec-fetch-site']
   if (site && site !== 'same-origin') return fail(403)
   // Les requêtes JSON du formulaire peuvent arriver sans en-tête Origin.
@@ -56,7 +62,7 @@ export default async function handler(req, res) {
     if (typeof data === 'string') data = JSON.parse(data)
   } catch { return fail(400) }
   if (!data || typeof data !== 'object' || Array.isArray(data) || data._honey ||
-      Object.keys(data).some(k => k !== '_honey' && !Object.hasOwn(limits, k))) return fail(400)
+      Object.keys(data).some(k => k !== '_honey' && k !== 'submissionId' && !Object.hasOwn(limits, k))) return fail(400)
   for (const [field, max] of Object.entries(limits)) {
     const value = data[field]
     if (typeof value !== 'string' || value.length > max || !value.trim() ||
@@ -66,7 +72,35 @@ export default async function handler(req, res) {
   if (/[\r\n<>]/.test(data.nom) || /[\r\n]/.test(data.email) || !emailPattern.test(email)) return fail(400)
   if (!allowRequest(req, res)) return fail(429)
 
+  // Les onglets ouverts avant la mise à jour font encore l'envoi eux-mêmes.
   if (req.headers['x-project-id']) return fail(503, 'refresh')
-  // Ce contrôle ne déclenche aucun envoi. Seul FormSubmit peut confirmer la transmission.
-  return res.status(200).json({validated:true})
+  if (!Object.hasOwn(data, 'submissionId')) return res.status(200).json({validated:true})
+  if (typeof data.submissionId !== 'string' ||
+      !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(data.submissionId)) return fail(400)
+
+  const fields = { nom:data.nom.trim(), email, projet:data.projet.trim() }
+  const id = createHash('sha256').update(JSON.stringify([data.submissionId,fields])).digest('hex')
+  const reference = id.slice(0,10).toUpperCase()
+  const folder = process.env.VERCEL_ENV === 'production' ? 'demandes' : 'tests'
+  const path = folder + '/' + id + '.json'
+  const record = { reference, ...fields, createdAt:new Date().toISOString(), status:'pending' }
+  try {
+    await put(path, JSON.stringify(record), {
+      access:'private', contentType:'application/json', ttlDays:30,
+      addRandomSuffix:false, allowOverwrite:false, abortSignal:AbortSignal.timeout(4500)
+    })
+  } catch {
+    // Une tentative précédente avec les mêmes données a pu réussir sans réponse.
+    try {
+      const existing = await head(path, { abortSignal:AbortSignal.timeout(1500) })
+      if (existing.pathname !== path) return fail(503,'storage')
+    } catch { return fail(503,'storage') }
+  }
+  try {
+    // La file ne transporte qu'un identifiant, jamais de coordonnées.
+    await send('demandes-studio-v2', { id }, {
+      region:'cdg1', idempotencyKey:id, retentionSeconds:604800
+    })
+  } catch { return fail(503,'queue') }
+  return res.status(202).json({saved:true, reference})
 }

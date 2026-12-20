@@ -42,5 +42,26 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/contact.js": {
+      "regions": [
+        "cdg1"
+      ],
+      "maxDuration": 20
+    },
+    "api/notify.js": {
+      "regions": [
+        "cdg1"
+      ],
+      "maxDuration": 180,
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "demandes-studio-v2",
+          "retryAfterSeconds": 90
+        }
+      ]
+    }
+  }
 }
