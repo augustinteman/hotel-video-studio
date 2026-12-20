@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 32 1200 1200" fill="#101013">
+  <title>Studio Elosia</title>
+  <g>
+    <g fill="none" stroke="#101013" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+      <path class="fruit" pathLength="1" d="M600 356 C531 345 494 392 476 480 C449 620 397 641 345 730 C273 854 306 991 409 1081 C453 1120 523 1157 585 1130 Q610 1122 637 1130 C737 1166 848 1071 891 975 C946 839 880 723 814 650 C748 575 737 528 721 457 C705 389 668 343 600 356 Z"/>
+      <path class="stem" pathLength="1" d="M599 351 C598 256 665 154 753 126"/>
+    </g>
+    <path class="leaf" d="M600 276 C645 221 675 254 717 238 C867 187 968 291 975 406 Q980 452 963 473 C927 403 843 431 767 354 C711 298 725 258 664 258 Q632 258 609 293 Z"/>
+  </g>
+</svg>

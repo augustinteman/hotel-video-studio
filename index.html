@@ -2,8 +2,18 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio Elosia — Sites web, films et création 3D dans les Ardennes</title>
 <meta name="description" content="Studio Elosia à Nouzonville accompagne les entreprises dans la création de sites web sur mesure, de films et de visuels 3D.">
-<link rel="icon" href="/poire.png"><link rel="stylesheet" href="/src/accueil.css"><script type="module" src="/src/accueil.js"></script></head>
-<body><header><div class="wrap"><a class="brand" href="#top"><img width="42" height="42" src="/poire.png" alt="">Studio Elosia</a><nav><a href="#engagements">Nos engagements</a><a href="#offres">Nos offres</a><a href="#process">Les étapes</a><a href="#faq">Questions</a></nav><a class="btn cta" href="#contact">Contact<span class="btn-ico" style="width: 32px; height: 32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div></header>
+<link rel="icon" href="/poire.png"><link rel="stylesheet" href="/src/accueil.css"><script type="module" src="/src/accueil.js"></script>
+<script>
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    document.documentElement.classList.add('arriving')
+    setTimeout(() => document.documentElement.classList.remove('arriving'), 2000)
+  }
+</script>
+</head>
+<body>
+<div class="arrival" aria-hidden="true"></div>
+<header><div class="wrap"><a class="brand" href="#top"><img width="42" height="42" src="/poire-trait.svg" alt="">Studio Elosia</a><nav><a href="#engagements">Nos engagements</a><a href="#offres">Nos offres</a><a href="#process">Les étapes</a><a href="#faq">Questions</a></nav><a class="btn cta" href="#contact">Contact<span class="btn-ico" style="width: 32px; height: 32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div></header>
 <main><section id="top" class="hero-p"><div class="wrap">
 <h1 class="h1">L’art de donner vie<br><span>à votre imaginaire.</span></h1>
 <p>Sites web sur mesure, films et création 3D.<br>On vous aide à montrer à vos clients ce que vous faites de mieux.</p>
@@ -113,7 +123,7 @@
       </div>
       <div class="card rv gl gl-k gl-royal gl-tall">
         <span class="gb gb1" aria-hidden="true"></span><span class="gb gb2" aria-hidden="true"></span><span class="gb gb3" aria-hidden="true"></span>
-        <div class="path-name">Studio Elosia<img src="/poire.png" width="32" height="32" alt=""></div>
+        <div class="path-name">Studio Elosia<img src="/poire-trait.svg" width="32" height="32" alt=""></div>
         <h3 class="h3">Une équipe pour toute votre image</h3>
         <ul class="feat">
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 10 18l10-12"/></svg>Vous échangez directement avec les créateurs.</li>
@@ -193,4 +203,4 @@
 <form><label>Votre nom<input name="nom" autocomplete="name" required maxlength="120"></label><label>Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Décrivez-nous votre projet<textarea name="projet" required rows="4" maxlength="1600"></textarea></label>
 <button class="btn cta" type="submit" disabled>Préparer mon e-mail<span class="btn-ico" style="width: 32px; height: 32px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
 <small>Votre messagerie s’ouvrira pour relire et envoyer votre demande.</small></form></div></div></section></main>
-<footer class="wrap"><a class="brand" href="#top"><img width="42" height="42" src="/poire.png" alt="">Studio Elosia</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></footer></body></html>
+<footer class="wrap"><a class="brand" href="#top"><img width="42" height="42" src="/poire-trait.svg" alt="">Studio Elosia</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></footer></body></html>

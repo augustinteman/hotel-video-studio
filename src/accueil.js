@@ -1,3 +1,5 @@
+import pearDrawing from '../public/poire-trait.svg?raw'
+
 const form = document.querySelector('form')
 document.querySelectorAll('.cmp a').forEach(link => {
   link.onclick = () => {
@@ -151,5 +153,50 @@ addEventListener('scroll', () => {
 addEventListener('resize', resetTitles)
 addEventListener('pageshow', resetTitles)
 document.fonts.ready.then(resetTitles)
-if (!motionPreference.matches && !location.hash && scrollY === 0) opening = performance.now()
+
+// La poire se dessine au centre puis rejoint le nom du studio.
+const splash = document.querySelector('.arrival')
+const root = document.documentElement
+function enterStudio() {
+  const logo = masthead.querySelector('.brand img')
+  function finish() {
+    root.classList.remove('arriving')
+    splash.remove()
+  }
+  if (!root.classList.contains('arriving') || scrollY || location.hash ||
+      motionPreference.matches || !splash.animate) {
+    finish()
+    return
+  }
+  const listeners = new AbortController()
+  function dismiss() {
+    listeners.abort()
+    finish()
+  }
+  function skip() {
+    dismiss()
+    opening = null
+    resetTitles()
+  }
+  for (const event of ['pointerdown','keydown','wheel','scroll','resize','pagehide']) {
+    window.addEventListener(event, skip, {once:true, passive:true, signal:listeners.signal})
+  }
+  motionPreference.addEventListener('change', skip, {once:true, signal:listeners.signal})
+  splash.innerHTML = pearDrawing
+  const mark = splash.querySelector('svg')
+  const from = mark.getBoundingClientRect()
+  const to = logo.getBoundingClientRect()
+  const dx = to.x + to.width / 2 - (from.x + from.width / 2)
+  const dy = to.y + to.height / 2 - (from.y + from.height / 2)
+  const end = 'translate(' + dx + 'px,' + dy + 'px) scale(' + to.width / from.width + ')'
+  const move = mark.animate([
+    {transform:'scale(1)'},
+    {transform:end}
+  ], {delay:630, duration:540, easing:'cubic-bezier(.68,0,.2,1)', fill:'forwards'})
+  splash.animate([{backgroundColor:'#eeeef0'},{backgroundColor:'transparent'}],
+    {delay:680,duration:350,easing:'ease-in-out',fill:'forwards'})
+  move.onfinish = dismiss
+  opening = performance.now() + 700
+}
+enterStudio()
 scheduleTitles()
