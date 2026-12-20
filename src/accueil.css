@@ -1070,7 +1070,7 @@ nav,footer{font-size:14px}
 p{line-height:1.6;color:#505058;margin:0}
 .btn-row{gap:12px}
 .block{padding:80px 0;background:#fafafa}
-#image-marque{padding-top:80px;background:#eeeef0}
+#image-marque{background:#eeeef0}
 #process,#faq{background:#eeeef0}
 .heading{text-align:center;margin:0 auto 46px;max-width:760px;text-wrap:balance}
 .cmp .card{padding:34px 28px;align-items:flex-start;gap:18px}
@@ -1122,12 +1122,6 @@ button{border:none;cursor:pointer;font-family:inherit}
 .highlights svg { color:#147452; flex:none }
 .hero-p .fan { margin-top:28px }
 .tc img { object-position:50% 50% }
-@media (min-width:961px) and (max-height:840px) {
-  .hero-p { padding-top:clamp(24px,5vh,42px) }
-  .hero-p .wrap { gap:16px }
-  .hero-p .fan { margin-top:16px }
-  .hero-p .h1 { font-size:clamp(52px,8.35vh,68px) }
-}
 @media (min-width:1860px) {
   .fan { height:calc(16vw + 76px) }
   .tc { width:calc(12.5vw + 26px); height:auto; aspect-ratio:3/4 }
@@ -1299,6 +1293,89 @@ button{border:none;cursor:pointer;font-family:inherit}
   :is(#image-marque,#chemins) .card.gl,
   :is(#image-marque,#chemins) .card.gl *,
   :is(#image-marque,#chemins) .card.gl::after { transition:none!important }
+}
+
+/* Le menu reste au centre, indépendamment de la largeur du nom et du bouton. */
+@media (min-width:741px) {
+  header .wrap, footer.wrap {
+    max-width:none;
+    padding-inline:clamp(24px,2.6vw,72px);
+  }
+  header .wrap {
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+  }
+  header .brand { justify-self:start }
+  header .btn { justify-self:end }
+  footer.wrap { padding-block:clamp(24px,2.2vw,40px) }
+}
+@media (min-width:921px) {
+  header nav { gap:clamp(24px,2.75vw,54px) }
+}
+
+/* L'espace autour du titre s'adapte aussi à la hauteur des écrans portables. */
+@media (min-width:961px) {
+  .hero-p { padding-top:clamp(36px,17vh - 85px,112px) }
+  .hero-p .wrap { gap:clamp(20px,3.75vh - 9px,32px) }
+  .hero-p .h1 { font-size:clamp(52px,min(6.4vw,8.5vh),96px) }
+  .hero-p p { font-size:clamp(16px,min(1.2vw,1.9vh),18px) }
+  .hero-p .btn-row { gap:clamp(16px,1.4vw,26px) }
+  .highlights { column-gap:clamp(26px,2.5vw,48px) }
+  .hero-p .fan {
+    margin-top:clamp(20px,6vh - 25px,44px);
+    max-height:max(290px,11vw,41vh);
+  }
+}
+
+/* Les grilles occupent la largeur disponible, les textes conservent une mesure de lecture plus courte. */
+@media (min-width:1101px) {
+  .block {
+    --section-space:clamp(86px,6.65vw,128px);
+    --card-gap:clamp(16px,3vw - 18px,34px);
+    --card-inset:clamp(24px,2.6vw - 6px,40px);
+    padding-block:var(--section-space);
+  }
+  .block:not(.faq) > .wrap {
+    width:calc(100% - 2 * clamp(24px,10vw - 90px,96px));
+    max-width:1640px;
+    padding-inline:0;
+  }
+  .heading, .impact-intro { margin-bottom:clamp(50px,4.2vw,76px) }
+  .heading { max-width:900px }
+  .h2 { font-size:clamp(50px,4.15vw,64px) }
+  .impact-intro .h2 { margin-bottom:clamp(22px,1.65vw,32px) }
+  .prob, .paths, .promises, .cmp, .steps, #details .deliv { gap:var(--card-gap) }
+  .prob .card { padding:var(--card-inset) }
+  .prob .stat .big { font-size:clamp(52px,3.8vw,68px); margin-bottom:20px }
+  .prob .stat p, .prob .p-cta p { margin-top:14px }
+  .prob .p-cta { gap:16px }
+  .paths .card, .cmp .card {
+    padding:clamp(34px,2.7vw,50px) clamp(28px,2.35vw,44px);
+  }
+  .paths h3 { margin:16px 0 28px }
+  .paths .feat { gap:clamp(16px,1.25vw,24px) }
+  .paths .gl-k .feat { margin-bottom:34px }
+  .promises .card { padding:clamp(26px,2.2vw,40px) clamp(20px,2.2vw - 5px,34px) }
+  .promises svg { margin-bottom:clamp(34px,2.8vw,52px) }
+  .promises p { margin-top:14px }
+  .cmp .card { gap:clamp(20px,1.5vw,28px) }
+  .cmp li { padding-block:clamp(14px,1vw,18px) }
+  .steps .card, #details .card { padding:clamp(14px,1.1vw,20px) }
+  .steps .stage { height:clamp(230px,17vw,300px) }
+  .deliv .stage.ill-s { height:clamp(170px,12.5vw,236px) }
+  article { padding:26px 14px 22px }
+  .faq .wrap { max-width:clamp(960px,70vw,1140px) }
+  .faq details { margin-bottom:16px; padding-inline:32px }
+  .faq summary { min-height:78px }
+  .reach { max-width:clamp(920px,69vw,1140px); gap:clamp(60px,7vw,128px) }
+  form { gap:20px }
+  input, textarea { padding:15px; margin-top:6px }
+}
+@media (min-width:1400px) {
+  nav, .highlights, .prob .stat p, .prob .p-cta p, .promises p, .cmp ul, form { font-size:15px }
+  .paths .feat, .prob .effect p, article p { font-size:16px }
+  .steps p { font-size:15px!important }
+  .steps .h3, .promises h3, .prob .stat .h3 { font-size:22px }
 }
 
 /* Le titre d’origine conserve sa place et reste lisible par les lecteurs d’écran. */
