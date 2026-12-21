@@ -13,7 +13,7 @@ async function save(path, record, etag) {
   })
 }
 
-async function notify({ id }, meta) {
+export async function notify({ id }, meta) {
   if (typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id)) throw new Error('Invalid event')
   const folder = process.env.VERCEL_ENV === 'production' ? 'demandes' : 'tests'
   const path = folder + '/' + id + '.json'
