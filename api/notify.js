@@ -1,10 +1,8 @@
+import { deliver } from '../lib/contact-mail.js'
 import { QueueClient } from '@vercel/queue'
 import { get, put } from '@vercel/blob'
 
 const queue = new QueueClient({ region:'cdg1' })
-const site = 'https://www.elosiastudio.com/'
-const endpoint = 'https://formsubmit.co/ajax/elosiastudio@gmail.com'
-
 async function save(path, record, etag) {
   // Garder la date d'expiration proche de celle de l'enregistrement initial.
   const ttlDays = Math.max(1, 30 - Math.floor((Date.now() - Date.parse(record.createdAt)) / 86400000))
@@ -33,19 +31,9 @@ async function notify({ id }, meta) {
   const fields = { reference, nom, email, projet, createdAt, attempts:meta.deliveryCount }
   let status = 0
   try {
-    const response = await fetch(endpoint, {
-      method:'POST', redirect:'error', signal:AbortSignal.timeout(145000),
-      headers:{ Accept:'application/json', 'Content-Type':'application/json', Origin:new URL(site).origin, Referer:site },
-      body:JSON.stringify({
-        nom, email, message:projet, reference,
-        _subject:'Studio Elosia — Nouvelle demande de projet · ' + reference,
-        _template:'table', _url:site
-      })
-    })
-    status = response.status
-    const result = await response.json().catch(() => null)
-    if (!response.ok || ![true,'true'].includes(result?.success) ||
-        /activat|confirm your|verify your|captcha|spam/i.test(result?.message || '')) throw new Error('Unconfirmed')
+    const result = await deliver(fields)
+    status = result.status
+    if (result.accepted !== true) throw new Error('Unconfirmed')
   } catch {
     console.warn('Contact notification pending', status, meta.deliveryCount)
     await save(path, {...fields, status:'pending', lastHttpStatus:status}, lock.etag)

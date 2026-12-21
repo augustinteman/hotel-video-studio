@@ -24,7 +24,8 @@
     "react-dom": "^18.3.1",
     "three": "0.160.0",
     "@vercel/queue": "0.12.1",
-    "@vercel/blob": "3.0.0"
+    "@vercel/blob": "3.0.0",
+    "@vercel/sandbox": "5.4.1"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

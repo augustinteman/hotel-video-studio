@@ -19,7 +19,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://formsubmit.co/ajax/elosiastudio@gmail.com; media-src 'self'; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
@@ -54,12 +54,13 @@
       "regions": [
         "cdg1"
       ],
-      "maxDuration": 180,
+      "maxDuration": 200,
       "experimentalTriggers": [
         {
           "type": "queue/v2beta",
           "topic": "demandes-studio-v2",
-          "retryAfterSeconds": 90
+          "retryAfterSeconds": 90,
+          "maxConcurrency": 3
         }
       ]
     }
